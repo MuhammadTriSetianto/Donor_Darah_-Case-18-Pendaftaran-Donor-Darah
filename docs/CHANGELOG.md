@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 2 ? akun dan penugasan
+
+Branch main memuat implementasi akun, otorisasi, profil, master dan audit pada commit 9ef3ae4. Migration diterapkan pada database aplikasi dan test. Nama indeks permission dipendekkan agar memenuhi batas MySQL.
+
+## Catatan foundation dan rancangan awal
+
 ## 2026-11-29 — Phase 1 Foundation
 
 Commit implementasi: 1744938 pada feature/foundation. Dokumentasi hasil fase dicatat dalam commit docs terpisah setelahnya.

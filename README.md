@@ -2,7 +2,9 @@
 
 Project Laravel untuk donor darah, permintaan darah, dan manajemen stok UTD. Dikembangkan bertahap berdasarkan [plan terbaru yang disetujui](PLAN_DONOR_DARAH.md).
 
-**Status: Phase 1 — Foundation sudah diimplementasikan.** Login, CRUD operasional dan modul medis belum tersedia. Halaman awal menyediakan panduan alur dengan navigasi yang berfungsi. QA visual browser masih tertunda karena browser access host tidak tersedia pada sesi implementasi.
+**Phase 2 sudah tersedia.** Daftar melalui /register, lalu masuk melalui /login. Setelah administrator menyetujui akun, pengguna dapat mengelola profil di /profil.
+
+Untuk membuat Super Admin baru, jalankan `php artisan app:create-admin` dari terminal project dan isi prompt interaktif. Dari dashboard admin, buka **Verifikasi pengguna** untuk meninjau akun atau **Petugas & penugasan** untuk mengatur izin per UTD. Administrator dapat mengelola wilayah, UTD, rumah sakit, dan komponen darah. Booking dijadwalkan pada Phase 3.
 
 ## Fitur saat ini
 
@@ -13,7 +15,7 @@ Project Laravel untuk donor darah, permintaan darah, dan manajemen stok UTD. Dik
 - Database MySQL aplikasi dan test terpisah; factory/seeder sintetis yang dapat diulang.
 - Test keamanan mass assignment, constraint database, seeder dan render komponen.
 
-Donor dan Requester adalah dua kapabilitas pada satu akun user. Staf dan Super Admin memakai layout internal yang sama, tetapi permission tetap berbeda dan akan diimplementasikan Phase 2. Tidak ada fitur pembayaran.
+Donor dan Requester adalah dua kapabilitas pada satu akun user. Staf dan Super Admin memakai layout internal yang sama, tetapi permission tetap berbeda dan diterapkan melalui middleware, policy dan penugasan UTD aktif. Tidak ada fitur pembayaran.
 
 ## Stack terverifikasi
 
@@ -102,7 +104,7 @@ Helper hanya memulai data directory yang sudah diinisialisasi, tidak membuat ula
 
 Seeder membuat 2 wilayah, 1 UTD, 1 rumah sakit dan 1 pengguna sintetis pending. Seluruh nama fasilitas ditandai simulasi; kontak memakai domain example.test.
 
-Pengguna demonstrasi: pengguna@example.test. Password diacak dan tidak disediakan untuk login; modul login belum ada. Seeder tidak membuat staf/admin dan tidak menaikkan privilege. Mekanisme aman pembuatan Super Admin akan dibuat pada Phase 2. Password tetap di UserFactory hanya untuk unit/feature test.
+Pengguna demonstrasi: pengguna@example.test. Password diacak dan tidak disediakan untuk login; gunakan akun sintetis baru melalui /register untuk mencoba login. Seeder tidak membuat staf/admin dan tidak menaikkan privilege. Buat akun administratif melalui perintah interaktif di atas. Password tetap di UserFactory hanya untuk unit/feature test.
 
 Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa koreksi nama atau password. Seeder menolak environment selain local/testing.
 
@@ -122,7 +124,7 @@ Jalankan key:generate --env=testing hanya jika key test belum dibuat. Jangan men
 
 TestCase menolak database selain MySQL donor_app_test. Pengujian database memakai DatabaseTransactions; tidak menjalankan migrate:fresh atau reset. Migration test harus dijalankan terlebih dahulu. Build harus tersedia karena render test memakai integrasi Vite nyata.
 
-Hasil Phase 1: **18 tests, 66 assertions lulus**, build dan Pint lulus. [Hasil dan batas pengujian](docs/TESTING.md).
+Hasil Phase 2: **48 tes, 333 assertion lulus**, build dan Pint lulus. [Hasil dan batas pengujian](docs/TESTING.md).
 
 ## Dokumentasi dan kelanjutan
 

@@ -1,5 +1,11 @@
 # Keamanan dan privasi
 
+## Kontrol yang tersedia pada Phase 2
+
+Kata sandi di-hash, sesi diregenerasi saat login, pembekuan mencabut sesi. Golongan darah, rhesus, dan tanggal donor terakhir pada profil disimpan terenkripsi. Profil hanya dapat diakses pemilik. Tidak ada bypass klinis bagi Super Admin.
+
+## Catatan foundation dan rancangan awal
+
 ## Yang sudah diterapkan pada Phase 1
 
 - User role/status berupa enum; role, account_status, verified_by, verified_at dan suspended_at tidak fillable.

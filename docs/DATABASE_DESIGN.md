@@ -1,5 +1,11 @@
 # Rancangan database
 
+## Skema Phase 2
+
+Migration 000005 menambahkan users.session_version, donor_profiles (unik per user), staff_assignments (unik per user dan UTD), staff_assignment_permissions, staff_assignment_histories, blood_components, account_status_histories dan audit_logs. Field kesehatan profil di-cast encrypted. Alasan administratif disimpan pada histori dan perubahan status/izin dicatat dalam transaksi.
+
+## Catatan foundation dan rancangan awal
+
 ## Implementasi Phase 1
 
 MySQL 8.0.30 telah diuji; InnoDB, utf8mb4_unicode_ci. Database aplikasi donor_app dan test donor_app_test menggunakan akun terpisah. Nilai credential tidak dicatat di dokumentasi.

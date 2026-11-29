@@ -1,5 +1,11 @@
 # Kebutuhan dan traceability
 
+## Status Phase 2
+
+Autentikasi, persetujuan/pembekuan akun, profil, penugasan, izin per UTD dan CRUD master tersedia. Booking dan permintaan darah menunggu fase masing-masing.
+
+## Catatan foundation dan rancangan awal
+
 Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bahasa Inggris, seluruh demo/test sintetis.
 
 | Kebutuhan | Lokasi implementasi/target | Status |

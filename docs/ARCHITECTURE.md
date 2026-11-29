@@ -1,5 +1,11 @@
 # Arsitektur dan routing
 
+## Routing Phase 2
+
+routes/web.php memuat auth.php, user.php, staff.php dan admin.php. Middleware account.session memeriksa versi sesi. Middleware approved dan role membatasi halaman operasional. Policy profil memeriksa pemilik. Policy BloodCenter dan gate per permission memeriksa penugasan aktif.
+
+## Catatan foundation dan rancangan awal
+
 Modular monolith MVC Laravel 12. Controller tipis, Form Request untuk validasi, policy untuk otorisasi, Eloquent untuk persistensi. Service domain hanya ditambahkan untuk workflow yang kompleks. Tidak ada microservice atau repository abstraction generik.
 
 ## Struktur aktual Phase 1

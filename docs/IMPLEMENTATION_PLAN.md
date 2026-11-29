@@ -9,7 +9,7 @@ Nama file V3 yang disebut pada permintaan awal tidak ditemukan. Label internal s
 | Fase | Isi | Status |
 | --- | --- | --- |
 | 1 | Foundation, Git, MySQL, design system, layout, core model, seeder, dokumentasi | Diimplementasikan; batas QA visual dicatat |
-| 2 | Authentication, profil, verifikasi akun, pembekuan, assignment/permission UTD, CRUD master | Menunggu persetujuan |
+| 2 | Authentication, profil, verifikasi akun, pembekuan, assignment/permission UTD, CRUD master | Diimplementasikan |
 | 3 | Jadwal, booking, kuota, antrean, notifikasi dasar | Belum dimulai |
 | 4 | Skrining, versi formulir, consent dan histori | Belum dimulai |
 | 5 | Pemeriksaan, keputusan klinis, pelaksanaan donor, riwayat | Belum dimulai |

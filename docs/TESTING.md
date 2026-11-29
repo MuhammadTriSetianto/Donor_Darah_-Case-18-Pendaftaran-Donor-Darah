@@ -1,5 +1,11 @@
 # Pengujian Phase 1
 
+## Hasil Phase 2
+
+Pengujian MySQL pada 30 November 2026 lulus seluruhnya (48 tes, 333 assertion). Cakupan mencakup registrasi, CSRF, rate limit, perubahan status, pencabutan sesi, profil terenkripsi, izin lintas UTD, dan CRUD serta pengarsipan empat master. Pemeriksaan visual browser masih tertunda.
+
+## Catatan foundation dan rancangan awal
+
 Tanggal sesi: 29 November 2026, Asia/Jakarta. PHP 8.2.12, Laravel 12.74.0, MySQL 8.0.30, Node 22.17.0.
 
 ## Hasil aktual
