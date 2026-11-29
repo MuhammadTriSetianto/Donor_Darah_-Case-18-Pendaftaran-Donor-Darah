@@ -6,6 +6,39 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+    --color-primary: #B91C1C;
+    --color-primary-dark: #991B1B;
+    --color-background: #F8FAFC;
+    --color-success: #16A34A;
+    --color-warning: #D97706;
+    --color-text: #334155;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    body { font-size: 1rem; }
+    :focus-visible { outline: 3px solid #B91C1C; outline-offset: 4px; }
+    summary::-webkit-details-marker { display: none; }
+    button:not(:disabled), summary { cursor: pointer; }
+    [id] { scroll-margin-top: 2rem; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+}
+
+@layer components {
+    .page-container { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+    .nav-link { @apply inline-flex min-h-11 items-center py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-primary; }
+    .eyebrow { @apply text-sm font-bold tracking-widest text-primary; }
+    .section-title { @apply text-3xl leading-tight font-bold tracking-tight text-slate-950 sm:text-4xl; }
+    .form-control { @apply min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 disabled:cursor-not-allowed disabled:bg-slate-100; }
+    .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:text-primary; }
+}
+
+/* Without JavaScript all navigation links stay visible. */
+html:not(.js) [data-nav-toggle] { display: none; }
+@media (max-width: 47.999rem) {
+    .js .mobile-navigation:not([data-open]) { display: none; }
 }
