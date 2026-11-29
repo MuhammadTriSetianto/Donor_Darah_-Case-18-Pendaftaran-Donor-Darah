@@ -3,3 +3,9 @@
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+Route::view('/privasi', 'auth.privacy')->name('privacy');
+
+require __DIR__.'/auth.php';
+require __DIR__.'/user.php';
+require __DIR__.'/staff.php';
+require __DIR__.'/admin.php';

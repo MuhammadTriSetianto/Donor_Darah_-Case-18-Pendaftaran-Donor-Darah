@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\BloodCenter;
+use App\Models\BloodComponent;
 use App\Models\Hospital;
 use App\Models\Region;
 use App\Models\User;
@@ -20,6 +21,9 @@ class FoundationSeeder extends Seeder
         }
 
         DB::transaction(function () {
+            foreach (['WB' => 'Whole Blood', 'PRC' => 'Packed Red Cells', 'PLT' => 'Trombosit'] as $code => $name) {
+                BloodComponent::firstOrCreate(['code' => $code], ['name' => $name]);
+            }
             $province = Region::firstOrCreate(['code' => 'DEMO-PROVINCE'], [
                 'name' => 'Provinsi Simulasi',
             ]);

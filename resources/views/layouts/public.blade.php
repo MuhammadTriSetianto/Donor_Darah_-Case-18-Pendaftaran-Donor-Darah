@@ -2,7 +2,7 @@
 
 @section('body')
     <div class="border-b border-red-100 bg-red-50 px-4 py-2.5 text-center text-sm text-red-900">
-        Prototipe akademik <span aria-hidden="true" class="mx-2">·</span> Layanan pendaftaran belum dibuka.
+        Prototipe akademik <span aria-hidden="true" class="mx-2">·</span> Akun tersedia; jadwal donor dan pengajuan darah belum dibuka.
     </div>
     <header class="border-b border-slate-200 bg-white">
         <div class="page-container flex min-h-22 flex-wrap items-center justify-between gap-4 py-4">
@@ -19,6 +19,7 @@
                     <a class="nav-link" href="{{ route('home') }}#permintaan-darah">Permintaan darah</a>
                     <a class="nav-link" href="{{ route('home') }}#pertanyaan">Pertanyaan umum</a>
                     <a class="nav-link text-primary" href="{{ route('home') }}#tentang">Tentang layanan</a>
+                    <x-navigation.account-menu />
                 </div>
             </nav>
         </div>

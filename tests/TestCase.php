@@ -2,12 +2,22 @@
 
 namespace Tests;
 
+use App\Models\User;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use LogicException;
 
 abstract class TestCase extends BaseTestCase
 {
+    protected function signIn(User $user): static
+    {
+        $user->refresh();
+        $this->actingAs($user);
+        $this->withSession(['auth_version' => $user->session_version]);
+
+        return $this;
+    }
+
     public function createApplication(): Application
     {
         $app = parent::createApplication();

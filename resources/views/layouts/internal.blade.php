@@ -9,6 +9,7 @@
                 <p class="text-slate-600">{{ auth()->user()?->role?->label() }}</p>
                 @isset($activeCenter)<p>UTD aktif: <strong>{{ $activeCenter->name }}</strong></p>@endisset
             </div>
+            <x-navigation.account-menu />
         </div>
     </header>
     <div class="page-container grid gap-8 py-8 lg:grid-cols-[15rem_1fr]">
@@ -17,6 +18,7 @@
         <main id="main-content" tabindex="-1" class="min-w-0">
             <h1 class="mb-6 text-3xl font-bold tracking-tight text-slate-950">@yield('heading')</h1>
             <x-feedback.flash />
+            <x-feedback.errors />
             @yield('content')
         </main>
     </div>

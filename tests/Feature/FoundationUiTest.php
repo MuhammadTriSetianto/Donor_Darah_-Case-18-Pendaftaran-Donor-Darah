@@ -20,20 +20,22 @@ class FoundationUiTest extends TestCase
     public function test_landing_page_has_real_navigation_targets_and_no_unavailable_actions(): void
     {
         $response = $this->get('/');
-        $response->assertOk()->assertSee('Layanan pendaftaran belum dibuka.');
+        $response->assertOk()->assertSee('Akun tersedia; jadwal donor dan pengajuan darah belum dibuka.');
         foreach (['alur-donor', 'permintaan-darah', 'pertanyaan', 'tentang'] as $id) {
             $response->assertSee('id="'.$id.'"', false);
             $response->assertSee('#'.$id, false);
         }
         $response->assertSee('lang="id"', false)->assertSee('Lewati ke konten utama');
         $response->assertDontSee('href="#"', false);
-        $response->assertDontSee('href="/login"', false);
-        $response->assertDontSee('href="/register"', false);
+        $response->assertSee(route('login'))->assertSee(route('register'));
     }
 
-    public function test_operational_endpoints_are_not_exposed_before_authorization_phase(): void
+    public function test_private_endpoints_require_login_and_future_workflows_remain_unavailable(): void
     {
-        foreach (['/dashboard', '/staff/dashboard', '/admin/dashboard', '/register', '/login'] as $path) {
+        foreach (['/dashboard', '/staff/dashboard', '/admin/dashboard'] as $path) {
+            $this->get($path)->assertRedirect(route('login'));
+        }
+        foreach (['/donor/pendaftaran', '/permintaan-darah'] as $path) {
             $this->get($path)->assertNotFound();
         }
     }

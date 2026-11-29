@@ -3,8 +3,11 @@
     <ul class="space-y-1">
         <li><a href="{{ route('home') }}" class="nav-link block rounded-lg px-4">Beranda publik</a></li>
         @foreach ($items as $item)
-            <li><a href="{{ route($item['route']) }}" @if (request()->routeIs($item['route'])) aria-current="page" @endif
-                @class(['nav-link block rounded-lg px-4', 'bg-red-50 text-primary' => request()->routeIs($item['route'])])>{{ $item['label'] }}</a></li>
+            @php
+                $current = request()->routeIs($item['route']) && (!isset($item['params']['resource']) || request()->route('resource') === $item['params']['resource']);
+            @endphp
+            <li><a href="{{ route($item['route'], $item['params'] ?? []) }}" @if ($current) aria-current="page" @endif
+                @class(['nav-link block rounded-lg px-4', 'bg-red-50 text-primary' => $current])>{{ $item['label'] }}</a></li>
         @endforeach
     </ul>
 </nav>

@@ -94,10 +94,10 @@
         <div><p class="eyebrow">PERTANYAAN UMUM</p><h2 id="faq-heading" class="section-title mt-3">Kenali prosesnya<br>lebih dahulu.</h2><p class="mt-5 leading-7 text-slate-600">Beberapa hal yang perlu dipahami sebelum menggunakan layanan.</p></div>
         <div class="divide-y divide-slate-200 border-y border-slate-200">
             @foreach ([
-                ['Apakah saya sudah bisa mendaftar donor?', 'Belum. Prototipe saat ini menyediakan informasi alur. Layanan akun, jadwal, dan pendaftaran akan dibuka setelah modulnya selesai diuji.'],
+                ['Apakah saya sudah bisa mendaftar donor?', 'Anda sudah dapat membuat akun dan melengkapi profil setelah verifikasi administrator. Jadwal dan pendaftaran donor belum dibuka.'],
                 ['Apakah pendaftaran berarti saya pasti boleh donor?', 'Tidak. Persetujuan pendaftaran berbeda dari kelayakan medis. Keputusan kelayakan ditetapkan petugas kesehatan yang berwenang setelah pemeriksaan.'],
                 ['Apakah stok yang ditampilkan menjamin darah tersedia?', 'Tidak. Saat informasi stok tersedia, data tersebut hanya menjadi ringkasan indikatif. Petugas tetap memvalidasi stok siap digunakan dan mengonfirmasi alokasi.'],
-                ['Apakah donor dan pemohon membutuhkan dua akun?', 'Pada layanan yang direncanakan, satu akun pengguna dapat mengakses modul donor dan permintaan darah. Tidak diperlukan pergantian role.'],
+                ['Apakah donor dan pemohon membutuhkan dua akun?', 'Cukup satu akun pengguna. Modul donor dan permintaan darah akan menggunakan akun yang sama tanpa pergantian role.'],
             ] as [$question, $answer])
                 <details class="group py-5">
                     <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 rounded text-base font-bold text-slate-950">{{ $question }}<x-icon name="plus" class="size-5 text-primary transition-transform group-open:rotate-45" /></summary>

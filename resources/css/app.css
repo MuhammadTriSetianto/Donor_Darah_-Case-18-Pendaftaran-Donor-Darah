@@ -35,6 +35,8 @@
     .section-title { @apply text-3xl leading-tight font-bold tracking-tight text-slate-950 sm:text-4xl; }
     .form-control { @apply min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 disabled:cursor-not-allowed disabled:bg-slate-100; }
     .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:text-primary; }
+    th { @apply px-5 py-4 font-semibold; }
+    td { @apply px-5 py-4 align-top; }
 }
 
 /* Without JavaScript all navigation links stay visible. */
