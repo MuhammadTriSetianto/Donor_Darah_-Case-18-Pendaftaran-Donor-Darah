@@ -1,5 +1,9 @@
 # Changelog
 
+## Phase 3
+
+Menambahkan katalog jadwal terfilter, pengelolaan jadwal UTD, verifikasi dan antrean, histori status, pembatalan serta notifikasi in-app. Migration menambah empat tabel. Saat .env.testing tidak tersedia, migration pertama berjalan pada donor_apps. Database donor_app_test kemudian disiapkan secara terpisah pada port 3306.
+
 ## Phase 2 ? akun dan penugasan
 
 Branch main memuat implementasi akun, otorisasi, profil, master dan audit pada commit 9ef3ae4. Migration diterapkan pada database aplikasi dan test. Nama indeks permission dipendekkan agar memenuhi batas MySQL.

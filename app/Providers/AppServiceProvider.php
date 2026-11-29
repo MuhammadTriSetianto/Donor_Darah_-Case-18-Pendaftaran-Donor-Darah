@@ -37,6 +37,9 @@ class AppServiceProvider extends ServiceProvider
                 $items = match ($user->role) {
                     UserRole::User => [
                         ['route' => 'user.dashboard', 'label' => 'Beranda saya'],
+                        ['route' => 'user.schedules', 'label' => 'Jadwal donor'],
+                        ['route' => 'user.bookings.index', 'label' => 'Pendaftaran saya'],
+                        ['route' => 'user.notifications', 'label' => 'Notifikasi'],
                         ['route' => 'user.profile.edit', 'label' => 'Profil saya'],
                     ],
                     UserRole::MedicalStaff => [['route' => 'staff.dashboard', 'label' => 'Penugasan UTD']],

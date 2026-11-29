@@ -1,5 +1,9 @@
 # Rancangan database
 
+## Jadwal dan pendaftaran
+
+Setiap donation_schedule mengacu ke satu UTD. donation_registrations unik per jadwal dan pengguna. Nomor antrean unik per jadwal diberikan setelah persetujuan. booking_events menyimpan aktor, alasan dan waktu setiap transisi. notifications menyimpan status dan referensi pendaftaran milik penerima. Mutasi mengunci baris jadwal terlebih dahulu.
+
 ## Skema Phase 2
 
 Migration 000005 menambahkan users.session_version, donor_profiles (unik per user), staff_assignments (unik per user dan UTD), staff_assignment_permissions, staff_assignment_histories, blood_components, account_status_histories dan audit_logs. Field kesehatan profil di-cast encrypted. Alasan administratif disimpan pada histori dan perubahan status/izin dicatat dalam transaksi.

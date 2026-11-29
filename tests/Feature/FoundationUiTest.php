@@ -20,7 +20,7 @@ class FoundationUiTest extends TestCase
     public function test_landing_page_has_real_navigation_targets_and_no_unavailable_actions(): void
     {
         $response = $this->get('/');
-        $response->assertOk()->assertSee('Akun tersedia; jadwal donor dan pengajuan darah belum dibuka.');
+        $response->assertOk()->assertSee('Pendaftaran donor tersedia bagi pengguna yang disetujui.');
         foreach (['alur-donor', 'permintaan-darah', 'pertanyaan', 'tentang'] as $id) {
             $response->assertSee('id="'.$id.'"', false);
             $response->assertSee('#'.$id, false);
@@ -35,7 +35,7 @@ class FoundationUiTest extends TestCase
         foreach (['/dashboard', '/staff/dashboard', '/admin/dashboard'] as $path) {
             $this->get($path)->assertRedirect(route('login'));
         }
-        foreach (['/donor/pendaftaran', '/permintaan-darah'] as $path) {
+        foreach (['/permintaan-darah'] as $path) {
             $this->get($path)->assertNotFound();
         }
     }

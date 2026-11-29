@@ -1,5 +1,9 @@
 # Pengujian Phase 1
 
+## Phase 3
+
+50 tes MySQL lulus (369 assertion). Dua proses PHP memakai koneksi berbeda untuk menyetujui dua pendaftaran pada jadwal berkapasitas satu. Satu mendapat nomor antrean dan satu ditolak karena penuh. Tes HTTP mencakup akses lintas UTD, kepemilikan, penolakan, pembatalan, pendaftaran ulang, dan notifikasi. QA visual browser fase ini belum dilakukan.
+
 ## Hasil Phase 2
 
 Pengujian MySQL pada 30 November 2026 lulus seluruhnya (48 tes, 333 assertion). Cakupan mencakup registrasi, CSRF, rate limit, perubahan status, pencabutan sesi, profil terenkripsi, izin lintas UTD, dan CRUD serta pengarsipan empat master. Pemeriksaan visual browser masih tertunda.

@@ -13,6 +13,12 @@ require __DIR__.'/vendor/autoload.php';
 /** @var Application $app */
 $app = require_once __DIR__.'/bootstrap/app.php';
 
-$status = $app->handleCommand(new ArgvInput);
+$input = new ArgvInput;
+if ($input->getParameterOption('--env') === 'testing' && ! is_file(__DIR__.'/.env.testing')) {
+    fwrite(STDERR, "Siapkan .env.testing dengan database donor_app_test sebelum menjalankan perintah testing.
+");
+    exit(1);
+}
+$status = $app->handleCommand($input);
 
 exit($status);

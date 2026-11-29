@@ -1,5 +1,9 @@
 # Perkembangan project
 
+**Phase 3 selesai.** Pendaftaran dan verifikasi jadwal tersedia. Tahap berikutnya adalah skrining dan informed consent setelah review pengguna.
+
+## Riwayat Phase 2
+
 **30 November 2026 ? Phase 2 selesai diimplementasikan.** Registrasi publik menghasilkan akun pending. Super Admin dapat menyetujui, menolak, membekukan, dan mengaktifkan kembali akun dengan histori keputusan. Setelah keputusan, pengguna masuk kembali. Pengguna yang disetujui dapat mengubah profil pribadi dan kata sandi.
 
 Petugas mengakses UTD sesuai periode penugasan dan izin yang diberikan. Pemeriksaan permission berlaku pada server. Administrator mengelola empat jenis master, dapat mengarsipkan dan memulihkannya, serta melihat audit administratif.
