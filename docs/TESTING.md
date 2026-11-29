@@ -1,5 +1,9 @@
 # Pengujian Phase 1
 
+## Fase 4
+
+`php artisan test` pada MySQL `donor_app_test` menghasilkan 53 tes lulus dan 416 assertion. Tiga tes baru memeriksa alur skrining dan persetujuan, termasuk draf tersembunyi dari petugas, enkripsi jawaban, penolakan formulir kedaluwarsa, permintaan revisi, penarikan setelah konfirmasi, isolasi pendaftaran ulang, dan akses langsung lintas akun, peran, serta UTD. Build Vite, kompilasi Blade dan Pint lulus. Tampilan visual serta penggunaan keyboard di browser belum diuji pada fase ini.
+
 ## Phase 3
 
 50 tes MySQL lulus (369 assertion). Dua proses PHP memakai koneksi berbeda untuk menyetujui dua pendaftaran pada jadwal berkapasitas satu. Satu mendapat nomor antrean dan satu ditolak karena penuh. Tes HTTP mencakup akses lintas UTD, kepemilikan, penolakan, pembatalan, pendaftaran ulang, dan notifikasi. QA visual browser fase ini belum dilakukan.

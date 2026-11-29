@@ -1,5 +1,9 @@
 # Rancangan database
 
+## Skrining dan persetujuan
+
+`donation_registrations → booking_events → health_screenings / informed_consents`. Kedua tabel menyimpan satu baris per perubahan dengan FK ke peristiwa booking disetujui dan pengguna pelaku, versi, status, waktu serta nomor revisi unik per peristiwa. Jawaban dan catatan revisi di `health_screenings` menggunakan enkripsi Laravel. Persetujuan menyimpan keputusan donor dan konfirmasi petugas sebagai peristiwa berurutan. Pasangan booking dan pengguna yang sama dapat mendaftar ulang dengan peristiwa persetujuan booking baru.
+
 ## Jadwal dan pendaftaran
 
 Setiap donation_schedule mengacu ke satu UTD. donation_registrations unik per jadwal dan pengguna. Nomor antrean unik per jadwal diberikan setelah persetujuan. booking_events menyimpan aktor, alasan dan waktu setiap transisi. notifications menyimpan status dan referensi pendaftaran milik penerima. Mutasi mengunci baris jadwal terlebih dahulu.

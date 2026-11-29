@@ -15,8 +15,8 @@ Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bah
 | Donor + Requester dalam satu akun user | UserRole; workflow fase 2–7 | Enum tersedia, modul belum |
 | Medical Staff dan Super Admin terpisah | UserRole; shared internal layout | Enum/layout tersedia, permission belum |
 | Autentikasi, verifikasi, profil, CRUD | Fase 2 | Belum |
-| Jadwal, booking, notifikasi status | Fase 3 | Belum |
-| Skrining dan informed consent | Fase 4 | Belum |
+| Jadwal, booking, notifikasi status | Fase 3 | Tersedia |
+| Skrining dan informed consent | Fase 4 | Tersedia dengan formulir dan dokumen simulasi versi demo-1 |
 | Pemeriksaan/pelaksanaan/riwayat donor | Fase 5 | Belum |
 | Stok siap pakai dan ledger | Fase 6 | Belum |
 | Permintaan, file privat, verifikasi, alokasi | Fase 7 | Belum |

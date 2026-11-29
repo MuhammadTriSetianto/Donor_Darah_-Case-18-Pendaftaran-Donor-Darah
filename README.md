@@ -2,7 +2,7 @@
 
 Project Laravel untuk donor darah, permintaan darah, dan manajemen stok UTD. Dikembangkan bertahap berdasarkan [plan terbaru yang disetujui](PLAN_DONOR_DARAH.md).
 
-**Phase 3 sudah tersedia.** Daftar melalui /register, lalu masuk melalui /login. Setelah administrator menyetujui akun, pengguna dapat mengelola profil di /profil.
+**Fase 4 tersedia.** Setelah booking disetujui, buka **Pendaftaran saya → Detail pendaftaran → Buka skrining dan persetujuan**. Donor dapat menyimpan draf, mengirim jawaban dan mencatat atau menarik persetujuan. Petugas dengan izin `screenings.review` membuka **Penugasan UTD → Detail penugasan → Tinjau skrining dan persetujuan**. Gunakan data sintetis. Formulir dan dokumen versi `demo-1` memerlukan peninjauan penyelenggara sebelum penggunaan nyata.
 
 Untuk membuat Super Admin baru, jalankan `php artisan app:create-admin` dari terminal project dan isi prompt interaktif. Dari dashboard admin, buka **Verifikasi pengguna** untuk meninjau akun atau **Petugas & penugasan** untuk mengatur izin per UTD. Administrator dapat mengelola wilayah, UTD, rumah sakit, dan komponen darah. Petugas dengan izin kelola jadwal membuka Penugasan UTD, memilih detail UTD, lalu Kelola jadwal dan antrean. Pengguna yang disetujui memilih Jadwal donor. Hasil verifikasi tersedia di Pendaftaran saya dan Notifikasi.
 

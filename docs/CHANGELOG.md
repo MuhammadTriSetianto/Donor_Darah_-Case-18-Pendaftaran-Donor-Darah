@@ -1,5 +1,9 @@
 # Changelog
 
+## Fase 4
+
+Menambahkan halaman skrining untuk pemilik booking dan antrean tinjauan per UTD. Draf privat, pengiriman, permintaan perbaikan dan peninjauan memiliki riwayat. Persetujuan tindakan dapat ditolak, dikonfirmasi dan ditarik. Dua tabel baru menyimpan revisi secara terpisah. Pembaruan dari halaman kedaluwarsa ditolak dengan pemeriksaan nomor revisi dan kunci transaksi.
+
 ## Phase 3
 
 Menambahkan katalog jadwal terfilter, pengelolaan jadwal UTD, verifikasi dan antrean, histori status, pembatalan serta notifikasi in-app. Migration menambah empat tabel. Saat .env.testing tidak tersedia, migration pertama berjalan pada donor_apps. Database donor_app_test kemudian disiapkan secara terpisah pada port 3306.

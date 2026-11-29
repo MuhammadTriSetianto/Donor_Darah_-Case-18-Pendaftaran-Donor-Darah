@@ -1,6 +1,6 @@
 # Perkembangan project
 
-**Phase 3 selesai.** Pendaftaran dan verifikasi jadwal tersedia. Tahap berikutnya adalah skrining dan informed consent setelah review pengguna.
+**Fase 4 selesai.** Skrining berversi, revisi, peninjauan petugas dan riwayat persetujuan tersedia. Tahap berikutnya adalah Fase 5 setelah persetujuan pengguna. Saat mengimplementasikan pelaksanaan donor, periksa kembali booking, revisi skrining terakhir, persetujuan terakhir yang sudah dikonfirmasi dan hasil pemeriksaan dalam transaksi yang sama. Batasi penarikan persetujuan melalui modul ini sampai sebelum tindakan dimulai.
 
 ## Riwayat Phase 2
 
