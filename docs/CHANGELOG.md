@@ -1,0 +1,20 @@
+# Changelog
+
+## 2026-11-29 — Phase 1 Foundation
+
+Commit implementasi: 1744938 pada feature/foundation. Dokumentasi hasil fase dicatat dalam commit docs terpisah setelahnya.
+
+- Menetapkan PLAN_DONOR_DARAH.md sebagai sumber terbaru berdasarkan konfirmasi pengguna; perbedaan label versi didokumentasikan.
+- Menginisialisasi Git dan branch feature/foundation; baseline c548995 mencakup skeleton, aturan ignore dan lockfile frontend hasil instalasi.
+- Menyiapkan MySQL aplikasi/test terpisah tanpa menghapus SQLite existing.
+- Menambah kolom akun, enum, master wilayah/UTD/RS, relasi, foreign key dan unique constraints.
+- Menambah factory dan seeder sintetis idempotent tanpa admin/password demo tetap.
+- Mengganti welcome Laravel dengan halaman pengantar donor, permintaan dan FAQ; menambah shared layouts dan komponen Blade.
+- Menambah enam design tokens Tailwind, navigasi mobile, form error semantics dan guard double submit opt-in.
+- Memperbaiki setup script agar tidak merotasi key existing dan menghapus Pail dari dev command untuk kompatibilitas Windows.
+- Menambah test MySQL dan UI; hasil 18 tests / 66 assertions lulus. Build, Pint dan kompilasi Blade lulus.
+- Menyusun README dan dokumen database, requirements, aturan bisnis, UI, security, test, Git dan handoff.
+
+Belum: authentication, permission/UTD middleware, modul operasional, GitHub push, visual browser QA. Tidak ada fitur pembayaran atau keputusan klinis otomatis.
+
+Migration baru hanya additive. Tidak menjalankan fresh/drop/reset/rollback. File .env dan credential lokal tidak masuk Git.

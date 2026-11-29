@@ -1,59 +1,160 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Donor Darah
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Project Laravel untuk donor darah, permintaan darah, dan manajemen stok UTD. Dikembangkan bertahap berdasarkan [plan terbaru yang disetujui](PLAN_DONOR_DARAH.md).
 
-## About Laravel
+**Status: Phase 1 — Foundation sudah diimplementasikan.** Login, CRUD operasional dan modul medis belum tersedia. Halaman awal menyediakan panduan alur dengan navigasi yang berfungsi. QA visual browser masih tertunda karena browser access host tidak tersedia pada sesi implementasi.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur saat ini
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Halaman pengantar Bahasa Indonesia dengan navigasi mobile, panduan donor/permintaan dan FAQ.
+- Design system enam warna, komponen Blade, layout public/user/internal.
+- Fondasi akun: role user/medical_staff/super_admin; status pending/approved/rejected/suspended.
+- Master wilayah bertingkat, UTD, rumah sakit, FK dan kode unik.
+- Database MySQL aplikasi dan test terpisah; factory/seeder sintetis yang dapat diulang.
+- Test keamanan mass assignment, constraint database, seeder dan render komponen.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Donor dan Requester adalah dua kapabilitas pada satu akun user. Staf dan Super Admin memakai layout internal yang sama, tetapi permission tetap berbeda dan akan diimplementasikan Phase 2. Tidak ada fitur pembayaran.
 
-## Learning Laravel
+## Stack terverifikasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Komponen | Versi pada sesi Phase 1 |
+| --- | --- |
+| PHP | 8.2.12 |
+| Laravel | 12.74.0 |
+| MySQL | 8.0.30 |
+| Node.js / npm | 22.17.0 / 10.1.0 |
+| Tailwind CSS | 4.3.5 |
+| Vite / Laravel Vite plugin | 7.3.8 / 2.1.0 |
+| Composer / Git | 2.4.1 / 2.43.0 |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Gunakan composer.lock dan package-lock.json. PHP minimal mengikuti composer.json (^8.2), dengan pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, curl, fileinfo dan extension standar Laravel. Vite terpasang membutuhkan Node ^20.19.0 atau >=22.12.0. MySQL target 8.x, tabel InnoDB.
 
-## Laravel Sponsors
+Tidak ada dependency backend baru. Paket frontend dipasang dari rentang dependency yang sudah ada; tidak melakukan upgrade framework.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Instalasi pada checkout baru
 
-### Premium Partners
+GitHub belum terhubung. Setelah repository tersedia, clone URL yang disetujui lalu masuk ke direktori yang berisi artisan. Untuk workspace sesi ini: E:\LSP\donor-app.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+~~~powershell
+composer install
+php scripts/prepare-env.php
+npm.cmd ci
+~~~
 
-## Contributing
+prepare-env.php hanya menyalin .env.example jika .env belum ada dan hanya membuat APP_KEY jika kosong. Key existing dipertahankan. Jangan membagikan atau commit .env.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Siapkan dua database MySQL menggunakan akun administrator database:
 
-## Code of Conduct
+~~~sql
+CREATE DATABASE donor_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE donor_app_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+~~~
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buat akun aplikasi dan akun test terpisah dengan password acak. Berikan hak hanya pada database masing-masing; akun development memerlukan hak DDL untuk migration. Jangan menyalin password ke README atau command history.
 
-## Security Vulnerabilities
+Atur .env:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+~~~dotenv
+APP_NAME="Donor Darah"
+APP_ENV=local
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=id
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=donor_app
+DB_USERNAME=donor_app
+DB_PASSWORD=<isi-lokal>
+~~~
 
-## License
+Placeholder di atas harus diganti secara lokal. Jangan menimpa .env yang sudah dikonfigurasi. APP_KEY yang dihasilkan prepare-env.php tetap dipertahankan.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+~~~powershell
+php artisan config:clear
+php artisan migrate
+php artisan db:seed
+npm.cmd run build
+php artisan serve
+~~~
+
+Buka http://127.0.0.1:8000. Untuk pengembangan frontend, jalankan npm.cmd run dev pada terminal kedua. Pada Linux/macOS gunakan npm tanpa akhiran .cmd.
+
+composer setup juga tersedia setelah konfigurasi MySQL benar: install dependency, prepare env tanpa rotasi key, migration forward, npm ci dan build. composer dev menjalankan server, queue listener dan Vite; Pail tidak dijalankan otomatis karena runtime Windows tidak menyediakan pcntl.
+
+## Workspace yang sudah disiapkan dalam sesi ini
+
+- MySQL khusus project berjalan di 127.0.0.1:3307, data di .local/mysql-data; tidak mengubah service MySQL global.
+- .env dan .env.testing sudah dikonfigurasi dengan akun/password berbeda.
+- Migration sudah diterapkan pada kedua database; seeder hanya dijalankan pada database aplikasi.
+- SQLite lama tetap dipertahankan, dengan 0 akun saat audit awal.
+- .local/env.before-foundation menyimpan konfigurasi sebelum perubahan. Ini berisi secret dan tidak boleh di-commit.
+- .local/mysql-admin.json menyimpan password administrator instance lokal; jangan tampilkan atau bagikan.
+
+Jika instance MySQL lokal berhenti, jalankan helper Windows berikut dari root project. ExecutionPolicy Bypass hanya berlaku untuk proses ini, tidak mengubah kebijakan sistem:
+
+~~~powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-mysql.ps1
+~~~
+
+Helper hanya memulai data directory yang sudah diinisialisasi, tidak membuat ulang/menghapus database. Gunakan -MySqlBaseDirectory jika lokasi binary berbeda. Untuk mesin baru, gunakan prosedur instalasi MySQL standar di atas.
+
+## Data demonstrasi dan akun admin
+
+Seeder membuat 2 wilayah, 1 UTD, 1 rumah sakit dan 1 pengguna sintetis pending. Seluruh nama fasilitas ditandai simulasi; kontak memakai domain example.test.
+
+Pengguna demonstrasi: pengguna@example.test. Password diacak dan tidak disediakan untuk login; modul login belum ada. Seeder tidak membuat staf/admin dan tidak menaikkan privilege. Mekanisme aman pembuatan Super Admin akan dibuat pada Phase 2. Password tetap di UserFactory hanya untuk unit/feature test.
+
+Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa koreksi nama atau password. Seeder menolak environment selain local/testing.
+
+## Testing
+
+Buat .env.testing dari .env.testing.example hanya jika belum tersedia. Isi credential akun test, lalu buat APP_KEY khusus test:
+
+~~~powershell
+php artisan key:generate --env=testing
+php artisan migrate --env=testing
+npm.cmd run build
+php artisan test
+php vendor/bin/pint --test
+~~~
+
+Jalankan key:generate --env=testing hanya jika key test belum dibuat. Jangan menjalankannya untuk merotasi key aplikasi existing.
+
+TestCase menolak database selain MySQL donor_app_test. Pengujian database memakai DatabaseTransactions; tidak menjalankan migrate:fresh atau reset. Migration test harus dijalankan terlebih dahulu. Build harus tersedia karena render test memakai integrasi Vite nyata.
+
+Hasil Phase 1: **18 tests, 66 assertions lulus**, build dan Pint lulus. [Hasil dan batas pengujian](docs/TESTING.md).
+
+## Dokumentasi dan kelanjutan
+
+- [Plan dan roadmap](docs/IMPLEMENTATION_PLAN.md)
+- [Kebutuhan dan role matrix](docs/REQUIREMENTS.md)
+- [Database, ERD dan migration strategy](docs/DATABASE_DESIGN.md)
+- [Arsitektur, folder dan routing](docs/ARCHITECTURE.md)
+- [Aturan bisnis](docs/BUSINESS_RULES.md)
+- [UI/UX dan komponen](docs/UI_UX_GUIDELINES.md)
+- [Keamanan dan privasi](docs/SECURITY_PRIVACY.md)
+- [Progress dan handoff sesi berikutnya](docs/PROGRESS.md)
+- [Testing](docs/TESTING.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Git workflow](docs/GIT_WORKFLOW.md)
+
+MVP selesai setelah Phase 8. Kartu donor, sertifikat, poin/lencana, estimasi interval tervalidasi dan kampanye darurat opt-in berada setelah MVP. Screenshot belum dilampirkan karena QA visual browser belum tersedia; jangan menganggap tampilan sudah diverifikasi di semua viewport.
+
+## Troubleshooting
+
+| Gejala | Tindakan |
+| --- | --- |
+| npm.ps1 diblokir PowerShell | Gunakan npm.cmd; tidak perlu mengubah execution policy global |
+| Vite manifest not found | Jalankan npm.cmd ci lalu npm.cmd run build, atau aktifkan npm.cmd run dev |
+| Connection refused | Pastikan MySQL aktif dan port .env sesuai (sesi ini 3307) |
+| Access denied database | Periksa credential/grant lokal; jangan mencetak password |
+| Tests require separate database | Atur .env.testing ke donor_app_test, gunakan akun test, php artisan config:clear |
+| Table does not exist saat test | php artisan migrate --env=testing pada database test yang telah diverifikasi |
+| Git dubious ownership pada sandbox | Gunakan git -c safe.directory=E:/LSP/donor-app untuk command pada workspace ini; hindari wildcard global |
+| Halaman lama setelah edit Blade | php artisan view:clear |
+
+## Batas penggunaan dan lisensi
+
+Prototipe akademik, bukan layanan darurat atau bank darah klinis siap produksi. Kelayakan medis dan stok siap pakai harus divalidasi petugas berwenang. Seluruh data demonstrasi sintetis. Tidak ada pembayaran, auto-diagnosis atau penentuan kompatibilitas transfusi.
+
+Skeleton Laravel menyatakan MIT pada composer.json; dependency mempertahankan lisensinya masing-masing. Kebijakan lisensi distribusi aplikasi perlu dipastikan pemilik sebelum publikasi.
