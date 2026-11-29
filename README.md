@@ -102,9 +102,9 @@ Helper hanya memulai data directory yang sudah diinisialisasi, tidak membuat ula
 
 ## Data demonstrasi dan akun admin
 
-Seeder membuat 2 wilayah, 1 UTD, 1 rumah sakit dan 1 pengguna sintetis pending. Seluruh nama fasilitas ditandai simulasi; kontak memakai domain example.test.
+Jalankan `php artisan db:seed` setelah migrasi. Seeder menyediakan dua wilayah, satu UTD, satu rumah sakit, tiga komponen darah, serta akun pending `pengguna@example.test`.
 
-Pengguna demonstrasi: pengguna@example.test. Password diacak dan tidak disediakan untuk login; gunakan akun sintetis baru melalui /register untuk mencoba login. Seeder tidak membuat staf/admin dan tidak menaikkan privilege. Buat akun administratif melalui perintah interaktif di atas. Password tetap di UserFactory hanya untuk unit/feature test.
+Untuk mencoba Fase 4, masuk melalui `/login` sebagai `donor.demo@example.test` atau `petugas.demo@example.test`. Kata sandi acak masing-masing ditampilkan di terminal saat akun pertama kali dibuat. Pendonor memiliki satu booking disetujui dengan skrining terkirim dan persetujuan menunggu konfirmasi. Petugas memiliki izin jadwal dan tinjauan skrining di UTD simulasi. Jadwal dibuat seminggu setelah seeding awal. Super Admin dibuat melalui perintah interaktif di atas.
 
 Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa koreksi nama atau password. Seeder menolak environment selain local/testing.
 
