@@ -5,6 +5,9 @@
 <x-card>
     <p class="mb-5 text-slate-600">{{ $activeCenter->address }}</p>
     <h2 class="text-xl font-bold">Izin Anda di UTD ini</h2>
+    @canany(['examinations.perform','donations.record'], $activeCenter)
+    <x-button :href="route('staff.donations',$activeCenter)" class="my-4">Pemeriksaan dan pelaksanaan donor</x-button>
+    @endcanany
     @can('screenings.review', $activeCenter)<x-button :href="route('staff.screenings',$activeCenter)" class="my-4">Tinjau skrining dan persetujuan</x-button>@endcan
     @can('schedules.manage', $activeCenter)<x-button :href="route('staff.schedules.index',$activeCenter)" class="my-4">Kelola jadwal dan antrean</x-button>@endcan
     <ul class="mt-4 space-y-3">

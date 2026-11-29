@@ -10,4 +10,5 @@ require __DIR__.'/user.php';
 require __DIR__.'/staff.php';
 require __DIR__.'/booking.php';
 require __DIR__.'/screening.php';
+require __DIR__.'/donation.php';
 require __DIR__.'/admin.php';

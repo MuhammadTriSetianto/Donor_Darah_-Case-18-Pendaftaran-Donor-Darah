@@ -1,5 +1,11 @@
 # Rancangan database
 
+## Pemeriksaan dan pelaksanaan donor
+
+`medical_examinations` menyimpan satu baris per pemeriksaan, terkait ke peristiwa persetujuan booking, revisi skrining, dan petugas pemeriksa. Waktu pencatatan berasal dari server. Nilai pengukuran dengan satuan disimpan bersama dalam kolom terenkripsi. Alasan dan catatan juga dienkripsi. Pemeriksaan ulang menambah baris.
+
+`blood_donations` memiliki FK unik ke booking, referensi ke hasil pemeriksaan serta konfirmasi consent yang digunakan, identitas pencatat dan pemverifikasi, waktu mulai dan akhir, status, volume aktual, keluhan dan tindakan. Saat petugas menutup pelaksanaan, waktu akhir juga menjadi waktu verifikasi hasil. Status administratif booking dan hasil pelaksanaan disimpan terpisah.
+
 ## Skrining dan persetujuan
 
 `donation_registrations → booking_events → health_screenings / informed_consents`. Kedua tabel menyimpan satu baris per perubahan dengan FK ke peristiwa booking disetujui dan pengguna pelaku, versi, status, waktu serta nomor revisi unik per peristiwa. Jawaban dan catatan revisi di `health_screenings` menggunakan enkripsi Laravel. Persetujuan menyimpan keputusan donor dan konfirmasi petugas sebagai peristiwa berurutan. Pasangan booking dan pengguna yang sama dapat mendaftar ulang dengan peristiwa persetujuan booking baru.

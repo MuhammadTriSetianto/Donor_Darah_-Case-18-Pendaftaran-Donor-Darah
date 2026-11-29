@@ -8,6 +8,8 @@ Untuk membuat Super Admin baru, jalankan `php artisan app:create-admin` dari ter
 
 ## Fitur saat ini
 
+**Fase 5 tersedia.** Di **Petugas & penugasan**, Super Admin dapat menetapkan izin pemeriksaan (`examinations.perform`) dan pencatatan pelaksanaan (`donations.record`) sesuai tugas petugas di UTD. Dari **Penugasan UTD → Detail penugasan → Pemeriksaan dan pelaksanaan donor**, petugas dapat membuka pendaftaran yang sudah disetujui. Tinjau skrining dan konfirmasi persetujuan melalui modul Fase 4. Pendonor melihat keputusan dan alasan melalui detail pendaftaran, serta donor selesai terverifikasi melalui menu **Riwayat donor**.
+
 - Halaman pengantar Bahasa Indonesia dengan navigasi mobile, panduan donor/permintaan dan FAQ.
 - Design system enam warna, komponen Blade, layout public/user/internal.
 - Fondasi akun: role user/medical_staff/super_admin; status pending/approved/rejected/suspended.

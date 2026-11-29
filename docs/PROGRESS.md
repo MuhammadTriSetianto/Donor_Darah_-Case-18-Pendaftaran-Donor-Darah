@@ -1,6 +1,6 @@
 # Perkembangan project
 
-**Fase 4 selesai.** Skrining berversi, revisi, peninjauan petugas dan riwayat persetujuan tersedia. Tahap berikutnya adalah Fase 5 setelah persetujuan pengguna. Saat mengimplementasikan pelaksanaan donor, periksa kembali booking, revisi skrining terakhir, persetujuan terakhir yang sudah dikonfirmasi dan hasil pemeriksaan dalam transaksi yang sama. Batasi penarikan persetujuan melalui modul ini sampai sebelum tindakan dimulai.
+**Fase 5 selesai.** Pemeriksaan awal dan ulang, keputusan petugas, mulai/selesai/hentikan donor, serta riwayat pribadi tersedia. Hak pemeriksaan dan pencatatan diberikan per UTD. Tahap berikutnya setelah persetujuan pengguna adalah Fase 6, manajemen stok dan riwayat pergerakan stok.
 
 ## Riwayat Phase 2
 

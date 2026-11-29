@@ -17,7 +17,7 @@ Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bah
 | Autentikasi, verifikasi, profil, CRUD | Fase 2 | Belum |
 | Jadwal, booking, notifikasi status | Fase 3 | Tersedia |
 | Skrining dan informed consent | Fase 4 | Tersedia dengan formulir dan dokumen simulasi versi demo-1 |
-| Pemeriksaan/pelaksanaan/riwayat donor | Fase 5 | Belum |
+| Pemeriksaan/pelaksanaan/riwayat donor | Fase 5 | Tersedia |
 | Stok siap pakai dan ledger | Fase 6 | Belum |
 | Permintaan, file privat, verifikasi, alokasi | Fase 7 | Belum |
 | Pengumuman gambar/video, audit dan statistik | Fase 8 | Belum |

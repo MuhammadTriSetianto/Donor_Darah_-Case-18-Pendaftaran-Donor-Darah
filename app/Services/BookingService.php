@@ -59,6 +59,9 @@ class BookingService
             $schedule = DonationSchedule::lockForUpdate()->findOrFail($booking->donation_schedule_id);
             $booking = DonationRegistration::lockForUpdate()->findOrFail($booking->id);
             if ($status === 'cancelled') {
+                if ($booking->donation()->exists()) {
+                    $this->reject('Pelaksanaan donor sudah tercatat.');
+                }
                 abort_unless($actor->role === UserRole::User && $actor->account_status === AccountStatus::Approved && $actor->id === $booking->user_id, 403);
                 if (! in_array($booking->status, ['pending', 'approved'], true) || $schedule->start_at->isPast()) {
                     $this->reject('Pendaftaran ini tidak dapat dibatalkan.');

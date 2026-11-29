@@ -1,5 +1,9 @@
 # Changelog
 
+## Fase 5
+
+Menambahkan pemeriksaan dan pelaksanaan dengan transaksi yang mengunci booking. Petugas memasukkan nilai terukur, keputusan, alasan dan konfirmasi bahwa hasil terakhir masih berlaku. Setelah donor dimulai, pembatalan booking dan perubahan consent ditutup. Riwayat pribadi memuat hasil selesai terverifikasi. Catatan donor yang dihentikan tetap tersedia di detail pendaftaran. Stok darah siap pakai dikelola melalui fase tersendiri.
+
 ## Fase 4
 
 Menambahkan halaman skrining untuk pemilik booking dan antrean tinjauan per UTD. Draf privat, pengiriman, permintaan perbaikan dan peninjauan memiliki riwayat. Persetujuan tindakan dapat ditolak, dikonfirmasi dan ditarik. Dua tabel baru menyimpan revisi secara terpisah. Pembaruan dari halaman kedaluwarsa ditolak dengan pemeriksaan nomor revisi dan kunci transaksi.

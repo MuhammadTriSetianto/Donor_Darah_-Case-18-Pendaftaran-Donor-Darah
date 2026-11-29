@@ -25,6 +25,9 @@ class ScreeningService
         DB::transaction(function () use ($booking, $actor, $data) {
             $booking = DonationRegistration::lockForUpdate()->findOrFail($booking->id);
             $event = $this->approval($booking);
+            if ($booking->donation()->exists()) {
+                throw ValidationException::withMessages(['status' => 'Pelaksanaan donor telah dimulai.']);
+            }
             $status = $data['status'];
             $screening = array_key_exists($status, HealthScreening::LABELS);
             $model = $screening ? HealthScreening::class : InformedConsent::class;

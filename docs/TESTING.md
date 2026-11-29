@@ -1,5 +1,9 @@
 # Pengujian Phase 1
 
+## Fase 5
+
+Suite MySQL terpisah lulus 56 tes dan 509 assertion. Dua skenario HTTP Fase 5 memeriksa hasil selesai dan dihentikan, izin per UTD, keputusan ulang, konsistensi tekanan darah, formulir kedaluwarsa, konfirmasi consent, konfirmasi masa berlaku, penolakan mulai/penutupan ganda, privasi, dan riwayat milik donor. Build Vite serta kompilasi Blade lulus. QA visual browser belum dilakukan. Pint global melaporkan format pada dua seeder yang memiliki perubahan lokal terpisah.
+
 ## Fase 4
 
 `php artisan test` pada MySQL `donor_app_test` menghasilkan 53 tes lulus dan 416 assertion. Tiga tes baru memeriksa alur skrining dan persetujuan, termasuk draf tersembunyi dari petugas, enkripsi jawaban, penolakan formulir kedaluwarsa, permintaan revisi, penarikan setelah konfirmasi, isolasi pendaftaran ulang, dan akses langsung lintas akun, peran, serta UTD. Build Vite, kompilasi Blade dan Pint lulus. Tampilan visual serta penggunaan keyboard di browser belum diuji pada fase ini.

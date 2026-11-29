@@ -10,6 +10,11 @@ class DonationRegistration extends Model
 
     protected $guarded = ['id'];
 
+    public function donation()
+    {
+        return $this->hasOne(BloodDonation::class);
+    }
+
     public function schedule()
     {
         return $this->belongsTo(DonationSchedule::class, 'donation_schedule_id');

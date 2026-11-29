@@ -49,6 +49,7 @@
 <x-card><h2 class="text-xl font-bold">Persetujuan tindakan donor</h2>
 <p class="my-2">Dokumen simulasi {{ $document::VERSION }}</p><p>{{ $document::DOCUMENTS[$document::VERSION] }}</p>
 <p class="my-3 font-semibold">{{ $consent ? $document::LABELS[$consent->status] : 'Belum ada keputusan' }}</p>
+@if(!$booking->donation()->exists())
 <form method="POST" class="flex flex-wrap gap-3">@csrf
 <input type="hidden" name="approval" value="{{ $approval }}">
 <input type="hidden" name="revision" value="{{ $consent?->revision ?? 0 }}">
@@ -62,6 +63,7 @@
 <x-button type="submit" name="status" value="confirmed">Konfirmasi persetujuan donor</x-button>
 @endif
 </form>
+@endif
 @if($consents->isNotEmpty())<h3 class="mt-5 font-semibold">Riwayat persetujuan</h3>
 <ul>@foreach($consents as $entry)<li>{{ $document::LABELS[$entry->status] }} · {{ $entry->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB · {{ $entry->version }}</li>@endforeach</ul>@endif
 </x-card>
