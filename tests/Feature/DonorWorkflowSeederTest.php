@@ -22,6 +22,8 @@ class DonorWorkflowSeederTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         $donor = User::where('email', 'donor.demo@example.test')->firstOrFail();
         $staff = User::where('email', 'petugas.demo@example.test')->firstOrFail();
+        $admin = User::where('email', 'admin.demo@example.test')->sole();
+        $this->assertTrue($admin->isApprovedAdmin());
         $center = BloodCenter::where('code', 'DEMO-UTD')->firstOrFail();
         $booking = DonationRegistration::where('user_id', $donor->id)->sole();
         $approval = app(ScreeningService::class)->approval($booking);
@@ -32,6 +34,7 @@ class DonorWorkflowSeederTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         $this->assertSame($booking->id, DonationRegistration::where('user_id', $donor->id)->sole()->id);
         $this->assertSame($donor->password, $donor->fresh()->password);
+        $this->assertSame($admin->password, $admin->fresh()->password);
         $this->assertSame(2, $donor->notifications()->count());
     }
 }

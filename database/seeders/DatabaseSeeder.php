@@ -18,5 +18,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call(FoundationSeeder::class);
         $this->call(DonorWorkflowSeeder::class);
+        $this->call(SuperAdminDemoSeeder::class);
     }
 }

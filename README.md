@@ -104,7 +104,9 @@ Helper hanya memulai data directory yang sudah diinisialisasi, tidak membuat ula
 
 Jalankan `php artisan db:seed` setelah migrasi. Seeder menyediakan dua wilayah, satu UTD, satu rumah sakit, tiga komponen darah, serta akun pending `pengguna@example.test`.
 
-Untuk mencoba Fase 4, masuk melalui `/login` sebagai `donor.demo@example.test` atau `petugas.demo@example.test`. Kata sandi acak masing-masing ditampilkan di terminal saat akun pertama kali dibuat. Pendonor memiliki satu booking disetujui dengan skrining terkirim dan persetujuan menunggu konfirmasi. Petugas memiliki izin jadwal dan tinjauan skrining di UTD simulasi. Jadwal dibuat seminggu setelah seeding awal. Super Admin dibuat melalui perintah interaktif di atas.
+Untuk mencoba Fase 4, masuk melalui `/login` sebagai `donor.demo@example.test` atau `petugas.demo@example.test`. Kata sandi acak masing-masing ditampilkan di terminal saat akun pertama kali dibuat. Pendonor memiliki satu booking disetujui dengan skrining terkirim dan persetujuan menunggu konfirmasi. Petugas memiliki izin jadwal dan tinjauan skrining di UTD simulasi. Jadwal dibuat seminggu setelah seeding awal.
+
+Gunakan `admin.demo@example.test` untuk mencoba dashboard Super Admin lokal. Untuk menjalankan hanya seeder admin demo, gunakan `php artisan db:seed --class=SuperAdminDemoSeeder`.
 
 Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa koreksi nama atau password. Seeder menolak environment selain local/testing.
 
