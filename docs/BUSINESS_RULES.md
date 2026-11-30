@@ -1,6 +1,8 @@
 # Aturan bisnis dan workflow
 
-Status implementasi: hanya fondasi role/status, master, seeder dan halaman publik. Aturan workflow berikut adalah kontrak untuk fase selanjutnya.
+## Stok per UTD
+
+Petugas mencatat setiap penerimaan atau koreksi dengan jumlah kantong positif, alasan dan referensi internal. Koreksi pengurangan hanya memakai saldo tersedia. Semua penambahan memerlukan validasi kesiapan. Koreksi dicatat sebagai mutasi baru. Saldo awal direservasi adalah nol sampai alokasi tiket pada Fase 7. Petugas pengelola dapat menerbitkan atau menarik ringkasan masing-masing saldo. Ringkasan publik hanya mencakup fasilitas dan komponen aktif.
 
 ## Akun dan permission
 

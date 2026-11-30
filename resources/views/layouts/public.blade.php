@@ -16,6 +16,7 @@
             <nav id="public-navigation" aria-label="Navigasi utama" class="mobile-navigation w-full md:w-auto">
                 <div class="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
                     <a class="nav-link" href="{{ route('home') }}#alur-donor">Alur donor</a>
+                    <a class="nav-link" href="{{ route('inventory.summary') }}">Stok darah</a>
                     <a class="nav-link" href="{{ route('home') }}#permintaan-darah">Permintaan darah</a>
                     <a class="nav-link" href="{{ route('home') }}#pertanyaan">Pertanyaan umum</a>
                     <a class="nav-link text-primary" href="{{ route('home') }}#tentang">Tentang layanan</a>

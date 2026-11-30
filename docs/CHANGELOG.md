@@ -1,5 +1,9 @@
 # Changelog
 
+## Fase 6
+
+Menambahkan dua tabel stok dan mutasi, formulir pencatatan per UTD, serta ringkasan publik dengan filter wilayah dan fasilitas. Saldo baru berstatus internal. Riwayat donor dan stok siap pakai berjalan secara independen. Migrasi bersifat aditif.
+
 ## Fase 5
 
 Menambahkan pemeriksaan dan pelaksanaan dengan transaksi yang mengunci booking. Petugas memasukkan nilai terukur, keputusan, alasan dan konfirmasi bahwa hasil terakhir masih berlaku. Setelah donor dimulai, pembatalan booking dan perubahan consent ditutup. Riwayat pribadi memuat hasil selesai terverifikasi. Catatan donor yang dihentikan tetap tersedia di detail pendaftaran. Stok darah siap pakai dikelola melalui fase tersendiri.

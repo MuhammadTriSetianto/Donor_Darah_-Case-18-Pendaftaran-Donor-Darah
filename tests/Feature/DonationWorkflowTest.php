@@ -71,6 +71,7 @@ class DonationWorkflowTest extends TestCase
         $this->post($recordUrl, $end)->assertSessionHasErrors('donation');
         $this->assertEquals($volume, $booking->donation->volume_ml);
         $this->assertEquals($staff->id, $booking->donation->verified_by);
+        $this->assertDatabaseMissing('blood_stocks', ['blood_center_id' => $center->id]);
         $this->signIn($donor)->get(route('user.donation', $booking))->assertOk()->assertSee('Catatan hasil sintetis');
         $history = $this->get(route('user.donations'))->assertOk();
         if ($outcome === 'completed') {

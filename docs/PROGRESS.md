@@ -1,6 +1,6 @@
 # Perkembangan project
 
-**Fase 5 selesai.** Pemeriksaan awal dan ulang, keputusan petugas, mulai/selesai/hentikan donor, serta riwayat pribadi tersedia. Hak pemeriksaan dan pencatatan diberikan per UTD. Tahap berikutnya setelah persetujuan pengguna adalah Fase 6, manajemen stok dan riwayat pergerakan stok.
+**Fase 6 selesai.** Saldo agregat, penerimaan tervalidasi, koreksi, histori mutasi, dan publikasi per fasilitas tersedia. Fase 7 menambahkan tiket permintaan, dokumen privat, verifikasi, reservasi dan penyerahan. Saat menghubungkan tiket, pertahankan kunci transaksi dan catat perubahan saldo tersedia serta direservasi dalam transaksi yang sama dengan alokasi.
 
 ## Riwayat Phase 2
 

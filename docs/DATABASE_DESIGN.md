@@ -1,5 +1,11 @@
 # Rancangan database
 
+## Persediaan darah
+
+`blood_stocks` menyimpan satu saldo per kombinasi UTD, komponen, ABO, dan rhesus dengan indeks unik. Saldo tersedia dan direservasi menggunakan bilangan bulat unsigned dalam kantong. Waktu mutasi terakhir dan status publikasi disimpan terpisah sehingga publikasi tidak menggeser waktu pembaruan stok.
+
+`stock_movements` mereferensikan saldo serta petugas dan menyimpan jenis, perubahan kedua saldo, alasan, referensi, waktu serta kunci permintaan unik. Service mengunci UTD untuk melindungi pembentukan saldo baru, kemudian mengunci baris saldo dan mencatat mutasi dalam transaksi yang sama. Kunci formulir terikat UTD. Pengiriman ulang yang identik mengembalikan mutasi awal, sedangkan penggunaan ulang kunci untuk data lain ditolak.
+
 ## Pemeriksaan dan pelaksanaan donor
 
 `medical_examinations` menyimpan satu baris per pemeriksaan, terkait ke peristiwa persetujuan booking, revisi skrining, dan petugas pemeriksa. Waktu pencatatan berasal dari server. Nilai pengukuran dengan satuan disimpan bersama dalam kolom terenkripsi. Alasan dan catatan juga dienkripsi. Pemeriksaan ulang menambah baris.

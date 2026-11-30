@@ -1,5 +1,9 @@
 # Pengujian Phase 1
 
+## Fase 6
+
+Suite MySQL `donor_app_test` lulus 58 tes dan 554 assertion. Dua proses secara bersamaan mencoba mengurangi satu kantong terakhir. Tepat satu berhasil dan saldo akhir nol dengan dua mutasi termasuk penerimaan awal. Tes HTTP mencakup validasi kesiapan, batas UTD dan peran, kiriman ganda, koreksi, publikasi, filter serta kerahasiaan referensi. Tes pelaksanaan donor memastikan hasil selesai maupun dihentikan tidak membentuk saldo stok. Build Vite dan kompilasi Blade lulus. Tata letak dan navigasi keyboard belum diverifikasi langsung di browser.
+
 ## Fase 5
 
 Suite MySQL terpisah lulus 56 tes dan 509 assertion. Dua skenario HTTP Fase 5 memeriksa hasil selesai dan dihentikan, izin per UTD, keputusan ulang, konsistensi tekanan darah, formulir kedaluwarsa, konfirmasi consent, konfirmasi masa berlaku, penolakan mulai/penutupan ganda, privasi, dan riwayat milik donor. Build Vite serta kompilasi Blade lulus. QA visual browser belum dilakukan. Pint global melaporkan format pada dua seeder yang memiliki perubahan lokal terpisah.

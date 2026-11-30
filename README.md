@@ -8,6 +8,8 @@ Untuk membuat Super Admin baru, jalankan `php artisan app:create-admin` dari ter
 
 ## Fitur saat ini
 
+**Fase 6 — stok darah.** Dari **Petugas & penugasan**, Super Admin memberikan izin `inventory.manage` kepada petugas di UTD terkait. Buka **Penugasan UTD → Detail penugasan → Kelola stok darah** untuk mencatat mutasi dalam kantong, melihat saldo dan menerbitkan ringkasan. Penerimaan atau koreksi penambahan memerlukan izin tambahan `inventory.validate_ready` dan konfirmasi kesiapan oleh petugas. Untuk mencoba, gunakan komponen master, referensi, dan alasan sintetis. Pengunjung dapat membuka `/stok-darah` dan menyaring ringkasan yang diterbitkan berdasarkan fasilitas atau wilayah.
+
 **Fase 5 tersedia.** Di **Petugas & penugasan**, Super Admin dapat menetapkan izin pemeriksaan (`examinations.perform`) dan pencatatan pelaksanaan (`donations.record`) sesuai tugas petugas di UTD. Dari **Penugasan UTD → Detail penugasan → Pemeriksaan dan pelaksanaan donor**, petugas dapat membuka pendaftaran yang sudah disetujui. Tinjau skrining dan konfirmasi persetujuan melalui modul Fase 4. Pendonor melihat keputusan dan alasan melalui detail pendaftaran, serta donor selesai terverifikasi melalui menu **Riwayat donor**.
 
 - Halaman pengantar Bahasa Indonesia dengan navigasi mobile, panduan donor/permintaan dan FAQ.
