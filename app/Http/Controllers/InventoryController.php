@@ -15,14 +15,17 @@ class InventoryController extends Controller
 {
     public function summary(Request $request)
     {
-        $filter = $request->validate(['center' => 'nullable|integer|min:1', 'region' => 'nullable|integer|min:1']);
+        $filter = $request->validate(['center' => 'nullable|integer|min:1', 'region' => 'nullable|integer|min:1', 'component' => 'nullable|integer|min:1', 'blood_group' => 'nullable|in:A,B,AB,O', 'rhesus' => 'nullable|in:positive,negative']);
         $query = BloodStock::where('is_published', true)->whereHas('center', fn ($q) => $q->active())->whereHas('component', fn ($q) => $q->where('is_active', true));
         $centers = BloodCenter::whereIn('id', (clone $query)->select('blood_center_id'))->with('region')->orderBy('name')->get();
         $stocks = $query->when($filter['center'] ?? null, fn ($q, $id) => $q->where('blood_center_id', $id))
+            ->when($filter['component'] ?? null, fn ($q, $id) => $q->where('blood_component_id', $id))
+            ->when($filter['blood_group'] ?? null, fn ($q, $group) => $q->where('blood_group', $group))
+            ->when($filter['rhesus'] ?? null, fn ($q, $rh) => $q->where('rhesus', $rh))
             ->when($filter['region'] ?? null, fn ($q, $id) => $q->whereHas('center', fn ($center) => $center->where('region_id', $id)))
             ->with(['center.region', 'component'])->orderBy('blood_center_id')->orderBy('blood_component_id')->orderBy('blood_group')->orderBy('rhesus')->paginate(24)->withQueryString();
 
-        return view('inventory.summary', compact('stocks', 'centers', 'filter'));
+        return view('inventory.summary', compact('stocks', 'centers', 'filter') + ['components' => BloodComponent::where('is_active', true)->orderBy('code')->pluck('code', 'id')]);
     }
 
     public function index(BloodCenter $bloodCenter)

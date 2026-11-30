@@ -67,6 +67,9 @@ class BookingController extends Controller
     {
         $notice = $request->user()->notifications()->findOrFail($id);
         $notice->markAsRead();
+        if (isset($notice->data['request_id'])) {
+            return redirect()->route('user.requests.show', $notice->data['request_id']);
+        }
 
         return redirect()->route('user.bookings.show', $notice->data['booking_id']);
     }

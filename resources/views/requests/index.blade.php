@@ -1,0 +1,14 @@
+@extends($activeCenter ? 'layouts.internal' : 'layouts.user')
+@section('heading',$activeCenter ? 'Verifikasi permintaan darah' : 'Permintaan darah saya')
+@section('title','Permintaan darah')
+@section('content')
+@if(!$activeCenter)<x-button class="mb-4" :href="route('user.requests.create')">Buat permintaan darah</x-button>@endif
+@forelse($tickets as $ticket)
+<x-card><h2 class="font-semibold">{{ $ticket->component->name }} · {{ $ticket->quantity }} kantong</h2>
+<p>{{ $ticket->center->name }} · {{ $ticket::STATUSES[$ticket->status] }}</p>
+@if($ticket->verified_urgency)<p>Prioritas terverifikasi: {{ $ticket::URGENCY[$ticket->verified_urgency] }}</p>@endif
+<p class="break-all text-sm">Tiket {{ $ticket->request_number }}</p>
+<x-button class="mt-3" variant="secondary" :href="$activeCenter ? route('staff.requests.show',[$activeCenter,$ticket]) : route('user.requests.show',$ticket)">Buka tiket</x-button></x-card>
+@empty<x-feedback.empty-state title="Belum ada tiket permintaan"/>@endforelse
+{{ $tickets->links() }}
+@endsection

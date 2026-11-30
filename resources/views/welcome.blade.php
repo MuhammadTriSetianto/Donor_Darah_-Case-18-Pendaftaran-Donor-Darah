@@ -72,6 +72,7 @@
             <div>
                 <p class="eyebrow">PANDUAN PERMINTAAN DARAH</p>
                 <h2 id="request-heading" class="section-title mt-3">Kebutuhan jelas.<br>Proses terarah.</h2>
+                <x-button class="mt-4" :href="route('user.requests.create')">Ajukan permintaan darah</x-button>
                 <p class="mt-5 max-w-lg leading-8 text-slate-600">Pengajuan ditinjau petugas UTD tujuan berdasarkan dokumen resmi. Informasi stok bersifat indikatif; ketersediaan dan penyerahan tetap memerlukan konfirmasi petugas.</p>
                 <div class="mt-7"><x-feedback.alert tone="warning" title="Untuk kebutuhan mendesak">Segera hubungi rumah sakit atau fasilitas kesehatan yang menangani pasien. Jangan menunggu pengajuan melalui prototipe ini.</x-feedback.alert></div>
             </div>

@@ -37,7 +37,8 @@
 {{ $stocks->links() }}
 <h2 class="text-xl font-bold">Riwayat mutasi</h2>
 @forelse($movements as $entry)
-<x-card><h3 class="font-bold">{{ $movementType::TYPES[$entry->movement_type] }} · {{ $entry->available_delta > 0 ? '+' : '' }}{{ $entry->available_delta }} kantong</h3>
+<x-card><h3 class="font-bold">{{ $movementType::LABELS[$entry->movement_type] }}</h3>
+<p>Tersedia {{ $entry->available_delta > 0 ? '+' : '' }}{{ $entry->available_delta }} · Direservasi {{ $entry->reserved_delta > 0 ? '+' : '' }}{{ $entry->reserved_delta }} kantong</p>
 <p>{{ $entry->stock->component->name }} · {{ $entry->stock->blood_group }} · {{ $stockType::RHESUS[$entry->stock->rhesus] }}</p>
 <p>{{ $entry->actor->name }} · {{ $entry->occurred_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</p>
 <p>Referensi: {{ $entry->reference }}</p><p>{{ $entry->reason }}</p></x-card>

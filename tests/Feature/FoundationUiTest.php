@@ -30,13 +30,10 @@ class FoundationUiTest extends TestCase
         $response->assertSee(route('login'))->assertSee(route('register'));
     }
 
-    public function test_private_endpoints_require_login_and_future_workflows_remain_unavailable(): void
+    public function test_private_endpoints_require_login(): void
     {
-        foreach (['/dashboard', '/staff/dashboard', '/admin/dashboard'] as $path) {
+        foreach (['/dashboard', '/staff/dashboard', '/admin/dashboard', '/permintaan-darah'] as $path) {
             $this->get($path)->assertRedirect(route('login'));
-        }
-        foreach (['/permintaan-darah'] as $path) {
-            $this->get($path)->assertNotFound();
         }
     }
 

@@ -41,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
                         ['route' => 'user.bookings.index', 'label' => 'Pendaftaran saya'],
                         ['route' => 'user.donations', 'label' => 'Riwayat donor'],
                         ['route' => 'inventory.summary', 'label' => 'Stok darah'],
+                        ['route' => 'user.requests.index', 'label' => 'Permintaan darah'],
                         ['route' => 'user.notifications', 'label' => 'Notifikasi'],
                         ['route' => 'user.profile.edit', 'label' => 'Profil saya'],
                     ],

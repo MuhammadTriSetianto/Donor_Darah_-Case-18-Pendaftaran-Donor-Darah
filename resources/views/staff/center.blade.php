@@ -5,6 +5,7 @@
 <x-card>
     <p class="mb-5 text-slate-600">{{ $activeCenter->address }}</p>
     <h2 class="text-xl font-bold">Izin Anda di UTD ini</h2>
+    @can('requests.verify',$activeCenter)<x-button :href="route('staff.requests.index',$activeCenter)" class="my-4">Verifikasi permintaan darah</x-button>@endcan
     @can('inventory.manage',$activeCenter)<x-button :href="route('staff.inventory',$activeCenter)" class="my-4">Kelola stok darah</x-button>@endcan
     @canany(['examinations.perform','donations.record'], $activeCenter)
     <x-button :href="route('staff.donations',$activeCenter)" class="my-4">Pemeriksaan dan pelaksanaan donor</x-button>

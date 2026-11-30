@@ -11,6 +11,8 @@ class StockMovement extends Model
 
     public const TYPES = ['receipt' => 'Penerimaan siap pakai', 'increase' => 'Koreksi penambahan', 'decrease' => 'Koreksi pengurangan'];
 
+    public const LABELS = self::TYPES + ['reserve' => 'Reservasi tiket', 'release' => 'Pengembalian reservasi', 'handover' => 'Penyerahan'];
+
     protected $guarded = ['id'];
 
     protected $casts = ['occurred_at' => 'immutable_datetime'];

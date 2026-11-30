@@ -1,5 +1,11 @@
 # Rancangan database
 
+## Tiket dan alokasi
+
+- `blood_requests` menyimpan nomor unik, pemohon, UTD, rumah sakit, komponen, ABO, rhesus, jumlah, urgensi pengajuan dan hasil verifikasi, status, serta nomor revisi untuk mendeteksi formulir kedaluwarsa. Wilayah mengikuti rumah sakit yang dipilih. Catatan pemohon dienkripsi.
+- `blood_request_documents` menyimpan satu referensi berkas privat per unggahan dengan MIME, ukuran, aktor serta hasil dan waktu verifikasi. Unggahan baru mempertahankan versi sebelumnya. `blood_request_events` menyimpan status, aktor, waktu dan alasan terenkripsi untuk riwayat pemohon.
+- `stock_allocations` mengaitkan satu tiket dengan satu saldo melalui FK unik pada tiket. Setiap reservasi, pelepasan dan penyerahan terhubung melalui `stock_movements.stock_allocation_id`. Reservasi memindahkan jumlah penuh dari tersedia ke direservasi. Pelepasan membalik perpindahan itu. Penyerahan mengurangi saldo direservasi. Seluruh perubahan termasuk notifikasi status tersimpan dalam transaksi tiket.
+
 ## Persediaan darah
 
 `blood_stocks` menyimpan satu saldo per kombinasi UTD, komponen, ABO, dan rhesus dengan indeks unik. Saldo tersedia dan direservasi menggunakan bilangan bulat unsigned dalam kantong. Waktu mutasi terakhir dan status publikasi disimpan terpisah sehingga publikasi tidak menggeser waktu pembaruan stok.

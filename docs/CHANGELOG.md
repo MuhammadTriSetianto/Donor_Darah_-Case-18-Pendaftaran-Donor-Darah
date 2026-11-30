@@ -1,5 +1,9 @@
 # Changelog
 
+## Fase 7
+
+Menambahkan tiket permintaan darah, dokumen pengantar PDF pada disk privat, tinjauan UTD, riwayat dan notifikasi, serta alokasi seluruh kebutuhan dengan pencatatan stok atomik. Filter ringkasan stok mencakup komponen, ABO dan rhesus. Migrasi menambah empat tabel dan satu FK nullable pada histori mutasi lama.
+
 ## Fase 6
 
 Menambahkan dua tabel stok dan mutasi, formulir pencatatan per UTD, serta ringkasan publik dengan filter wilayah dan fasilitas. Saldo baru berstatus internal. Riwayat donor dan stok siap pakai berjalan secara independen. Migrasi bersifat aditif.

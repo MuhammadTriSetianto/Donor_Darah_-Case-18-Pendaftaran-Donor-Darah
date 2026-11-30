@@ -1,6 +1,6 @@
 # Perkembangan project
 
-**Fase 6 selesai.** Saldo agregat, penerimaan tervalidasi, koreksi, histori mutasi, dan publikasi per fasilitas tersedia. Fase 7 menambahkan tiket permintaan, dokumen privat, verifikasi, reservasi dan penyerahan. Saat menghubungkan tiket, pertahankan kunci transaksi dan catat perubahan saldo tersedia serta direservasi dalam transaksi yang sama dengan alokasi.
+**Fase 7 selesai.** Pengajuan, dokumen privat berversi, keputusan petugas, notifikasi, alokasi penuh, pelepasan dan penyerahan tersedia. Reservasi mengunci tiket dan saldo UTD. Tahap berikutnya adalah Fase 8 sesuai roadmap MVP setelah persetujuan pengguna.
 
 ## Riwayat Phase 2
 

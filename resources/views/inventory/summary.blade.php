@@ -7,6 +7,9 @@
 <form method="GET" action="{{ route('inventory.summary') }}" class="grid items-end gap-3 sm:grid-cols-3">
 <x-form.select name="region" label="Wilayah fasilitas" placeholder="Semua wilayah" :options="$centers->pluck('region.name','region_id')" :value="$filter['region'] ?? null"/>
 <x-form.select name="center" label="UTD" placeholder="Semua UTD" :options="$centers->pluck('name','id')" :value="$filter['center'] ?? null"/>
+<x-form.select name="component" label="Komponen" placeholder="Semua komponen" :options="$components" :value="$filter['component'] ?? null"/>
+<x-form.select name="blood_group" label="Golongan darah" placeholder="Semua golongan" :options="\App\Models\BloodStock::GROUPS" :value="$filter['blood_group'] ?? null"/>
+<x-form.select name="rhesus" label="Rhesus" placeholder="Semua rhesus" :options="\App\Models\BloodStock::RHESUS" :value="$filter['rhesus'] ?? null"/>
 <x-button type="submit">Tampilkan stok</x-button>
 </form>
 <div class="grid gap-3 md:grid-cols-2">

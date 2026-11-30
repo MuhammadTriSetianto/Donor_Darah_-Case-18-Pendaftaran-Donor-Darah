@@ -1,5 +1,9 @@
 # Pengujian Phase 1
 
+## Fase 7
+
+Suite MySQL terpisah lulus 63 tes dan 745 assertion. Tes HTTP menggunakan surat PDF sintetis pada disk uji dan mencakup pemilik tiket, akses lintas UTD, penolakan Super Admin pada dokumen, file invalid, revisi, alasan keputusan, urgensi, status kedaluwarsa, pembatalan, penyerahan penuh serta notifikasi. Dua proses dengan koneksi MySQL terpisah mencoba mereservasi kantong terakhir untuk dua tiket terverifikasi. Hanya satu reservasi berhasil. Build Vite serta kompilasi Blade lulus. Pengujian visual dan navigasi keyboard di browser masih menunggu QA Fase 8.
+
 ## Fase 6
 
 Suite MySQL `donor_app_test` lulus 58 tes dan 554 assertion. Dua proses secara bersamaan mencoba mengurangi satu kantong terakhir. Tepat satu berhasil dan saldo akhir nol dengan dua mutasi termasuk penerimaan awal. Tes HTTP mencakup validasi kesiapan, batas UTD dan peran, kiriman ganda, koreksi, publikasi, filter serta kerahasiaan referensi. Tes pelaksanaan donor memastikan hasil selesai maupun dihentikan tidak membentuk saldo stok. Build Vite dan kompilasi Blade lulus. Tata letak dan navigasi keyboard belum diverifikasi langsung di browser.
