@@ -3,7 +3,6 @@
 @section('title','Detail pendaftaran')
 @section('content')
 @if($booking->status === 'approved')
-<x-button class="mb-4" :href="route('user.donation',$booking)">Lihat hasil pemeriksaan dan donor</x-button>
 <x-button class="mb-4" :href="route('user.screening',$booking)">Buka skrining dan persetujuan</x-button>
 @endif
 <x-card><h2 class="text-xl font-bold">{{ $booking->schedule->title }}</h2><p>{{ $booking->schedule->center->name }} · {{ $booking->schedule->location }}</p><p>{{ $booking->schedule->start_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</p><p class="my-3">Nomor pendaftaran: {{ $booking->registration_number }}</p><p>Status: {{ $booking::STATUSES[$booking->status] }}</p>@if($booking->status==='approved')<p>Nomor antrean: {{ $booking->queue_number }}. Kelayakan donor akan ditentukan petugas setelah pemeriksaan.</p>@endif

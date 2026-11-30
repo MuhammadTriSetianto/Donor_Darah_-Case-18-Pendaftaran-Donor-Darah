@@ -37,13 +37,6 @@ class DonationController extends Controller
         return response()->view('donation.queue', ['activeCenter' => $bloodCenter, 'bookings' => $bookings])->header('Cache-Control', 'private, no-store');
     }
 
-    public function result(Request $request, DonationRegistration $booking)
-    {
-        abort_unless($request->user()->id === $booking->user_id, 403);
-
-        return $this->detail($request, $booking);
-    }
-
     public function show(Request $request, BloodCenter $bloodCenter, DonationRegistration $booking)
     {
         $this->authorizeStaff($request, $bloodCenter);

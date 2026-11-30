@@ -19,7 +19,6 @@
 <div><dt class="font-semibold">Keluhan</dt><dd>{{ $record->symptoms ?: 'Tidak ada' }}</dd></div>
 <div><dt class="font-semibold">Catatan tindakan</dt><dd>{{ $record->actions ?: 'Tidak ada' }}</dd></div>
 </dl>
-<a class="nav-link mt-5 text-primary" href="{{ route('user.donation',$record->booking) }}">Buka halaman hasil lengkap</a>
 </x-modal>
 @empty
 <x-feedback.empty-state title="Belum ada donor selesai terverifikasi"/>
