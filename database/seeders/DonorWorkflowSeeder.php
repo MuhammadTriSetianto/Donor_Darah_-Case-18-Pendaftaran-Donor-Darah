@@ -20,7 +20,7 @@ class DonorWorkflowSeeder extends Seeder
     public function run(BookingService $bookings, ScreeningService $screenings): void
     {
         if (! app()->environment(['local', 'testing'])) {
-            throw new LogicException('Simulasi hanya tersedia di lingkungan local atau testing.');
+            throw new LogicException(' hanya tersedia di lingkungan local atau testing.');
         }
 
         $credentials = DB::transaction(function () use ($bookings, $screenings) {
@@ -32,12 +32,12 @@ class DonorWorkflowSeeder extends Seeder
                 return [];
             }
             if ($existing !== 0) {
-                throw new LogicException('Salah satu alamat akun simulasi sudah digunakan. Akun lama dipertahankan.');
+                throw new LogicException('Salah satu alamat akun sudah digunakan. Akun lama dipertahankan.');
             }
 
-            $credentials = [$staffEmail => Str::password(20), $donorEmail => Str::password(20)];
-            $staff = $this->account($staffEmail, $credentials[$staffEmail], 'Petugas UTD Simulasi', UserRole::MedicalStaff);
-            $donor = $this->account($donorEmail, $credentials[$donorEmail], 'Pendonor Simulasi', UserRole::User);
+            $credentials = [$staffEmail => "staff12456", $donorEmail => "donor12456"];
+            $staff = $this->account($staffEmail, $credentials[$staffEmail], 'Petugas UTD ', UserRole::MedicalStaff);
+            $donor = $this->account($donorEmail, $credentials[$donorEmail], 'Pendonor ', UserRole::User);
             $assignment = $staff->staffAssignments()->create(['blood_center_id' => $center->id, 'active_from' => now()]);
             foreach ([StaffPermission::ManageSchedules, StaffPermission::ReviewScreenings] as $permission) {
                 $assignment->permissions()->create(['permission' => $permission]);
@@ -46,8 +46,8 @@ class DonorWorkflowSeeder extends Seeder
             $start = now('Asia/Jakarta')->addWeek()->setTime(9, 0)->setTimezone(config('app.timezone'));
             $schedule = DonationSchedule::create([
                 'blood_center_id' => $center->id, 'created_by' => $staff->id,
-                'title' => 'Donor reguler (Simulasi)', 'event_type' => 'regular',
-                'location' => 'Aula UTD Simulasi', 'capacity' => 10,
+                'title' => 'Donor reguler ()', 'event_type' => 'regular',
+                'location' => 'Aula UTD ', 'capacity' => 10,
                 'start_at' => $start, 'end_at' => $start->copy()->addHours(3), 'is_active' => true,
             ]);
             $booking = $bookings->register($donor, $schedule);
@@ -55,7 +55,7 @@ class DonorWorkflowSeeder extends Seeder
             $initial = ['approval' => $screenings->approval($booking->refresh()), 'revision' => 0];
             $screenings->save($booking, $donor->id, $initial + [
                 'status' => 'submitted',
-                'answers' => ['condition' => 'Tanpa keluhan (simulasi)', 'medicines' => 'Tidak ada (simulasi)', 'history' => 'Donor pertama (simulasi)'],
+                'answers' => ['condition' => 'Tanpa keluhan ()', 'medicines' => 'Tidak ada ()', 'history' => 'Donor pertama ()'],
             ]);
             $screenings->save($booking, $donor->id, $initial + ['status' => 'agreed']);
 
@@ -63,7 +63,7 @@ class DonorWorkflowSeeder extends Seeder
         });
 
         foreach ($credentials as $email => $password) {
-            $this->command?->line("Login simulasi: {$email} | {$password}");
+            $this->command?->line("Login : {$email} | {$password}");
         }
     }
 

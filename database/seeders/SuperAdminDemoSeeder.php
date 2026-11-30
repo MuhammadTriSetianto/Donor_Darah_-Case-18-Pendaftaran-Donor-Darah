@@ -20,7 +20,7 @@ class SuperAdminDemoSeeder extends Seeder
         }
 
         $email = 'admin.demo@example.test';
-        $password = Str::password(24);
+        $password = "admin1246";
         $created = DB::transaction(function () use ($audit, $email, $password) {
             $user = User::firstOrCreate(['email' => $email], [
                 'name' => 'Super Admin Simulasi',
