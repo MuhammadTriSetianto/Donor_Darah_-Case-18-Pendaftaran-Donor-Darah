@@ -25,7 +25,7 @@ class StaffController extends Controller
         $query = User::where('role', UserRole::MedicalStaff)->withCount('staffAssignments');
         $query->when($data['q'] ?? null, fn ($q, $term) => $q->where(fn ($q) => $q->where('name', 'like', '%'.$term.'%')->orWhere('email', 'like', '%'.$term.'%')));
 
-        return view('admin.staff.index', ['staffMembers' => $query->orderBy('name')->paginate(15)->withQueryString()]);
+        return view('admin.staff.index', ['staffMembers' => $query->orderBy('name')->paginate(10)->withQueryString()]);
     }
 
     public function create()

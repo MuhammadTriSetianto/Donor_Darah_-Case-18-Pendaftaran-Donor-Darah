@@ -27,7 +27,7 @@ class MasterDataController extends Controller
         $query->when($input['q'] ?? null, fn ($q, $term) => $q->where(fn ($q) => $q->where('name', 'like', '%'.$term.'%')->orWhere('code', 'like', '%'.$term.'%')));
         $query->when($input['status'] ?? null, fn ($q, $status) => $q->where('is_active', $status === 'active'));
 
-        return view('admin.master.index', ['kind' => $kind, 'records' => $query->orderBy('name')->paginate(15)->withQueryString()]);
+        return view('admin.master.index', ['kind' => $kind, 'records' => $query->orderBy('name')->paginate(10)->withQueryString()]);
     }
 
     public function create(string $resource)
