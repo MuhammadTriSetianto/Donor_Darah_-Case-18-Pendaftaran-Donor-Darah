@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class HealthScreening extends Model
 {
-    public const VERSION = 'demo-1';
+    public const VERSION = 'screening-1';
 
     public const QUESTIONS = [
         'condition' => 'Bagaimana kondisi Anda saat ini? Sebutkan keluhan bila ada.',

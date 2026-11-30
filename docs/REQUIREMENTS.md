@@ -6,7 +6,7 @@ Autentikasi, persetujuan/pembekuan akun, profil, penugasan, izin per UTD dan CRU
 
 ## Catatan foundation dan rancangan awal
 
-Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bahasa Inggris, seluruh demo/test sintetis.
+Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bahasa Inggris, seluruh data pengujian sintetis.
 
 | Kebutuhan | Lokasi implementasi/target | Status |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bah
 | Medical Staff dan Super Admin terpisah | UserRole; shared internal layout | Enum/layout tersedia, permission belum |
 | Autentikasi, verifikasi, profil, CRUD | Fase 2 | Belum |
 | Jadwal, booking, notifikasi status | Fase 3 | Tersedia |
-| Skrining dan informed consent | Fase 4 | Tersedia dengan formulir dan dokumen simulasi versi demo-1 |
+| Skrining dan informed consent | Fase 4 | Tersedia dengan formulir dan dokumen berversi |
 | Pemeriksaan/pelaksanaan/riwayat donor | Fase 5 | Tersedia |
 | Stok siap pakai dan ledger | Fase 6 | Penerimaan, koreksi, saldo, histori dan ringkasan terbit tersedia |
 | Permintaan, file privat, verifikasi, alokasi | Fase 7 | Tersedia termasuk revisi, riwayat, notifikasi, pelepasan dan penyerahan |

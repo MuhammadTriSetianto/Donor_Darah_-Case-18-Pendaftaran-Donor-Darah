@@ -12,7 +12,7 @@ Kata sandi di-hash, sesi diregenerasi saat login, pembekuan mencabut sesi. Golon
 - Password memakai cast hashed; password dan remember_token tidak diserialisasi.
 - FK RESTRICT untuk referensi master dan pemeriksa, code/email unik.
 - Seeder local/testing saja, tidak menciptakan admin. Password akun sintetis acak, tidak dicetak, tidak ditimpa saat seeding ulang.
-- Factory password tetap hanya untuk test; tidak digunakan untuk akun demo seeder.
+- Factory password tetap hanya untuk test; tidak digunakan untuk akun seeder lokal.
 - Blade escaping, label/error form, secret password tidak diisi ulang.
 - Tidak ada endpoint autentikasi, dashboard, mutasi medis, upload atau akses file kesehatan pada fase ini.
 - .env, .env.testing, .local, SQL dump, SQLite, dependency dan private storage diabaikan Git.
@@ -31,4 +31,4 @@ Data kesehatan tidak masuk log umum, URL, localStorage, notification payload ata
 
 Belum ada klaim kesiapan klinis, pemenuhan standar privasi, atau audit keamanan produksi. APP_DEBUG harus false pada produksi; HTTPS, backup/restore teruji, akun DB least privilege produksi dan pengelolaan secret diperlukan.
 
-Kelayakan medis serta stok siap digunakan ditentukan petugas berwenang. Aplikasi tidak mendiagnosis, menentukan kompatibilitas transfusi, atau menggantikan kanal darurat. Pengujian dan demonstrasi hanya memakai data sintetis.
+Kelayakan medis serta stok siap digunakan ditentukan petugas berwenang. Aplikasi tidak mendiagnosis, menentukan kompatibilitas transfusi, atau menggantikan kanal darurat. Pengujian hanya memakai data sintetis.

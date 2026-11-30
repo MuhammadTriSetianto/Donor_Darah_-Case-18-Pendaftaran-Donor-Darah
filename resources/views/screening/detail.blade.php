@@ -12,7 +12,7 @@
 <p>{{ $booking->user->name }} · {{ $booking->schedule->title }} · Antrean {{ $booking->queue_number }}</p>
 <x-card>
 <h2 class="text-xl font-bold">Skrining kesehatan</h2>
-<p>Formulir simulasi {{ $form::VERSION }}. Gunakan data sintetis.</p>
+<p>Formulir versi {{ $form::VERSION }}.</p>
 <p class="my-3 font-semibold">{{ $screening ? $form::LABELS[$screening->status] : 'Belum dikirim' }}</p>
 @if(!$clinical && in_array($screening?->status,[null,'draft','revision'],true))
 @if($note = $screenings->firstWhere('status','revision')?->review_note)<p class="mb-4">Permintaan perbaikan terakhir: {{ $note }}</p>@endif
@@ -54,11 +54,11 @@
 @endif
 </x-card>
 <x-card><h2 class="text-xl font-bold">Persetujuan tindakan donor</h2>
-<p class="my-2">Dokumen simulasi {{ $document::VERSION }}</p><p>{{ $document::DOCUMENTS[$document::VERSION] }}</p>
+<p class="my-2">Dokumen versi {{ $document::VERSION }}</p><p>{{ $document::DOCUMENTS[$document::VERSION] }}</p>
 <p class="my-3 font-semibold">{{ $consent ? $document::LABELS[$consent->status] : 'Belum ada keputusan' }}</p>
 @if(!$booking->donation()->exists())
 <x-button type="button" data-modal-open="consent-form">Buka pilihan persetujuan</x-button>
-<x-modal id="consent-form" title="Persetujuan tindakan donor" description="Baca dokumen simulasi sebelum memilih keputusan.">
+<x-modal id="consent-form" title="Persetujuan tindakan donor" description="Baca dokumen sebelum memilih keputusan.">
 <form method="POST" class="flex flex-wrap gap-3">@csrf
 <input type="hidden" name="approval" value="{{ $approval }}">
 <input type="hidden" name="revision" value="{{ $consent?->revision ?? 0 }}">

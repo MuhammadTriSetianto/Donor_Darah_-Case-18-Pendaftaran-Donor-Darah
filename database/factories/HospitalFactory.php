@@ -15,7 +15,7 @@ class HospitalFactory extends Factory
             'region_id' => Region::factory(),
             'code' => 'TEST-RS-'.fake()->unique()->numerify('########'),
             'name' => 'Rumah Sakit Contoh '.fake()->numerify('####'),
-            'address' => 'Jalan Simulasi No. 2, Wilayah Contoh',
+            'address' => 'Jalan Harapan No. 2, Wilayah Contoh',
             'contact' => 'rs@example.test',
             'is_active' => true,
         ];

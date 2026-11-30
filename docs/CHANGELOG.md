@@ -34,7 +34,7 @@ Commit implementasi: 1744938 pada feature/foundation. Dokumentasi hasil fase dic
 - Menginisialisasi Git dan branch feature/foundation; baseline c548995 mencakup skeleton, aturan ignore dan lockfile frontend hasil instalasi.
 - Menyiapkan MySQL aplikasi/test terpisah tanpa menghapus SQLite existing.
 - Menambah kolom akun, enum, master wilayah/UTD/RS, relasi, foreign key dan unique constraints.
-- Menambah factory dan seeder sintetis idempotent tanpa admin/password demo tetap.
+- Menambah factory dan seeder sintetis idempotent tanpa admin/password tetap.
 - Mengganti welcome Laravel dengan halaman pengantar donor, permintaan dan FAQ; menambah shared layouts dan komponen Blade.
 - Menambah enam design tokens Tailwind, navigasi mobile, form error semantics dan guard double submit opt-in.
 - Memperbaiki setup script agar tidak merotasi key existing dan menghapus Pail dari dev command untuk kompatibilitas Windows.

@@ -24,28 +24,28 @@ class FoundationSeeder extends Seeder
             foreach (['WB' => 'Whole Blood', 'PRC' => 'Packed Red Cells', 'PLT' => 'Trombosit'] as $code => $name) {
                 BloodComponent::firstOrCreate(['code' => $code], ['name' => $name]);
             }
-            $province = Region::firstOrCreate(['code' => 'DEMO-PROVINCE'], [
-                'name' => 'Provinsi Simulasi',
+            $province = Region::firstOrCreate(['code' => 'HARAPAN-PROVINCE'], [
+                'name' => 'Provinsi Harapan',
             ]);
-            $city = Region::firstOrCreate(['code' => 'DEMO-CITY'], [
-                'name' => 'Kota Harapan (Simulasi)',
+            $city = Region::firstOrCreate(['code' => 'HARAPAN-CITY'], [
+                'name' => 'Kota Harapan',
                 'parent_id' => $province->id,
             ]);
 
-            BloodCenter::firstOrCreate(['code' => 'DEMO-UTD'], [
+            BloodCenter::firstOrCreate(['code' => 'HARAPAN-UTD'], [
                 'region_id' => $city->id,
-                'name' => 'UTD Harapan (Simulasi)',
-                'address' => 'Jalan Simulasi No. 1, Kota Harapan',
+                'name' => 'UTD Harapan',
+                'address' => 'Jalan Harapan No. 1, Kota Harapan',
                 'contact' => 'utd@example.test',
             ]);
-            Hospital::firstOrCreate(['code' => 'DEMO-HOSPITAL'], [
+            Hospital::firstOrCreate(['code' => 'HARAPAN-HOSPITAL'], [
                 'region_id' => $city->id,
-                'name' => 'RS Harapan (Simulasi)',
-                'address' => 'Jalan Simulasi No. 2, Kota Harapan',
+                'name' => 'RS Harapan',
+                'address' => 'Jalan Harapan No. 2, Kota Harapan',
                 'contact' => 'rs@example.test',
             ]);
             User::firstOrCreate(['email' => 'pengguna@example.test'], [
-                'name' => 'Pengguna Demonstrasi',
+                'name' => 'Pengguna Contoh',
                 'password' => Str::random(64),
             ]);
         });
