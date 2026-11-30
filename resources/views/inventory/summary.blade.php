@@ -1,8 +1,10 @@
-@extends('layouts.public')
+@php($dashboard = auth()->user()?->account_status === \App\Enums\AccountStatus::Approved)
+@extends($dashboard ? (auth()->user()->role === \App\Enums\UserRole::User ? 'layouts.user' : 'layouts.internal') : 'layouts.public')
+@section('heading','Stok darah per UTD')
 @section('title','Stok darah per UTD')
 @section('content')
-<div class="page-container space-y-6 py-10">
-<h1 class="text-3xl font-bold">Stok darah per UTD</h1>
+<div @class(['space-y-6','page-container py-10'=>!$dashboard])>
+@unless($dashboard)<h1 class="text-3xl font-bold">Stok darah per UTD</h1>@endunless
 <p>Jumlah kantong tersedia sesuai pembaruan terakhir dari fasilitas. Hubungi UTD untuk memastikan ketersediaan.</p>
 <form method="GET" action="{{ route('inventory.summary') }}" class="grid items-end gap-3 sm:grid-cols-3">
 <x-form.select name="region" label="Wilayah fasilitas" placeholder="Semua wilayah" :options="$centers->pluck('region.name','region_id')" :value="$filter['region'] ?? null"/>

@@ -1,4 +1,13 @@
 import './bootstrap';
+import './workspace';
+import './live-results';
+
+document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !link || link.target || link.hasAttribute('download')) return;
+    if (link.origin === location.origin && link.pathname !== location.pathname && !link.pathname.includes('/dokumen/')) document.body.classList.add('is-navigating');
+});
+window.addEventListener('pageshow', () => document.body.classList.remove('is-navigating'));
 
 document.documentElement.classList.add('js');
 
@@ -24,8 +33,9 @@ document.querySelectorAll('[data-nav-toggle]').forEach((button) => {
 });
 
 // Opt-in for mutation forms; never caches form values or health information.
-document.querySelectorAll('form[data-prevent-double-submit]').forEach((form) => {
-    form.addEventListener('submit', (event) => {
+document.addEventListener('submit', (event) => {
+        const form = event.target;
+        if (!form.matches('form[data-prevent-double-submit]')) return;
         if (form.dataset.submitting === 'true') {
             event.preventDefault();
             return;
@@ -34,7 +44,6 @@ document.querySelectorAll('form[data-prevent-double-submit]').forEach((form) => 
         form.setAttribute('aria-busy', 'true');
         // Preserve the clicked submitter's name/value in the outgoing request.
         form.querySelectorAll('[type="submit"]').forEach((button) => button.setAttribute('aria-disabled', 'true'));
-    });
 });
 
 window.addEventListener('pageshow', () => {

@@ -11,6 +11,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-background text-text antialiased">
+    <div class="page-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     @yield('body')
 </body>

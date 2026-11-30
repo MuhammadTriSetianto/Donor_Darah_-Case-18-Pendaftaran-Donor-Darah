@@ -16,8 +16,9 @@ class BookingController extends Controller
 {
     public function schedules(Request $request)
     {
-        $filters = $request->validate(['type' => ['nullable', Rule::in(array_keys(DonationSchedule::TYPES))], 'region' => ['nullable', 'integer'], 'date' => ['nullable', 'date_format:Y-m-d']]);
+        $filters = $request->validate(['q' => 'nullable|string|max:100', 'type' => ['nullable', Rule::in(array_keys(DonationSchedule::TYPES))], 'region' => ['nullable', 'integer'], 'date' => ['nullable', 'date_format:Y-m-d']]);
         $query = DonationSchedule::with('center.region')->whereHas('center', fn ($q) => $q->active())->where('is_active', true)->where('start_at', '>', now())->withCount(['registrations as approved_count' => fn ($q) => $q->where('status', 'approved')]);
+        $query->search($filters['q'] ?? null);
         if ($filters['type'] ?? null) {
             $query->where('event_type', $filters['type']);
         }
@@ -41,7 +42,13 @@ class BookingController extends Controller
 
     public function index(Request $request)
     {
-        return view('user.bookings', ['bookings' => DonationRegistration::with('schedule.center')->where('user_id', $request->user()->id)->latest('updated_at')->paginate(15)]);
+        $filters = $request->validate(['q' => 'nullable|string|max:100', 'status' => ['nullable', Rule::in(array_keys(DonationRegistration::STATUSES))]]);
+        $bookings = DonationRegistration::with('schedule.center')->where('user_id', $request->user()->id)
+            ->whereHas('schedule', fn ($q) => $q->search($filters['q'] ?? null))
+            ->when($filters['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
+            ->latest('updated_at')->paginate(15)->withQueryString();
+
+        return view('user.bookings', compact('bookings'));
     }
 
     public function show(Request $request, DonationRegistration $booking)
@@ -60,7 +67,10 @@ class BookingController extends Controller
 
     public function notifications(Request $request)
     {
-        return view('user.notifications', ['notifications' => $request->user()->notifications()->paginate(15)]);
+        $unreadOnly = $request->query('tampil') === 'belum-dibaca';
+        $query = $unreadOnly ? $request->user()->unreadNotifications() : $request->user()->notifications();
+
+        return view('user.notifications', ['notifications' => $query->paginate(15)->withQueryString(), 'unreadOnly' => $unreadOnly]);
     }
 
     public function read(Request $request, string $id)

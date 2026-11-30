@@ -20,6 +20,17 @@ class DonationSchedule extends Model
         return $this->belongsTo(BloodCenter::class, 'blood_center_id');
     }
 
+    public function scopeSearch($query, ?string $term)
+    {
+        if (trim((string) $term) === '') {
+            return $query;
+        }
+        $like = '%'.addcslashes(trim($term), '\\%_').'%';
+
+        return $query->where(fn ($q) => $q->where('title', 'like', $like)->orWhere('location', 'like', $like)
+            ->orWhereHas('center', fn ($center) => $center->where('name', 'like', $like)));
+    }
+
     public function registrations()
     {
         return $this->hasMany(DonationRegistration::class);

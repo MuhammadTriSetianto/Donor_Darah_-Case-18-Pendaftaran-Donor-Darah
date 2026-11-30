@@ -1,4 +1,5 @@
 <form method="POST" action="{{ isset($schedule) ? route('staff.schedules.update',[$center,$schedule]) : route('staff.schedules.store',$center) }}" class="grid gap-4 sm:grid-cols-2" data-prevent-double-submit>@csrf @isset($schedule) @method('PUT') @endisset
+<p class="action-help sm:col-span-2">Jadwal aktif dapat dipilih pendonor selama masih mendatang. Arsipkan jadwal untuk menutup pendaftaran baru.</p>
 <x-form.input name="title" label="Nama kegiatan" :value="$schedule->title ?? ''" :required="true"/>
 <x-form.select name="event_type" label="Jenis kegiatan" :options="\App\Models\DonationSchedule::TYPES" :value="$schedule->event_type ?? 'regular'" :required="true"/>
 <x-form.input name="location" label="Lokasi" :value="$schedule->location ?? ''" :required="true"/>

@@ -10,6 +10,7 @@
 <div class="space-y-6">
 <x-card><h2 class="text-xl font-bold">Catat mutasi</h2>
 <form method="POST" action="{{ route('staff.inventory.record',$activeCenter) }}" class="mt-4 grid gap-4">@csrf
+<p class="action-help">Penerimaan dan koreksi penambahan menaikkan saldo tersedia. Pilih koreksi pengurangan untuk mengurangi saldo. Setiap pencatatan masuk ke riwayat mutasi.</p>
 <input type="hidden" name="idempotency_key" value="{{ old('idempotency_key',(string)\Illuminate\Support\Str::uuid()) }}">
 <div class="grid gap-4 sm:grid-cols-2">
 <x-form.select name="movement_type" label="Jenis mutasi" :options="$validateReady ? $movementType::TYPES : ['decrease'=>$movementType::TYPES['decrease']]" :required="true"/>
@@ -30,6 +31,7 @@
 <x-card><h3 class="font-bold">{{ $stock->component->name }} · {{ $stock->blood_group }} · {{ $stockType::RHESUS[$stock->rhesus] }}</h3>
 <p>Tersedia {{ $stock->available_quantity }} kantong · Direservasi {{ $stock->reserved_quantity }} kantong</p>
 <p>Publikasi: {{ $stock->is_published ? 'Terbit' : 'Internal' }}</p>
+<p class="action-help">Terbitkan agar jumlah tersedia terlihat di halaman stok publik. Tarik publikasi untuk menyembunyikan ringkasan ini.</p>
 <form class="mt-3" method="POST" action="{{ route('staff.inventory.publish',[$activeCenter,$stock]) }}">@csrf @method('PATCH')
 <input type="hidden" name="published" value="{{ $stock->is_published ? 0 : 1 }}">
 <x-button type="submit" variant="secondary">{{ $stock->is_published ? 'Tarik ringkasan publik' : 'Terbitkan ringkasan' }}</x-button></form></x-card>

@@ -6,6 +6,7 @@
     <x-feedback.empty-state title="Belum ada penugasan aktif" description="Hubungi administrator untuk penugasan UTD dan izin yang sesuai kewenangan Anda." />
 @else
     <x-card class="mb-6">
+        <p class="action-help">Pilih UTD aktif untuk sesi ini. Buka penugasan pada kartu fasilitas untuk mengakses layanan sesuai izin Anda.</p>
         <form method="POST" action="{{ route('staff.center.select') }}" class="flex flex-col items-end gap-4 sm:flex-row">
             @csrf
             <div class="w-full"><x-form.select name="blood_center_id" label="UTD aktif" :options="$assignments->mapWithKeys(fn($a)=>[$a->blood_center_id=>$a->bloodCenter->name])" :value="$selected?->blood_center_id" :required="true" /></div>

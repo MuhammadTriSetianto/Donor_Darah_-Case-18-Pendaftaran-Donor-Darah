@@ -1,5 +1,9 @@
 # Pengujian Phase 1
 
+## Sidebar, kartu donor, dan pencarian langsung
+
+Pengujian fitur memeriksa sidebar pada stok untuk akun yang masuk, navigasi tamu, akses modul per UTD, tautan Super Admin, pencarian kartu, kepemilikan pendaftaran, filter notifikasi dan perubahan jumlah belum dibaca. Uji Chrome headless pada viewport 1280×800 dan 390×844 mencakup hamburger Lottie, mengecilkan sidebar, mempertahankan pilihan saat berpindah ke stok, membuka panel ponsel, menutup dengan Escape dan pencarian langsung pada jadwal. Pengujian browser menggunakan akun sintetis sementara pada database pengujian.
+
 ## Fase 7
 
 Suite MySQL terpisah lulus 63 tes dan 745 assertion. Tes HTTP menggunakan surat PDF sintetis pada disk uji dan mencakup pemilik tiket, akses lintas UTD, penolakan Super Admin pada dokumen, file invalid, revisi, alasan keputusan, urgensi, status kedaluwarsa, pembatalan, penyerahan penuh serta notifikasi. Dua proses dengan koneksi MySQL terpisah mencoba mereservasi kantong terakhir untuk dua tiket terverifikasi. Hanya satu reservasi berhasil. Build Vite serta kompilasi Blade lulus. Pengujian visual dan navigasi keyboard di browser masih menunggu QA Fase 8.

@@ -25,6 +25,7 @@
 @if(!$reviewed)<p>Skrining perlu ditinjau sebelum pemeriksaan dapat dicatat.</p>
 @else
 <form method="POST" action="{{ route('staff.donation.exam',[$activeCenter,$booking]) }}" class="grid gap-4 py-3">@csrf
+<p class="action-help">Simpan pengukuran dan alasan keputusan. Pemeriksaan ulang menambah catatan baru pada riwayat.</p>
 <input type="hidden" name="approval" value="{{ $approval }}"><input type="hidden" name="exam_id" value="{{ $latest?->id ?? 0 }}">
 <div class="grid gap-3 sm:grid-cols-2">@foreach($examType::MEASURES as $key=>$label)
 <x-form.input :name="'measurements['.$key.']'" :label="$label" type="number" :step="in_array($key,['systolic_mmhg','diastolic_mmhg','pulse_bpm']) ? '1' : '0.01'" :required="true"/>
@@ -54,6 +55,7 @@
 <x-form.input type="number" min="0" step="1" name="volume_ml" label="Volume aktual (ml)" :required="true"/>
 <x-form.textarea name="symptoms" label="Keluhan yang disampaikan" maxlength="1000"/>
 <x-form.textarea name="actions" label="Catatan tindakan dan hasil" :required="true" maxlength="1000"/>
+<p class="action-help">Verifikasi selesai memasukkan tindakan ke riwayat donor sukses. Pilih dihentikan untuk mencatat tindakan yang berakhir lebih awal.</p>
 <x-button type="submit" name="action" value="completed">Verifikasi donor selesai</x-button>
 <x-button type="submit" name="action" value="stopped" variant="secondary">Catat donor dihentikan</x-button></form>
 @endif</x-card>

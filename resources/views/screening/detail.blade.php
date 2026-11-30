@@ -38,6 +38,7 @@
 @endif
 @if($clinical && $screening?->status === 'submitted')
 <form method="POST" class="mt-4 space-y-3">@csrf
+<p class="action-help">Minta perbaikan untuk mengembalikan formulir kepada pendonor. Tandai sudah ditinjau jika jawaban siap digunakan pada pemeriksaan.</p>
 <input type="hidden" name="approval" value="{{ $approval }}">
 <input type="hidden" name="revision" value="{{ $screening->revision }}">
 <x-form.textarea name="review_note" label="Bagian yang perlu diperbaiki (wajib saat meminta perbaikan)" maxlength="1000"/>
@@ -60,6 +61,7 @@
 @elseif(!$clinical)
 <x-button type="submit" name="status" value="withdrawn" variant="secondary">Tarik persetujuan</x-button>
 @elseif($consent?->status === 'agreed')
+<p class="action-help">Konfirmasi setelah memastikan persetujuan donor sesuai dokumen yang ditampilkan.</p>
 <x-button type="submit" name="status" value="confirmed">Konfirmasi persetujuan donor</x-button>
 @endif
 </form>

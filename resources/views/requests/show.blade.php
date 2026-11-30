@@ -45,6 +45,7 @@ Terverifikasi: {{ $ticket::URGENCY[$ticket->verified_urgency] ?? 'Belum ditetapk
 @if($options)
 <x-card><h2 class="text-xl font-bold">Tindak lanjut petugas</h2>
 <form method="POST" action="{{ route($prefix.'change',$params) }}" class="space-y-4">@csrf @method('PATCH')
+<details><summary class="font-semibold text-primary">Arti keputusan yang tersedia</summary><ul class="mt-2 list-disc pl-5">@foreach($options as $option)<li>{{ $ticket::STATUSES[$option] }} — {{ ['needs_revision'=>'Pemohon dapat memperbaiki data dan mengirim dokumen baru.','rejected'=>'Tiket ditutup dan alasan dikirim kepada pemohon.','verified'=>'Dokumen serta urgensi disahkan untuk tahap reservasi.','processing'=>'Seluruh jumlah tiket dipindahkan dari saldo tersedia ke reservasi.','ready_for_pickup'=>'Pemohon diberi tahu bahwa seluruh kebutuhan siap diambil.','fulfilled'=>'Konfirmasi setelah penyerahan. Saldo reservasi akan berkurang.','cancelled'=>'Tiket ditutup dan reservasi aktif dilepas.','expired'=>'Tandai masa pemenuhan berakhir dan lepaskan reservasi aktif.'][$option] }}</li>@endforeach</ul></details>
 <input type="hidden" name="revision" value="{{ $ticket->revision }}">
 <x-form.select name="status" label="Keputusan" :options="array_intersect_key($ticket::STATUSES,array_flip($options))" :required="true"/>
 @if(in_array('verified',$options))
