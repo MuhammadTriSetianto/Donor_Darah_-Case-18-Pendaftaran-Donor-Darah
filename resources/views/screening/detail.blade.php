@@ -16,6 +16,8 @@
 <p class="my-3 font-semibold">{{ $screening ? $form::LABELS[$screening->status] : 'Belum dikirim' }}</p>
 @if(!$clinical && in_array($screening?->status,[null,'draft','revision'],true))
 @if($note = $screenings->firstWhere('status','revision')?->review_note)<p class="mb-4">Permintaan perbaikan terakhir: {{ $note }}</p>@endif
+<x-button type="button" data-modal-open="screening-form">Isi atau perbarui skrining</x-button>
+<x-modal id="screening-form" title="Formulir skrining kesehatan" description="Jawab berdasarkan kondisi saat ini. Data akan diteruskan kepada petugas kesehatan yang berwenang.">
 <form method="POST" class="space-y-4">@csrf
 <input type="hidden" name="approval" value="{{ $approval }}">
 <input type="hidden" name="revision" value="{{ $screening?->revision ?? 0 }}">
@@ -27,6 +29,7 @@
 <x-button type="submit" name="status" value="draft" variant="secondary" formnovalidate>Simpan draf</x-button>
 <x-button type="submit" name="status" value="submitted">Kirim ke petugas</x-button>
 </form>
+</x-modal>
 @endif
 @if($screenings->isNotEmpty())
 <h3 class="mt-5 font-semibold">Riwayat skrining</h3>
@@ -37,7 +40,9 @@
 @endforeach
 @endif
 @if($clinical && $screening?->status === 'submitted')
-<form method="POST" class="mt-4 space-y-3">@csrf
+<x-button type="button" data-modal-open="screening-review">Tinjau skrining</x-button>
+<x-modal id="screening-review" title="Tinjau skrining" description="Minta perbaikan jika jawaban belum lengkap, atau tandai sudah ditinjau untuk melanjutkan pemeriksaan.">
+<form method="POST" class="space-y-3">@csrf
 <p class="action-help">Minta perbaikan untuk mengembalikan formulir kepada pendonor. Tandai sudah ditinjau jika jawaban siap digunakan pada pemeriksaan.</p>
 <input type="hidden" name="approval" value="{{ $approval }}">
 <input type="hidden" name="revision" value="{{ $screening->revision }}">
@@ -45,12 +50,15 @@
 <x-button type="submit" name="status" value="revision" variant="secondary">Minta perbaikan</x-button>
 <x-button type="submit" name="status" value="reviewed">Tandai sudah ditinjau</x-button>
 </form>
+</x-modal>
 @endif
 </x-card>
 <x-card><h2 class="text-xl font-bold">Persetujuan tindakan donor</h2>
 <p class="my-2">Dokumen simulasi {{ $document::VERSION }}</p><p>{{ $document::DOCUMENTS[$document::VERSION] }}</p>
 <p class="my-3 font-semibold">{{ $consent ? $document::LABELS[$consent->status] : 'Belum ada keputusan' }}</p>
 @if(!$booking->donation()->exists())
+<x-button type="button" data-modal-open="consent-form">Buka pilihan persetujuan</x-button>
+<x-modal id="consent-form" title="Persetujuan tindakan donor" description="Baca dokumen simulasi sebelum memilih keputusan.">
 <form method="POST" class="flex flex-wrap gap-3">@csrf
 <input type="hidden" name="approval" value="{{ $approval }}">
 <input type="hidden" name="revision" value="{{ $consent?->revision ?? 0 }}">
@@ -65,6 +73,7 @@
 <x-button type="submit" name="status" value="confirmed">Konfirmasi persetujuan donor</x-button>
 @endif
 </form>
+</x-modal>
 @endif
 @if($consents->isNotEmpty())<h3 class="mt-5 font-semibold">Riwayat persetujuan</h3>
 <ul>@foreach($consents as $entry)<li>{{ $document::LABELS[$entry->status] }} · {{ $entry->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB · {{ $entry->version }}</li>@endforeach</ul>@endif

@@ -11,6 +11,8 @@
 @endphp
 <div class="space-y-5">
 <p>{{ $booking->user->name }} · {{ $booking->schedule->title }} · Antrean {{ $booking->queue_number }}</p>
+<x-button type="button" data-modal-open="examination-detail">Lihat detail pemeriksaan</x-button>
+<x-modal id="examination-detail" title="Detail pemeriksaan">
 <x-card><h2 class="text-xl font-bold">Hasil pemeriksaan</h2>
 @forelse($exams as $exam)
 <div class="my-3"><p class="font-semibold">{{ $examType::DECISIONS[$exam->decision] }} · {{ $exam->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</p>
@@ -20,6 +22,7 @@
 @endif</div>
 @empty<p>Belum ada hasil pemeriksaan.</p>@endforelse
 </x-card>
+</x-modal>
 @if($canExamine && !$donation)
 <x-card><h2 class="text-xl font-bold">{{ $latest ? 'Catat pemeriksaan ulang' : 'Catat pemeriksaan awal' }}</h2>
 @if(!$reviewed)<p>Skrining perlu ditinjau sebelum pemeriksaan dapat dicatat.</p>
@@ -36,6 +39,8 @@
 <x-button type="submit">Simpan pemeriksaan</x-button></form>
 @endif</x-card>
 @endif
+<x-button type="button" data-modal-open="donation-detail">Lihat detail pelaksanaan donor</x-button>
+<x-modal id="donation-detail" title="Pelaksanaan donor">
 <x-card><h2 class="text-xl font-bold">Pelaksanaan donor</h2>
 @if($donation)
 <p>{{ $donation::STATUSES[$donation->status] }} · Mulai {{ $donation->started_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</p>
@@ -59,5 +64,6 @@
 <x-button type="submit" name="action" value="completed">Verifikasi donor selesai</x-button>
 <x-button type="submit" name="action" value="stopped" variant="secondary">Catat donor dihentikan</x-button></form>
 @endif</x-card>
+</x-modal>
 </div>
 @endsection
