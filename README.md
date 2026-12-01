@@ -8,7 +8,7 @@
 | Keterangan | Identitas |
 | --- | --- |
 | Nama | Muhammad Tri Setianto |
-| NPM | [Isi NPM] |
+| NPM | 23272500336 |
 | Case | 18_Pendaftaran Jadwal Donor Darah |
 
 ## Deskripsi Aplikasi
@@ -80,8 +80,8 @@ Aplikasi menggunakan Laravel, MySQL, Blade, dan Tailwind CSS dengan pendekatan M
 
 | Komponen | Versi / Keterangan |
 | --- | --- |
-| PHP | [Versi aktual] |
-| Laravel | [Versi aktual] |
+| PHP | 8.2.12 ] |
+| Laravel | 12 |
 | Database | MySQL [versi aktual]; minimal 3 tabel, rancangan MVP 22 tabel utama |
 | Framework CSS | Tailwind CSS [versi aktual] |
 | Template engine | Blade |
@@ -253,9 +253,9 @@ Isi tabel berikut berdasarkan akun yang benar-benar tersedia pada seeder lokal. 
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Super Admin (`super_admin`) | [Email demo] | [Password demo lokal] |
-| Petugas UTD / PMI (`medical_staff`) | [Email demo] | [Password demo lokal] |
-| Pendonor / Pencari Darah (`user`) | [Email demo] | [Password demo lokal] |
+| Super Admin (`super_admin`) | admin.harapan@example.test| admin1246 |
+| Petugas UTD / PMI (`medical_staff`) | petugas.harapan@example.test | staff12456] |
+| Pendonor / Pencari Darah (`user`) | donor.harapan@example.tes | donor12456 |
 
 Satu akun `user` dapat mengakses modul Pendonor dan Pencari Darah. Akun internal tidak dibuat melalui registrasi publik. Akun demo hanya digunakan pada lingkungan lokal; jangan menggunakan atau memublikasikan password produksi.
 
