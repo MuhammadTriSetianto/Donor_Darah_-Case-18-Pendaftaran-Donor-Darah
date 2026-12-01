@@ -98,6 +98,14 @@ class UploadRegressionTest extends TestCase
         $this->login($staff);
         $this->get("/staff/utd/{$center->id}/permintaan/{$ticket->id}")->assertOk()->assertSee('Lihat PDF');
         $this->get(route('staff.dashboard'))->assertOk()->assertSee('1 permintaan menunggu verifikasi')->assertSee('Lihat permintaan dan dokumen UTD ini');
+        $otherCenter = BloodCenter::create(['code' => 'OTHER', 'name' => 'UTD Lain Pengujian', 'region_id' => $region->id, 'address' => 'Alamat Pengujian', 'is_active' => true]);
+        $otherAssignment = $staff->staffAssignments()->create(['blood_center_id' => $otherCenter->id, 'active_from' => now()->subDay()]);
+        $otherAssignment->permissions()->create(['permission' => 'requests.verify']);
+        $this->get(route('staff.requests.index', $otherCenter))->assertOk()
+            ->assertSee('Ada permintaan di UTD penugasan lain')->assertSee('1 menunggu')
+            ->assertSee(route('staff.requests.index', $center), false)->assertDontSee($ticket->request_number);
+        $this->get(route('staff.requests.index', $center))->assertOk()->assertSee($ticket->request_number);
+        $this->get("/staff/utd/{$otherCenter->id}/permintaan/{$ticket->id}/dokumen/{$doc->id}?preview=1")->assertNotFound();
         $this->get($url.'?preview=1')->assertOk()->assertHeader('Content-Type', 'application/pdf')->assertHeader('Content-Disposition', 'inline; filename="dokumen-'.$doc->id.'.pdf"');
         $this->get($url)->assertOk()->assertDownload('dokumen-'.$doc->id.'.pdf');
         $this->login($this->account(UserRole::MedicalStaff));

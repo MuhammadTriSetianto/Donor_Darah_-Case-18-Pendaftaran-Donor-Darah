@@ -22,14 +22,23 @@ class BloodRequestController extends Controller
     public function index(Request $request, ?BloodCenter $bloodCenter = null)
     {
         $tickets = BloodRequest::with('center', 'component');
+        $reviewCenters = collect();
+        $pendingByCenter = collect();
         if ($bloodCenter) {
+            $reviewCenters = BloodCenter::active()->whereIn('id', $request->user()->staffAssignments()->active()
+                ->whereHas('permissions', fn ($query) => $query->where('permission', 'requests.verify'))
+                ->select('blood_center_id'))->orderBy('name')->get();
+            $pendingByCenter = BloodRequest::whereIn('blood_center_id', $reviewCenters->pluck('id'))
+                ->where('status', 'pending_verification')
+                ->whereHas('events', fn ($query) => $query->where('status', 'pending_verification'))
+                ->selectRaw('blood_center_id, COUNT(*) as total')->groupBy('blood_center_id')->pluck('total', 'blood_center_id');
             $tickets->where('blood_center_id', $bloodCenter->id)->whereHas('events', fn ($q) => $q->where('status', 'pending_verification'))
                 ->orderByRaw("CASE WHEN verified_urgency = 'urgent' THEN 0 ELSE 1 END");
         } else {
             $tickets->where('requester_id', $request->user()->id);
         }
 
-        return response()->view('requests.index', ['activeCenter' => $bloodCenter, 'tickets' => $tickets->latest('updated_at')->paginate(20)])->header('Cache-Control', 'private, no-store');
+        return response()->view('requests.index', ['activeCenter' => $bloodCenter, 'reviewCenters' => $reviewCenters, 'pendingByCenter' => $pendingByCenter, 'tickets' => $tickets->latest('updated_at')->paginate(20)])->header('Cache-Control', 'private, no-store');
     }
 
     public function form(?BloodRequest $ticket = null)
