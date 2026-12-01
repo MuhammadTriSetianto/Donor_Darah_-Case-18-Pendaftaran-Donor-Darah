@@ -80,7 +80,7 @@ Aplikasi menggunakan Laravel, MySQL, Blade, dan Tailwind CSS dengan pendekatan M
 
 | Komponen | Versi / Keterangan |
 | --- | --- |
-| PHP | 8.2.12 ] |
+| PHP | 8.2.12 |
 | Laravel | 12 |
 | Database | MySQL [versi aktual]; minimal 3 tabel, rancangan MVP 22 tabel utama |
 | Framework CSS | Tailwind CSS [versi aktual] |
@@ -92,7 +92,7 @@ Aplikasi menggunakan Laravel, MySQL, Blade, dan Tailwind CSS dengan pendekatan M
 | Otorisasi | Role, middleware, policy, dan pembatasan akses berdasarkan UTD |
 | Package manager | Composer dan NPM |
 | Version control | Git dan GitHub |
-| IDE | [IDE yang benar-benar digunakan] |
+| IDE | Antigravity IDE|
 | Library tambahan | [Isi sesuai composer.json dan package.json] |
 
 Untuk mengetahui versi yang benar-benar digunakan, jalankan perintah berikut dari folder project:
