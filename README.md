@@ -75,7 +75,7 @@ Aplikasi menggunakan Laravel, MySQL, Blade, dan Tailwind CSS dengan pendekatan M
 - [ ] Permintaan donor pengganti dan panggilan darurat terverifikasi
 - [ ] Notifikasi darurat berbasis persetujuan pengguna
 - [ ] Moderasi penyalahgunaan, template notifikasi, dan analitik lanjutan
-
+    
 ## Spesifikasi Teknis
 
 | Komponen | Versi / Keterangan |
