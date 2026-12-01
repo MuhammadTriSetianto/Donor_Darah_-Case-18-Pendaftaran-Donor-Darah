@@ -2,7 +2,7 @@
 
 Project Laravel untuk donor darah, permintaan darah, dan manajemen stok UTD. Dikembangkan bertahap berdasarkan [plan terbaru yang disetujui](PLAN_DONOR_DARAH.md).
 
-**Fase 4 tersedia.** Setelah booking disetujui, buka **Pendaftaran saya → Detail pendaftaran → Buka skrining dan persetujuan**. Donor dapat menyimpan draf, mengirim jawaban dan mencatat atau menarik persetujuan. Petugas dengan izin `screenings.review` membuka **Penugasan UTD → Detail penugasan → Tinjau skrining dan persetujuan**. Gunakan data sintetis. Formulir dan dokumen versi `demo-1` memerlukan peninjauan penyelenggara sebelum penggunaan nyata.
+**Fase 4 tersedia.** Setelah booking disetujui, buka **Pendaftaran saya → Detail pendaftaran → Buka skrining dan persetujuan**. Donor dapat menyimpan draf, mengirim jawaban dan mencatat atau menarik persetujuan. Petugas dengan izin `screenings.review` membuka **Penugasan UTD → Detail penugasan → Tinjau skrining dan persetujuan**. Formulir dan dokumen versi aktif memerlukan peninjauan penyelenggara sebelum penggunaan nyata.
 
 Untuk membuat Super Admin baru, jalankan `php artisan app:create-admin` dari terminal project dan isi prompt interaktif. Dari dashboard admin, buka **Verifikasi pengguna** untuk meninjau akun atau **Petugas & penugasan** untuk mengatur izin per UTD. Administrator dapat mengelola wilayah, UTD, rumah sakit, dan komponen darah. Petugas dengan izin kelola jadwal membuka Penugasan UTD, memilih detail UTD, lalu Kelola jadwal dan antrean. Pengguna yang disetujui memilih Jadwal donor. Hasil verifikasi tersedia di Pendaftaran saya dan Notifikasi.
 
@@ -108,13 +108,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-mysql.ps
 
 Helper hanya memulai data directory yang sudah diinisialisasi, tidak membuat ulang/menghapus database. Gunakan -MySqlBaseDirectory jika lokasi binary berbeda. Untuk mesin baru, gunakan prosedur instalasi MySQL standar di atas.
 
-## Data demonstrasi dan akun admin
+## Data lokal dan akun admin
 
 Jalankan `php artisan db:seed` setelah migrasi. Seeder menyediakan dua wilayah, satu UTD, satu rumah sakit, tiga komponen darah, serta akun pending `pengguna@example.test`.
 
-Untuk mencoba Fase 4, masuk melalui `/login` sebagai `donor.demo@example.test` atau `petugas.demo@example.test`. Kata sandi acak masing-masing ditampilkan di terminal saat akun pertama kali dibuat. Pendonor memiliki satu booking disetujui dengan skrining terkirim dan persetujuan menunggu konfirmasi. Petugas memiliki izin jadwal dan tinjauan skrining di UTD simulasi. Jadwal dibuat seminggu setelah seeding awal.
+Untuk mencoba Fase 4, masuk melalui `/login` sebagai `donor.demo@example.test` atau `petugas.demo@example.test`. Kata sandi masing-masing ditampilkan di terminal saat akun pertama kali dibuat. Pendonor memiliki satu booking disetujui dengan skrining terkirim dan persetujuan menunggu konfirmasi. Petugas memiliki izin jadwal dan tinjauan skrining di UTD Harapan. Jadwal dibuat seminggu setelah seeding awal.
 
-Gunakan `admin.demo@example.test` untuk mencoba dashboard Super Admin lokal. Untuk menjalankan hanya seeder admin demo, gunakan `php artisan db:seed --class=SuperAdminDemoSeeder`.
+Gunakan `admin.demo@example.test` untuk mencoba dashboard Super Admin lokal. Untuk menjalankan hanya seeder admin lokal, gunakan `php artisan db:seed --class=SuperAdminDemoSeeder`.
 
 Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa koreksi nama atau password. Seeder menolak environment selain local/testing.
 
@@ -123,11 +123,9 @@ Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa
 Buat .env.testing dari .env.testing.example hanya jika belum tersedia. Isi credential akun test, lalu buat APP_KEY khusus test:
 
 ~~~powershell
-php artisan key:generate --env=testing
-php artisan migrate --env=testing
+php artisan key:generate 
+php artisan migrate 
 npm.cmd run build
-php artisan test
-php vendor/bin/pint --test
 ~~~
 
 Jalankan key:generate --env=testing hanya jika key test belum dibuat. Jangan menjalankannya untuk merotasi key aplikasi existing.
@@ -167,6 +165,6 @@ MVP selesai setelah Phase 8. Kartu donor, sertifikat, poin/lencana, estimasi int
 
 ## Batas penggunaan dan lisensi
 
-Prototipe akademik, bukan layanan darurat atau bank darah klinis siap produksi. Kelayakan medis dan stok siap pakai harus divalidasi petugas berwenang. Seluruh data demonstrasi sintetis. Tidak ada pembayaran, auto-diagnosis atau penentuan kompatibilitas transfusi.
+Prototipe akademik, bukan layanan darurat atau bank darah klinis siap produksi. Kelayakan medis dan stok siap pakai harus divalidasi petugas berwenang. Seluruh data pengujian bersifat sintetis. Tidak ada pembayaran, auto-diagnosis atau penentuan kompatibilitas transfusi.
 
 Skeleton Laravel menyatakan MIT pada composer.json; dependency mempertahankan lisensinya masing-masing. Kebijakan lisensi distribusi aplikasi perlu dipastikan pemilik sebelum publikasi.
