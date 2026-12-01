@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/user/bookings.blade.php
+    View: user.bookings
+    Fungsi: Daftar pendaftaran donor pengguna beserta pencarian dan filter.
+--}}
 @extends('layouts.user')
 @section('heading','Pendaftaran saya')
 @section('title','Pendaftaran saya')

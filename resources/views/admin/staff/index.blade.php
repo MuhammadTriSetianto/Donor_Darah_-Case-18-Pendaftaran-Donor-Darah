@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/admin/staff/index.blade.php
+    View: admin.staff.index
+    Fungsi: Daftar petugas dan akses pengelolaan penugasan.
+--}}
 @extends('layouts.internal')
 @section('title', 'Petugas & penugasan')
 @section('heading', 'Petugas & penugasan')

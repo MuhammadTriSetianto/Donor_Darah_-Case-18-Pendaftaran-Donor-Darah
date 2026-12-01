@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/donation/history.blade.php
+    View: donation.history
+    Fungsi: Riwayat donor pengguna dengan modal detail.
+--}}
 @extends('layouts.user')
 @section('heading','Riwayat donor selesai')
 @section('title','Riwayat donor')

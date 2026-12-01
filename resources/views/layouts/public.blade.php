@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/layouts/public.blade.php
+    View: layouts.public
+    Fungsi: Layout publik dengan navigasi dan footer.
+--}}
 @extends('layouts.base')
 
 @section('body')

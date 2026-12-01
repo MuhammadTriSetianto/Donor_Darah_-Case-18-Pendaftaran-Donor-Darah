@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/welcome.blade.php
+    View: welcome
+    Fungsi: Beranda publik dan informasi layanan donor darah.
+--}}
 @extends('layouts.public')
 
 @section('title', 'Bersama memberi harapan')

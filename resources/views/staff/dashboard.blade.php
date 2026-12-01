@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/staff/dashboard.blade.php
+    View: staff.dashboard
+    Fungsi: Daftar penugasan petugas dan pemilihan UTD aktif.
+--}}
 @extends('layouts.internal')
 @section('title', 'Penugasan UTD')
 @section('heading', 'Penugasan UTD saya')

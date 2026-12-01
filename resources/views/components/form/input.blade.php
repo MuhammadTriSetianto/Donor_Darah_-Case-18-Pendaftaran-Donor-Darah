@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/form/input.blade.php
+    View: components.form.input
+    Fungsi: Input reusable dengan label, petunjuk, dan pesan validasi.
+--}}
 @props(['name', 'label', 'type' => 'text', 'value' => null, 'hint' => null, 'required' => false])
 @php
     $id = $attributes->get('id', str_replace(['[', ']', '.'], '-', $name));

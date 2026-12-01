@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/layouts/base.blade.php
+    View: layouts.base
+    Fungsi: Kerangka HTML utama, metadata, dan pemuatan aset aplikasi.
+--}}
 <!DOCTYPE html>
 <html lang="id">
 <head>

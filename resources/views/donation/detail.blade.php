@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/donation/detail.blade.php
+    View: donation.detail
+    Fungsi: Detail pemeriksaan awal dan pencatatan pelaksanaan donor.
+--}}
 @extends($activeCenter ? 'layouts.internal' : 'layouts.user')
 @section('title','Hasil pemeriksaan dan donor')
 @section('heading','Pemeriksaan dan pelaksanaan donor')

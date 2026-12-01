@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/feedback/alert.blade.php
+    View: components.feedback.alert
+    Fungsi: Panel pesan dengan judul dan warna sesuai jenis pesan.
+--}}
 @props(['tone' => 'info', 'title' => null])
 @php
     $style = match ($tone) {

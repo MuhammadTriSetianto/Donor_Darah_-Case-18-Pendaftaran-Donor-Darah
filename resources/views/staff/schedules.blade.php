@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/staff/schedules.blade.php
+    View: staff.schedules
+    Fungsi: Daftar jadwal UTD dan form tambah jadwal donor.
+--}}
 @extends('layouts.internal')
 @section('heading','Jadwal UTD')
 @section('title','Jadwal UTD')

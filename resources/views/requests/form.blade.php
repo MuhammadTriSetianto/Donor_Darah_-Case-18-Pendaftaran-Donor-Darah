@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/requests/form.blade.php
+    View: requests.form
+    Fungsi: Form tambah atau ubah permintaan darah dan unggah dokumen.
+--}}
 @extends('layouts.user')
 @section('title','Data permintaan darah')
 @section('heading','Data permintaan darah')

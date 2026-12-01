@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/inventory/manage.blade.php
+    View: inventory.manage
+    Fungsi: Pengelolaan stok, mutasi, dan publikasi stok UTD.
+--}}
 @extends('layouts.internal')
 @section('heading','Stok darah UTD')
 @section('title','Manajemen stok darah')

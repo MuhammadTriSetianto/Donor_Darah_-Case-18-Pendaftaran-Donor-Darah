@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/requests/show.blade.php
+    View: requests.show
+    Fungsi: Detail permintaan, dokumen, status, dan tindakan sesuai peran.
+--}}
 @extends($activeCenter ? 'layouts.internal' : 'layouts.user')
 @section('title','Detail permintaan darah')
 @section('heading','Detail permintaan darah')

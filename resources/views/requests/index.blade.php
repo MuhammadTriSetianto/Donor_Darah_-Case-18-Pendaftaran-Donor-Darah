@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/requests/index.blade.php
+    View: requests.index
+    Fungsi: Daftar permintaan darah pengguna atau antrean verifikasi petugas.
+--}}
 @extends($activeCenter ? 'layouts.internal' : 'layouts.user')
 @section('heading',$activeCenter ? 'Verifikasi permintaan darah' : 'Permintaan darah saya')
 @section('title','Permintaan darah')

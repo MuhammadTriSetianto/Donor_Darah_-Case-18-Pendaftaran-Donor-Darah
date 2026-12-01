@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/admin/accounts/show.blade.php
+    View: admin.accounts.show
+    Fungsi: Detail pengguna, keputusan status, hapus akun, dan riwayat keputusan.
+--}}
 @extends('layouts.internal')
 @section('title', 'Detail akun')
 @section('heading', 'Tinjau akun')

@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/status-badge.blade.php
+    View: components.status-badge
+    Fungsi: Label status reusable dengan warna sesuai tone.
+--}}
 @props(['tone' => 'neutral'])
 @php
     $style = match ($tone) {

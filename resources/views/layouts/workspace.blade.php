@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/layouts/workspace.blade.php
+    View: layouts.workspace
+    Fungsi: Kerangka dashboard bersama, sidebar, header, dan area konten.
+--}}
 @extends('layouts.base')
 @section('body')
 <div class="workspace" data-workspace>

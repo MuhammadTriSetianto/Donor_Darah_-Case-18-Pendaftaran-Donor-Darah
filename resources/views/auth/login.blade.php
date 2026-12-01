@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/auth/login.blade.php
+    View: auth.login
+    Fungsi: Form masuk akun.
+--}}
 @extends('layouts.auth')
 @section('title', 'Masuk')
 @section('heading', 'Selamat datang kembali.')

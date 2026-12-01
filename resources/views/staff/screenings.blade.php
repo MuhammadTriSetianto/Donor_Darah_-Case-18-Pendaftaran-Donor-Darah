@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/staff/screenings.blade.php
+    View: staff.screenings
+    Fungsi: Daftar pendonor untuk tinjauan skrining dan persetujuan.
+--}}
 @extends('layouts.internal')
 @section('heading','Skrining pendonor')
 @section('title','Skrining pendonor')

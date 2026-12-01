@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/delete-action.blade.php
+    View: components.delete-action
+    Fungsi: Tombol hapus dan modal konfirmasi penghapusan.
+--}}
 @props(['action', 'id', 'name'])
 <x-button type="button" variant="secondary" data-modal-open="delete-{{ $id }}">Hapus</x-button>
 <x-modal id="delete-{{ $id }}" title="Konfirmasi hapus">

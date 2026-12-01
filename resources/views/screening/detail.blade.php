@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/screening/detail.blade.php
+    View: screening.detail
+    Fungsi: Form dan tinjauan skrining kesehatan serta informed consent.
+--}}
 @extends($clinical ? 'layouts.internal' : 'layouts.user')
 @section('heading','Skrining dan persetujuan donor')
 @section('title','Skrining dan persetujuan donor')

@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/user/schedules.blade.php
+    View: user.schedules
+    Fungsi: Daftar jadwal donor, pencarian, filter, dan pendaftaran.
+--}}
 @extends('layouts.user')
 @section('heading','Jadwal donor')
 @section('title','Jadwal donor')

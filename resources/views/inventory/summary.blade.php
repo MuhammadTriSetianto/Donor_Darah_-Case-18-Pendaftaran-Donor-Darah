@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/inventory/summary.blade.php
+    View: inventory.summary
+    Fungsi: Ringkasan stok darah per UTD dan filter pencarian.
+--}}
 @php($dashboard = auth()->user()?->account_status === \App\Enums\AccountStatus::Approved)
 @extends($dashboard ? (auth()->user()->role === \App\Enums\UserRole::User ? 'layouts.user' : 'layouts.internal') : 'layouts.public')
 @section('heading','Stok darah per UTD')

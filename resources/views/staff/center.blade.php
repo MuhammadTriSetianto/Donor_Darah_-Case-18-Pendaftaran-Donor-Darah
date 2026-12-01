@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/staff/center.blade.php
+    View: staff.center
+    Fungsi: Detail penugasan UTD dan akses modul sesuai izin petugas.
+--}}
 @extends('layouts.internal')
 @section('title','Detail penugasan')
 @section('heading',$activeCenter->name)

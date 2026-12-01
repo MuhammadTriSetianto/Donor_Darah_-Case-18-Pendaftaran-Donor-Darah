@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/user/notifications.blade.php
+    View: user.notifications
+    Fungsi: Daftar notifikasi, filter belum dibaca, dan modal detail.
+--}}
 @extends('layouts.user')
 @section('heading','Notifikasi')
 @section('title','Notifikasi')

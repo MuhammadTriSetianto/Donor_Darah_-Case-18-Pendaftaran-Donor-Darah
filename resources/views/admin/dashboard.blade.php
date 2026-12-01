@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/admin/dashboard.blade.php
+    View: admin.dashboard
+    Fungsi: Ringkasan administrasi Super Admin.
+--}}
 @extends('layouts.internal')
 @section('title', 'Ringkasan administrasi')
 @section('heading', 'Ringkasan administrasi')

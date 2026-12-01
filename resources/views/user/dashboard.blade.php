@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/user/dashboard.blade.php
+    View: user.dashboard
+    Fungsi: Beranda pengguna dan akses profil.
+--}}
 @extends('layouts.user')
 @section('title', 'Beranda saya')
 @section('heading', 'Selamat datang, '.auth()->user()->name)

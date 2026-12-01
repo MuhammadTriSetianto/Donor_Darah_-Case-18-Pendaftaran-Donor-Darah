@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/errors/404.blade.php
+    View: errors.404
+    Fungsi: Halaman tidak ditemukan (HTTP 404).
+--}}
 @extends('layouts.public')
 @section('title', 'Halaman tidak ditemukan')
 @section('content')

@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/navigation/sidebar.blade.php
+    View: components.navigation.sidebar
+    Fungsi: Navigasi samping dashboard dengan menu dan status halaman aktif.
+--}}
 @props(['items'=>[],'label'=>'Navigasi','center'=>null])
 @php
     $icons = ['user.dashboard'=>'home','staff.dashboard'=>'home','admin.dashboard'=>'home','user.schedules'=>'calendar',

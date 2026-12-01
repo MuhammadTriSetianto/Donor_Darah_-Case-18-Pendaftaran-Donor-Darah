@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/icon.blade.php
+    View: components.icon
+    Fungsi: Ikon SVG berdasarkan nama ikon.
+--}}
 @props(['name' => 'drop'])
 @php
     $paths = [

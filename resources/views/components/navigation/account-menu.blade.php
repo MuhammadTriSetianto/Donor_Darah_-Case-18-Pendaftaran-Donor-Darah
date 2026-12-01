@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/navigation/account-menu.blade.php
+    View: components.navigation.account-menu
+    Fungsi: Menu akun, autentikasi, dan keluar.
+--}}
 @auth
     <div class="flex flex-wrap items-center gap-3">
         <a class="nav-link" href="{{ auth()->user()->account_status === \App\Enums\AccountStatus::Approved ? route('user.dashboard') : route('account.status') }}">Akun saya</a>

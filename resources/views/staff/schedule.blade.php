@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/staff/schedule.blade.php
+    View: staff.schedule
+    Fungsi: Detail jadwal serta antrean dan verifikasi pendaftaran.
+--}}
 @extends('layouts.internal')
 @section('heading','Jadwal dan antrean')
 @section('title','Jadwal dan antrean')

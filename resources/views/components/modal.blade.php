@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/modal.blade.php
+    View: components.modal
+    Fungsi: Dialog modal reusable; interaksi di resources/js/app.js dan gaya di resources/css/workspace.css.
+--}}
 @props(['id', 'title', 'description' => null])
 <dialog id="{{ $id }}" class="app-modal" data-modal aria-labelledby="{{ $id }}-title">
     <div class="app-modal__panel">

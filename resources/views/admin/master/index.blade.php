@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/admin/master/index.blade.php
+    View: admin.master.index
+    Fungsi: Daftar master bersama untuk /admin/regions, /admin/blood-centers, /admin/hospitals, dan /admin/components; filter, pagination, detail, dan aksi data.
+--}}
 @extends('layouts.internal')
 @section('title', $kind->label())
 @section('heading', 'Data '.$kind->label())

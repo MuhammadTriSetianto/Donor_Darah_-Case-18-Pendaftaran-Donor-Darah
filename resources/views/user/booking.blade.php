@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/user/booking.blade.php
+    View: user.booking
+    Fungsi: Detail satu pendaftaran donor dan akses skrining.
+--}}
 @extends('layouts.user')
 @section('heading','Detail pendaftaran')
 @section('title','Detail pendaftaran')

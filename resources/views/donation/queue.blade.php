@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/donation/queue.blade.php
+    View: donation.queue
+    Fungsi: Antrean pendonor untuk pemeriksaan dan pelaksanaan donor oleh petugas.
+--}}
 @extends('layouts.internal')
 @section('heading','Pemeriksaan dan pelaksanaan donor')
 @section('title','Antrean donor')
