@@ -18,7 +18,7 @@
 @if($pendingByCenter->except([$activeCenter->id])->sum() > 0)
 <x-feedback.alert class="mb-4" title="Ada permintaan di UTD penugasan lain">Pilih UTD dengan jumlah menunggu di atas untuk membuka tiket dan dokumen yang dikirim ke UTD tersebut.</x-feedback.alert>
 @endif
-<p class="mb-4 rounded-xl border border-slate-200 bg-white p-4">UTD yang sedang dilihat: <strong>{{ $activeCenter->name }}</strong>. Tiket hanya ditampilkan untuk UTD ini. <a href="{{ route('staff.dashboard') }}" class="font-semibold text-primary underline">Lihat penugasan UTD lain</a></p>
+<p class="mb-4 rounded-xl border border-slate-200 bg-white p-4">UTD yang sedang dilihat: <strong>{{ $activeCenter->name }}</strong>.</p>
 @endif
 @if($activeCenter)<p class="action-help">Buka tiket untuk memeriksa dokumen atau melanjutkan pemenuhan. Tiket dengan prioritas mendesak terverifikasi tampil lebih dahulu.</p>@endif
 @if(!$activeCenter)<x-button class="mb-4" :href="route('user.requests.create')">Buat permintaan darah</x-button>@endif
