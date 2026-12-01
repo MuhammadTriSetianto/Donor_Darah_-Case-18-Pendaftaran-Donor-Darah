@@ -23,6 +23,10 @@
         @foreach ($assignments as $assignment)
             <x-card>
                 <h2 class="text-xl font-bold">{{ $assignment->bloodCenter->name }}</h2>
+                @can('requests.verify', $assignment->bloodCenter)
+                    <p class="mt-3 font-semibold text-primary">{{ $pendingRequests->get($assignment->blood_center_id, 0) }} permintaan menunggu verifikasi</p>
+                    <x-button :href="route('staff.requests.index', $assignment->bloodCenter)" variant="secondary" class="mt-3">Lihat permintaan dan dokumen UTD ini</x-button>
+                @endcan
                 <p class="mt-2 text-sm leading-6 text-slate-600">{{ $assignment->bloodCenter->address }}</p>
                 <p class="mt-3 text-sm">{{ $assignment->permissions->count() }} izin ditetapkan</p>
                 <x-button :href="route('staff.center.show', $assignment->bloodCenter)" variant="secondary" class="mt-5">Lihat penugasan</x-button>

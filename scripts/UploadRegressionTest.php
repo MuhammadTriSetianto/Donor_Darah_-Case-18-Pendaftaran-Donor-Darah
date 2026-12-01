@@ -5,6 +5,7 @@ use App\Enums\UserRole;
 use App\Models\BloodCenter;
 use App\Models\BloodComponent;
 use App\Models\BloodRequest;
+use App\Models\DashboardMedia;
 use App\Models\Hospital;
 use App\Models\Region;
 use App\Models\User;
@@ -64,8 +65,11 @@ class UploadRegressionTest extends TestCase
         $this->postJson('/admin/media', ['title' => 'Kosong'])->assertUnprocessable();
         $this->postJson('/admin/media', ['title' => 'Salah', 'youtube_url' => 'https://example.test/video'])->assertUnprocessable();
         $this->assertDatabaseCount('dashboard_media', 2);
+        $media = DashboardMedia::whereNotNull('image_path')->firstOrFail();
+        $this->get(route('dashboard-media.image', $media))->assertOk()->assertHeader('Content-Type', 'image/png');
         foreach ([UserRole::User, UserRole::MedicalStaff] as $role) {
             $this->login($this->account($role));
+            $this->get(route('dashboard-media.image', $media))->assertOk();
             $this->postJson('/admin/media', ['title' => 'Dilarang'])->assertForbidden();
         }
     }
@@ -93,6 +97,7 @@ class UploadRegressionTest extends TestCase
         $this->patch("/permintaan-darah/{$ticket->id}/status", ['status' => 'pending_verification', 'revision' => 1, 'authorized' => 1])->assertRedirect()->assertSessionHasNoErrors();
         $this->login($staff);
         $this->get("/staff/utd/{$center->id}/permintaan/{$ticket->id}")->assertOk()->assertSee('Lihat PDF');
+        $this->get(route('staff.dashboard'))->assertOk()->assertSee('1 permintaan menunggu verifikasi')->assertSee('Lihat permintaan dan dokumen UTD ini');
         $this->get($url.'?preview=1')->assertOk()->assertHeader('Content-Type', 'application/pdf')->assertHeader('Content-Disposition', 'inline; filename="dokumen-'.$doc->id.'.pdf"');
         $this->get($url)->assertOk()->assertDownload('dokumen-'.$doc->id.'.pdf');
         $this->login($this->account(UserRole::MedicalStaff));

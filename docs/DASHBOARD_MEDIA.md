@@ -13,3 +13,7 @@ Validasi pilihan gambar atau YouTube menggunakan Rule::prohibitedIf. Mengirim ke
 Dokumen permintaan darah menyediakan Lihat PDF (inline di tab baru) dan Unduh PDF. Keduanya melewati pemeriksaan pemilik tiket atau izin requests.verify pada UTD tujuan, relasi dokumen-tiket, dan status dokumen. Draf tetap privat sampai pemohon menekan Kirim untuk verifikasi. File disajikan dari storage privat dengan no-store dan nosniff.
 
 Regresi dapat dijalankan dengan `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php scripts/UploadRegressionTest.php`. Pengujian menggunakan SQLite in-memory dan storage palsu, mencakup upload gambar/YouTube, input tidak valid, akses khusus admin, kirim dokumen, preview/unduh petugas, dan penolakan akses tanpa izin.
+
+Perbaikan lanjutan: import controller gambar harus berada sebelum deklarasi route di routes/web.php. Tes regresi juga meminta endpoint gambar sebagai admin, pengguna, dan petugas agar kesalahan resolusi controller terdeteksi. Dashboard petugas menampilkan jumlah permintaan menunggu verifikasi dan tautan dokumen untuk setiap penugasan UTD yang memiliki izin requests.verify; daftar permintaan menampilkan nama UTD yang sedang dibuka.
+
+Untuk memeriksa keberadaan file tanpa membaca isinya, jalankan `php scripts/inspect-upload-storage.php`. Skrip hanya membaca ID, status, izin penugasan, dan keberadaan file. Gambar dan dokumen tetap menggunakan disk privat; storage:link tidak diperlukan untuk endpoint ini.
