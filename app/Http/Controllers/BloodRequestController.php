@@ -97,8 +97,17 @@ class BloodRequestController extends Controller
         $center = $this->authorizeTicket($request, $ticket);
         abort_unless($document->blood_request_id === $ticket->id, 404);
         abort_if($center && $document->verification_status === 'draft', 404);
-        $this->audit->record($request->user(), 'request.document.download', $document, [], $ticket->blood_center_id);
         abort_unless(Storage::disk('local')->exists($document->private_path), 404);
+        $preview = $request->boolean('preview');
+        $this->audit->record($request->user(), $preview ? 'request.document.view' : 'request.document.download', $document, [], $ticket->blood_center_id);
+        if ($preview) {
+            return response()->file(Storage::disk('local')->path($document->private_path), [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="dokumen-'.$document->id.'.pdf"',
+                'Cache-Control' => 'private, no-store',
+                'X-Content-Type-Options' => 'nosniff',
+            ]);
+        }
 
         return Storage::disk('local')->download($document->private_path, 'dokumen-'.$document->id.'.pdf', ['Content-Type' => 'application/pdf', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
     }

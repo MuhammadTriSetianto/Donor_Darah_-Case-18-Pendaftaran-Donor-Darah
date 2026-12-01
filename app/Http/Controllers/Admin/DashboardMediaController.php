@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DashboardMedia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class DashboardMediaController extends Controller
@@ -19,8 +20,8 @@ class DashboardMediaController extends Controller
     {
         $data = $request->validate([
             'title' => ['required', 'string', 'max:150'],
-            'image' => ['nullable', 'required_without:youtube_url', 'prohibited_with:youtube_url', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:max_width=6000,max_height=6000'],
-            'youtube_url' => ['nullable', 'required_without:image', 'prohibited_with:image', 'string', 'url', 'max:500'],
+            'image' => ['nullable', 'required_without:youtube_url', Rule::prohibitedIf($request->filled('youtube_url')), 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120', 'dimensions:max_width=6000,max_height=6000'],
+            'youtube_url' => ['nullable', 'required_without:image', Rule::prohibitedIf($request->hasFile('image')), 'string', 'url', 'max:500'],
         ]);
         $video = ! empty($data['youtube_url']) ? DashboardMedia::youtubeId($data['youtube_url']) : null;
         if (! empty($data['youtube_url']) && ! $video) {

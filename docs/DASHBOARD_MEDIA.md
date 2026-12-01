@@ -5,3 +5,11 @@ Super Admin membuka Dashboard > Kelola media dashboard (/admin/media). Isi judul
 Gambar disimpan di disk local privat dan dilayani melalui endpoint yang memerlukan autentikasi serta akun disetujui. Upload dan hapus berada pada grup middleware Super Admin. URL YouTube diperiksa berdasarkan host dan ID; iframe hanya memakai domain youtube-nocookie.com. Jika embedding dilarang oleh pemilik video, tersedia tautan Tonton di YouTube.
 
 Jalankan php artisan migrate saat deployment. Tidak memerlukan storage:link. View admin: admin/media.blade.php; komponen tampilan: components/dashboard-media.blade.php.
+
+## Perbaikan upload dan akses dokumen — 1 Desember 2026
+
+Validasi pilihan gambar atau YouTube menggunakan Rule::prohibitedIf. Mengirim keduanya sekaligus atau tidak mengisi keduanya menghasilkan kesalahan validasi, bukan error server.
+
+Dokumen permintaan darah menyediakan Lihat PDF (inline di tab baru) dan Unduh PDF. Keduanya melewati pemeriksaan pemilik tiket atau izin requests.verify pada UTD tujuan, relasi dokumen-tiket, dan status dokumen. Draf tetap privat sampai pemohon menekan Kirim untuk verifikasi. File disajikan dari storage privat dengan no-store dan nosniff.
+
+Regresi dapat dijalankan dengan `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php scripts/UploadRegressionTest.php`. Pengujian menggunakan SQLite in-memory dan storage palsu, mencakup upload gambar/YouTube, input tidak valid, akses khusus admin, kirim dokumen, preview/unduh petugas, dan penolakan akses tanpa izin.

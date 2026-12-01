@@ -24,12 +24,14 @@ Terverifikasi: {{ $ticket::URGENCY[$ticket->verified_urgency] ?? 'Belum ditetapk
 @if($ticket->notes)<p>Catatan: {{ $ticket->notes }}</p>@endif</x-card>
 <x-card><h2 class="text-xl font-bold">Dokumen pengantar</h2>
 @forelse($ticket->documents()->when($staff,fn($q)=>$q->where('verification_status','!=','draft'))->latest('id')->get() as $document)
+<a class="inline-flex min-h-11 items-center font-semibold text-primary underline" href="{{ route($prefix.'download',[...$params,$document,'preview'=>1]) }}" target="_blank" rel="noopener">Lihat PDF dokumen #{{ $document->id }} (tab baru)</a>
 <p class="my-2"><a class="font-semibold text-primary underline" href="{{ route($prefix.'download',[...$params,$document]) }}">Unduh PDF · dokumen #{{ $document->id }}</a>
  · {{ $ticket::STATUSES[$document->verification_status] ?? 'Belum diperiksa' }}</p>
 @empty<p>Belum ada dokumen.</p>@endforelse
 @if(!$staff && $ticket->editable())<x-button variant="secondary" :href="route('user.requests.edit',$ticket)">Ubah data atau unggah dokumen</x-button>@endif
 </x-card>
 @if(!$staff && $ticket->editable())
+<p class="text-sm text-slate-600">Dokumen yang baru diunggah masih berupa draf. Klik Kirim untuk verifikasi agar petugas UTD tujuan dapat melihatnya.</p>
 <form method="POST" action="{{ route($prefix.'change',$params) }}" class="grid gap-3">@csrf @method('PATCH')
 <input type="hidden" name="revision" value="{{ $ticket->revision }}">
 <label><input type="checkbox" name="authorized" value="1" required> Saya berwenang mengajukan dan telah memeriksa data serta dokumen.</label>
