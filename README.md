@@ -109,7 +109,7 @@ npm list tailwindcss vite --depth=0
 
 ## Struktur Database
 
-Rancangan database MVP berdasarkan Implementation Plan V3.0. Nama dan jumlah tabel aktual harus disesuaikan dengan migration yang telah dibuat.
+Rancangan database MVP berdasarkan Implementation Plan. Nama dan jumlah tabel aktual harus disesuaikan dengan migration yang telah dibuat.
 
 | No. | Tabel | Fungsi |
 | --- | --- | --- |
