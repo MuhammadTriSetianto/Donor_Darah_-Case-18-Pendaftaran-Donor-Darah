@@ -1,170 +1,372 @@
-# Sistem Informasi Donor Darah
+# Sistem Informasi Donor Darah, Permintaan Darah, dan Manajemen Stok Darah: Case 18 Pendaftaran Jadwal Donor Darah
 
-Project Laravel untuk donor darah, permintaan darah, dan manajemen stok UTD. Dikembangkan bertahap berdasarkan [plan terbaru yang disetujui](PLAN_DONOR_DARAH.md).
+> Asesmen Kompetensi Pengembang Web (Web Developer) | LSP UMDP | Batch 8  
+> Asesor: Ahmad Farisi, M.Kom.
 
-**Fase 4 tersedia.** Setelah booking disetujui, buka **Pendaftaran saya → Detail pendaftaran → Buka skrining dan persetujuan**. Donor dapat menyimpan draf, mengirim jawaban dan mencatat atau menarik persetujuan. Petugas dengan izin `screenings.review` membuka **Penugasan UTD → Detail penugasan → Tinjau skrining dan persetujuan**. Formulir dan dokumen versi aktif memerlukan peninjauan penyelenggara sebelum penggunaan nyata.
+## Identitas Asesi
 
-Untuk membuat Super Admin baru, jalankan `php artisan app:create-admin` dari terminal project dan isi prompt interaktif. Dari dashboard admin, buka **Verifikasi pengguna** untuk meninjau akun atau **Petugas & penugasan** untuk mengatur izin per UTD. Administrator dapat mengelola wilayah, UTD, rumah sakit, dan komponen darah. Petugas dengan izin kelola jadwal membuka Penugasan UTD, memilih detail UTD, lalu Kelola jadwal dan antrean. Pengguna yang disetujui memilih Jadwal donor. Hasil verifikasi tersedia di Pendaftaran saya dan Notifikasi.
-
-## Fitur saat ini
-
-**Fase 7 — permintaan darah.** Akun pengguna yang sudah disetujui membuka **Permintaan darah → Buat permintaan darah**, memilih UTD, rumah sakit dan kebutuhan sesuai surat, lalu menyimpan draf. Lampirkan PDF sintetis maksimal 5 MB, periksa tiket, dan kirim. Pemohon dapat mengikuti alasan keputusan, mengunggah perbaikan dan melihat notifikasi dari akun yang sama dengan modul donor.
-
-Petugas membuka **Penugasan UTD → Detail penugasan → Verifikasi permintaan darah** dengan izin `requests.verify`. Periksa dokumen terbaru dan kecocokan komponen, ABO, rhesus serta jumlah sebelum menyetujui urgensi. Untuk melakukan reservasi, mengonfirmasi kesiapan atau mencatat penyerahan, petugas juga memerlukan `inventory.manage` pada UTD tujuan. Siapkan saldo sintetis melalui modul stok untuk mencoba alur ini. Pembatalan atau kedaluwarsa setelah reservasi mengembalikan jumlah yang ditahan. Dokumen berada di disk lokal privat. Aplikasi hanya menyajikannya melalui unduhan berotorisasi.
-
-**Fase 6 — stok darah.** Dari **Petugas & penugasan**, Super Admin memberikan izin `inventory.manage` kepada petugas di UTD terkait. Buka **Penugasan UTD → Detail penugasan → Kelola stok darah** untuk mencatat mutasi dalam kantong, melihat saldo dan menerbitkan ringkasan. Penerimaan atau koreksi penambahan memerlukan izin tambahan `inventory.validate_ready` dan konfirmasi kesiapan oleh petugas. Untuk mencoba, gunakan komponen master, referensi, dan alasan sintetis. Pengunjung dapat membuka `/stok-darah` dan menyaring ringkasan yang diterbitkan berdasarkan fasilitas atau wilayah.
-
-**Fase 5 tersedia.** Di **Petugas & penugasan**, Super Admin dapat menetapkan izin pemeriksaan (`examinations.perform`) dan pencatatan pelaksanaan (`donations.record`) sesuai tugas petugas di UTD. Dari **Penugasan UTD → Detail penugasan → Pemeriksaan dan pelaksanaan donor**, petugas dapat membuka pendaftaran yang sudah disetujui. Tinjau skrining dan konfirmasi persetujuan melalui modul Fase 4. Pendonor melihat keputusan dan alasan melalui detail pendaftaran, serta donor selesai terverifikasi melalui menu **Riwayat donor**.
-
-- Halaman pengantar Bahasa Indonesia dengan navigasi mobile, panduan donor/permintaan dan FAQ.
-- Design system enam warna, komponen Blade, layout public/user/internal.
-- Fondasi akun: role user/medical_staff/super_admin; status pending/approved/rejected/suspended.
-- Master wilayah bertingkat, UTD, rumah sakit, FK dan kode unik.
-- Database MySQL aplikasi dan test terpisah; factory/seeder sintetis yang dapat diulang.
-- Test keamanan mass assignment, constraint database, seeder dan render komponen.
-
-Donor dan Requester adalah dua kapabilitas pada satu akun user. Staf dan Super Admin memakai layout internal yang sama, tetapi permission tetap berbeda dan diterapkan melalui middleware, policy dan penugasan UTD aktif. Tidak ada fitur pembayaran.
-
-## Stack terverifikasi
-
-| Komponen | Versi pada sesi Phase 1 |
+| Keterangan | Identitas |
 | --- | --- |
-| PHP | 8.2.12 |
-| Laravel | 12.74.0 |
-| MySQL | 8.0.30 |
-| Node.js / npm | 22.17.0 / 10.1.0 |
-| Tailwind CSS | 4.3.5 |
-| Vite / Laravel Vite plugin | 7.3.8 / 2.1.0 |
-| Composer / Git | 2.4.1 / 2.43.0 |
+| Nama | Muhammad Tri Setianto |
+| NPM | [Isi NPM] |
+| Case | 18_Pendaftaran Jadwal Donor Darah |
 
-Gunakan composer.lock dan package-lock.json. PHP minimal mengikuti composer.json (^8.2), dengan pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, curl, fileinfo dan extension standar Laravel. Vite terpasang membutuhkan Node ^20.19.0 atau >=22.12.0. MySQL target 8.x, tabel InnoDB.
+## Deskripsi Aplikasi
 
-Tidak ada dependency backend baru. Paket frontend dipasang dari rentang dependency yang sudah ada; tidak melakukan upgrade framework.
+Sistem Informasi Donor Darah, Permintaan Darah, dan Manajemen Stok Darah merupakan aplikasi berbasis web yang dirancang untuk memudahkan masyarakat dalam mendaftar jadwal donor darah, mengajukan permintaan darah, melihat ketersediaan stok, dan memantau status pengajuan. Aplikasi juga membantu petugas UTD/PMI dalam mengelola kegiatan donor, melakukan verifikasi, mencatat pemeriksaan awal, mengelola stok, dan memproses permintaan darah. Super Admin bertanggung jawab atas pengelolaan akun, data master, keamanan, dan laporan sistem.
 
-## Instalasi pada checkout baru
+Aplikasi menggunakan Laravel, MySQL, Blade, dan Tailwind CSS dengan pendekatan Modular MVC serta pengembangan bertahap berbasis Minimum Viable Product (MVP). Pada MVP, Pendonor dan Pencari Darah menggunakan satu akun umum (`user`), sedangkan Petugas UTD/PMI (`medical_staff`) dan Super Admin (`super_admin`) memiliki hak akses terpisah. Sistem tidak memiliki fitur pembayaran.
 
-GitHub belum terhubung. Setelah repository tersedia, clone URL yang disetujui lalu masuk ke direktori yang berisi artisan. Untuk workspace sesi ini: E:\LSP\donor-app.
+> Status dokumentasi: berdasarkan Implementation Plan V3.0. Checklist berikut merupakan target pengembangan; centang hanya setelah fitur diimplementasikan dan diuji pada project aktual.
 
-~~~powershell
+## Fitur Utama
+
+**Pendonor (Donor)**
+
+- [ ] Pendaftaran akun dan melihat status verifikasi akun
+- [ ] Login dan logout
+- [ ] Mengelola profil, golongan darah, rhesus, dan riwayat kesehatan
+- [ ] Melihat lokasi UTD, jadwal donor, event, dan mobil unit
+- [ ] Melakukan pendaftaran jadwal donor dan melihat status booking
+- [ ] Mengisi formulir skrining kesehatan dan persetujuan tindakan (informed consent)
+- [ ] Melihat hasil keputusan kelayakan dari petugas kesehatan
+- [ ] Melihat riwayat donor yang terverifikasi
+- [ ] Melihat pengumuman dan notifikasi status
+
+**Pencari Darah (Requester / Patient Family)**
+
+- [ ] Login menggunakan akun umum yang sama dengan Pendonor
+- [ ] Mengajukan permintaan darah berdasarkan golongan darah, rhesus, komponen, jumlah kantong, rumah sakit, dan urgensi
+- [ ] Mengunggah dokumen permintaan resmi dari rumah sakit
+- [ ] Melihat informasi stok darah dan waktu pembaruannya
+- [ ] Melihat status dan riwayat permintaan darah
+- [ ] Menerima notifikasi perubahan status
+
+**Petugas UTD / PMI (Medical Staff / Verifier)**
+
+- [ ] Login dan logout dengan hak akses berdasarkan UTD penugasan
+- [ ] Mengelola jadwal kegiatan donor dan antrean (CRUD)
+- [ ] Memverifikasi pendaftaran jadwal donor (terima/tolak)
+- [ ] Memverifikasi formulir skrining dan informed consent
+- [ ] Mencatat berat badan, kadar Hb, tekanan darah, denyut nadi, dan suhu tubuh
+- [ ] Mencatat keputusan kelayakan donor oleh petugas berwenang
+- [ ] Mencatat dan memvalidasi pelaksanaan donor darah
+- [ ] Mengelola stok darah dan riwayat perubahan stok
+- [ ] Memverifikasi permintaan darah dan dokumen pendukung
+- [ ] Memproses alokasi dan penyerahan darah
+- [ ] Mengelola pengumuman (tambah, ubah, hapus) dan multimedia
+
+**Super Admin (System Administrator)**
+
+- [ ] Login dan logout
+- [ ] Memverifikasi pendaftaran akun (terima/tolak)
+- [ ] Mengelola akun, hak akses, dan pembekuan akun
+- [ ] Mengelola penugasan petugas UTD/PMI
+- [ ] Mengelola data master wilayah, UTD, rumah sakit, dan komponen darah (CRUD)
+- [ ] Mengelola pengumuman global
+- [ ] Melihat laporan dan statistik agregat serta audit aktivitas sistem
+
+**Fitur Pengembangan Lanjutan (setelah MVP)**
+
+- [ ] Estimasi jadwal donor berikutnya berdasarkan kebijakan yang divalidasi petugas
+- [ ] Kartu donor digital dan sertifikat penghargaan
+- [ ] Poin dan lencana donor terverifikasi
+- [ ] Pencarian UTD berdasarkan jarak atau wilayah
+- [ ] Permintaan donor pengganti dan panggilan darurat terverifikasi
+- [ ] Notifikasi darurat berbasis persetujuan pengguna
+- [ ] Moderasi penyalahgunaan, template notifikasi, dan analitik lanjutan
+
+## Spesifikasi Teknis
+
+| Komponen | Versi / Keterangan |
+| --- | --- |
+| PHP | [Versi aktual] |
+| Laravel | [Versi aktual] |
+| Database | MySQL [versi aktual]; minimal 3 tabel, rancangan MVP 22 tabel utama |
+| Framework CSS | Tailwind CSS [versi aktual] |
+| Template engine | Blade |
+| ORM | Eloquent |
+| Build tool | Vite [versi aktual] |
+| Arsitektur | Modular MVC (Model-View-Controller) |
+| Autentikasi | Session-based authentication |
+| Otorisasi | Role, middleware, policy, dan pembatasan akses berdasarkan UTD |
+| Package manager | Composer dan NPM |
+| Version control | Git dan GitHub |
+| IDE | [IDE yang benar-benar digunakan] |
+| Library tambahan | [Isi sesuai composer.json dan package.json] |
+
+Untuk mengetahui versi yang benar-benar digunakan, jalankan perintah berikut dari folder project:
+
+```bash
+php -v
+php artisan --version
+mysql --version
+composer --version
+node -v
+npm -v
+npm list tailwindcss vite --depth=0
+```
+
+## Struktur Database
+
+Rancangan database MVP berdasarkan Implementation Plan V3.0. Nama dan jumlah tabel aktual harus disesuaikan dengan migration yang telah dibuat.
+
+| No. | Tabel | Fungsi |
+| --- | --- | --- |
+| 1 | `users` | Akun, role, dan status verifikasi |
+| 2 | `donor_profiles` | Profil pendonor |
+| 3 | `regions` | Data wilayah |
+| 4 | `blood_centers` | Data UTD/PMI |
+| 5 | `hospitals` | Data rumah sakit |
+| 6 | `staff_assignments` | Penugasan dan lingkup akses petugas |
+| 7 | `donation_schedules` | Jadwal kegiatan donor |
+| 8 | `donation_registrations` | Pendaftaran dan antrean donor |
+| 9 | `health_screenings` | Formulir skrining kesehatan |
+| 10 | `informed_consents` | Persetujuan tindakan donor |
+| 11 | `medical_examinations` | Pemeriksaan awal dan keputusan kelayakan |
+| 12 | `blood_donations` | Catatan pelaksanaan donor |
+| 13 | `blood_components` | Jenis komponen darah |
+| 14 | `blood_stocks` | Stok darah per UTD, komponen, golongan, dan rhesus |
+| 15 | `blood_requests` | Pengajuan permintaan darah |
+| 16 | `blood_request_documents` | Dokumen pendukung permintaan |
+| 17 | `stock_allocations` | Alokasi stok untuk permintaan darah |
+| 18 | `stock_movements` | Riwayat mutasi stok |
+| 19 | `announcements` | Pengumuman dan multimedia |
+| 20 | `notifications` | Notifikasi pengguna |
+| 21 | `audit_logs` | Audit aktivitas sistem |
+| 22 | `status_histories` | Riwayat perubahan status |
+
+### Relasi utama
+
+- `users` 1:1 `donor_profiles`.
+- `users` 1:N `donation_registrations` dan `blood_requests` (melalui `requester_id`).
+- `regions` 1:N `blood_centers` dan `hospitals`.
+- `users` dan `blood_centers` berelasi melalui `staff_assignments`.
+- `blood_centers` 1:N `donation_schedules`, `blood_stocks`, dan `blood_requests`.
+- `donation_schedules` 1:N `donation_registrations`.
+- `donation_registrations` 1:N `health_screenings`, `informed_consents`, dan `medical_examinations`; 1:0..1 `blood_donations` pada MVP.
+- `blood_components` 1:N `blood_stocks` dan `blood_requests`.
+- `hospitals` 1:N `blood_requests`.
+- `blood_requests` 1:N `blood_request_documents` dan `stock_allocations`.
+- `blood_stocks` 1:N `stock_allocations` dan `stock_movements`.
+
+<!-- Tambahkan ERD aktual ke docs/erd.png, kemudian aktifkan baris Markdown di bawah ini. -->
+<!-- ![Entity Relationship Diagram](docs/erd.png) -->
+
+## Instalasi
+
+### Prasyarat
+
+Pastikan PHP (sesuai kebutuhan versi Laravel pada `composer.json`), Composer, MySQL, Node.js, NPM, dan Git sudah terpasang.
+
+### 1. Clone repository
+
+Ganti URL dan nama folder berikut sesuai repository GitHub aktual.
+
+```bash
+git clone <URL_REPOSITORY_GITHUB>
+cd <NAMA_FOLDER_PROJECT>
 composer install
-php scripts/prepare-env.php
-npm.cmd ci
-~~~
+```
 
-prepare-env.php hanya menyalin .env.example jika .env belum ada dan hanya membuat APP_KEY jika kosong. Key existing dipertahankan. Jangan membagikan atau commit .env.
+### 2. Konfigurasi environment
 
-Siapkan dua database MySQL menggunakan akun administrator database:
+Untuk instalasi baru, salin file `.env.example` ke `.env`.
 
-~~~sql
-CREATE DATABASE donor_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE DATABASE donor_app_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-~~~
+Linux / macOS / Git Bash:
 
-Buat akun aplikasi dan akun test terpisah dengan password acak. Berikan hak hanya pada database masing-masing; akun development memerlukan hak DDL untuk migration. Jangan menyalin password ke README atau command history.
+```bash
+cp .env.example .env
+```
 
-Atur .env:
+Windows PowerShell:
 
-~~~dotenv
-APP_NAME="Donor Darah"
+```powershell
+Copy-Item .env.example .env
+```
+
+Buat application key hanya untuk instalasi baru:
+
+```bash
+php artisan key:generate
+```
+
+Buat database MySQL baru, misalnya `donor_darah`, melalui MySQL client atau phpMyAdmin:
+
+```sql
+CREATE DATABASE donor_darah CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Sesuaikan konfigurasi `.env` dengan akun database lokal:
+
+```dotenv
+APP_NAME="Sistem Informasi Donor Darah"
 APP_ENV=local
-APP_LOCALE=id
-APP_FALLBACK_LOCALE=id
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=donor_app
-DB_USERNAME=donor_app
-DB_PASSWORD=<isi-lokal>
-~~~
+DB_DATABASE=donor_darah
+DB_USERNAME=YOUR_DB_USER
+DB_PASSWORD=YOUR_DB_PASSWORD
+```
 
-Placeholder di atas harus diganti secara lokal. Jangan menimpa .env yang sudah dikonfigurasi. APP_KEY yang dihasilkan prepare-env.php tetap dipertahankan.
+### 3. Migration dan seeder
 
-~~~powershell
-php artisan config:clear
-php artisan migrate
-php artisan db:seed
-npm.cmd run build
+Pastikan database tujuan adalah database pengembangan, bukan database produksi. Periksa seeder sebelum menjalankannya.
+
+```bash
+php artisan migrate --seed
+```
+
+### 4. Instalasi frontend
+
+```bash
+npm install
+npm run build
+```
+
+Jika project memiliki `package-lock.json` yang sinkron, `npm ci` dapat digunakan sebagai pengganti `npm install`. Untuk pengembangan frontend dengan hot reload, jalankan `npm run dev` pada terminal terpisah.
+
+### 5. Jalankan aplikasi
+
+```bash
 php artisan serve
-~~~
+```
 
-Buka http://127.0.0.1:8000. Untuk pengembangan frontend, jalankan npm.cmd run dev pada terminal kedua. Pada Linux/macOS gunakan npm tanpa akhiran .cmd.
+Buka [http://localhost:8000](http://localhost:8000) pada browser.
 
-composer setup juga tersedia setelah konfigurasi MySQL benar: install dependency, prepare env tanpa rotasi key, migration forward, npm ci dan build. composer dev menjalankan server, queue listener dan Vite; Pail tidak dijalankan otomatis karena runtime Windows tidak menyediakan pcntl.
+### 6. Pengujian
 
-## Workspace yang sudah disiapkan dalam sesi ini
+```bash
+php artisan test
+npm run build
+```
 
-- MySQL khusus project berjalan di 127.0.0.1:3307, data di .local/mysql-data; tidak mengubah service MySQL global.
-- .env dan .env.testing sudah dikonfigurasi dengan akun/password berbeda.
-- Migration sudah diterapkan pada kedua database; seeder hanya dijalankan pada database aplikasi.
-- SQLite lama tetap dipertahankan, dengan 0 akun saat audit awal.
-- .local/env.before-foundation menyimpan konfigurasi sebelum perubahan. Ini berisi secret dan tidak boleh di-commit.
-- .local/mysql-admin.json menyimpan password administrator instance lokal; jangan tampilkan atau bagikan.
+Jika modul notifikasi menggunakan queue atau scheduler, jalankan worker/scheduler sesuai konfigurasi project. `php artisan serve` ditujukan untuk pengembangan lokal, bukan server produksi.
 
-Jika instance MySQL lokal berhenti, jalankan helper Windows berikut dari root project. ExecutionPolicy Bypass hanya berlaku untuk proses ini, tidak mengubah kebijakan sistem:
+## Akun Demo
 
-~~~powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-mysql.ps1
-~~~
+Isi tabel berikut berdasarkan akun yang benar-benar tersedia pada seeder lokal. Gunakan akun dan data sintetis khusus demonstrasi, bukan kredensial produksi.
 
-Helper hanya memulai data directory yang sudah diinisialisasi, tidak membuat ulang/menghapus database. Gunakan -MySqlBaseDirectory jika lokasi binary berbeda. Untuk mesin baru, gunakan prosedur instalasi MySQL standar di atas.
+| Role | Email | Password |
+| --- | --- | --- |
+| Super Admin (`super_admin`) | [Email demo] | [Password demo lokal] |
+| Petugas UTD / PMI (`medical_staff`) | [Email demo] | [Password demo lokal] |
+| Pendonor / Pencari Darah (`user`) | [Email demo] | [Password demo lokal] |
 
-## Data lokal dan akun admin
+Satu akun `user` dapat mengakses modul Pendonor dan Pencari Darah. Akun internal tidak dibuat melalui registrasi publik. Akun demo hanya digunakan pada lingkungan lokal; jangan menggunakan atau memublikasikan password produksi.
 
-Jalankan `php artisan db:seed` setelah migrasi. Seeder menyediakan dua wilayah, satu UTD, satu rumah sakit, tiga komponen darah, serta akun pending `pengguna@example.test`.
+## Dependensi
 
-Untuk mencoba Fase 4, masuk melalui `/login` sebagai `donor.demo@example.test` atau `petugas.demo@example.test`. Kata sandi masing-masing ditampilkan di terminal saat akun pertama kali dibuat. Pendonor memiliki satu booking disetujui dengan skrining terkirim dan persetujuan menunggu konfirmasi. Petugas memiliki izin jadwal dan tinjauan skrining di UTD Harapan. Jadwal dibuat seminggu setelah seeding awal.
+Daftar berikut merupakan stack utama yang direncanakan. Konfirmasi paket dan versinya melalui `composer.json`, `composer.lock`, `package.json`, dan `package-lock.json`.
 
-Gunakan `admin.demo@example.test` untuk mencoba dashboard Super Admin lokal. Untuk menjalankan hanya seeder admin lokal, gunakan `php artisan db:seed --class=SuperAdminDemoSeeder`.
+| Package / Komponen | Pengelola | Fungsi |
+| --- | --- | --- |
+| `laravel/framework` | Composer | Framework backend, routing, Eloquent, autentikasi, validasi, dan pengujian |
+| `tailwindcss` | NPM | Styling UI responsif dan design system |
+| `vite` | NPM | Build dan pengembangan aset frontend |
+| `laravel-vite-plugin` | NPM | Integrasi Vite dengan Laravel (jika terpasang) |
 
-Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa koreksi nama atau password. Seeder menolak environment selain local/testing.
+Library eksternal untuk peta, ikon, sertifikat PDF, atau fitur lain dicantumkan setelah benar-benar ditambahkan ke project. Untuk melihat dependensi aktual:
 
-## Testing
+```bash
+composer show --direct
+npm list --depth=0
+```
 
-Buat .env.testing dari .env.testing.example hanya jika belum tersedia. Isi credential akun test, lalu buat APP_KEY khusus test:
+## Desain UI/UX
 
-~~~powershell
-php artisan key:generate 
-php artisan migrate 
-npm.cmd run build
-~~~
+Antarmuka menggunakan Tailwind CSS dan Blade components yang dapat digunakan kembali. Desain berbahasa Indonesia, responsif, minimalis, memiliki navigasi yang jelas, label formulir, indikator status, serta alert keberhasilan, peringatan, dan kesalahan. Multimedia berupa gambar dan video edukasi atau pengumuman yang berizin.
 
-Jalankan key:generate --env=testing hanya jika key test belum dibuat. Jangan menjalankannya untuk merotasi key aplikasi existing.
+| Warna | HEX | Fungsi |
+| --- | --- | --- |
+| Primary | `#B91C1C` | Tombol dan elemen utama |
+| Primary Dark | `#991B1B` | Hover dan active state |
+| Background | `#F8FAFC` | Latar halaman |
+| Success | `#16A34A` | Status berhasil atau disetujui |
+| Warning | `#D97706` | Peringatan dan menunggu verifikasi |
+| Text | `#334155` | Teks utama |
 
-TestCase menolak database selain MySQL donor_app_test. Pengujian database memakai DatabaseTransactions; tidak menjalankan migrate:fresh atau reset. Migration test harus dijalankan terlebih dahulu. Build harus tersedia karena render test memakai integrasi Vite nyata.
+Indikator status akun dan pendaftaran: Menunggu verifikasi (`pending`), Disetujui (`approved`), dan Ditolak (`rejected`). Informasi status selalu disertai teks, tidak hanya warna.
 
-Hasil Phase 2: **48 tes, 333 assertion lulus**, build dan Pint lulus. [Hasil dan batas pengujian](docs/TESTING.md).
+## Keamanan dan Batasan Sistem
 
-## Dokumentasi dan kelanjutan
+- Autentikasi, otorisasi berbasis role dan policy, CSRF protection, password hashing, dan validasi input merupakan bagian dari rancangan keamanan.
+- Akses petugas dibatasi sesuai penugasan UTD dan izin klinis; pengguna hanya dapat mengakses data miliknya sendiri.
+- Dokumen medis disimpan secara privat dan hanya dapat diakses pihak berwenang. File `.env`, kredensial, dan data kesehatan nyata tidak boleh diunggah ke GitHub.
+- Keputusan kelayakan donor ditentukan petugas berwenang, bukan algoritma aplikasi. Darah yang baru diambil tidak otomatis menjadi stok siap digunakan.
+- Aplikasi merupakan prototipe akademik tanpa pembayaran; belum diklaim siap digunakan untuk pelayanan klinis atau distribusi darah nyata.
+- Untuk produksi, diperlukan HTTPS, konfigurasi `APP_DEBUG=false`, server yang didukung, monitoring, backup, dan pengujian keamanan serta beban. Ketersediaan 24 jam dan kapasitas pengguna skala besar harus dibuktikan sebelum diklaim tercapai.
 
-- [Plan dan roadmap](docs/IMPLEMENTATION_PLAN.md)
-- [Kebutuhan dan role matrix](docs/REQUIREMENTS.md)
-- [Database, ERD dan migration strategy](docs/DATABASE_DESIGN.md)
-- [Arsitektur, folder dan routing](docs/ARCHITECTURE.md)
-- [Aturan bisnis](docs/BUSINESS_RULES.md)
-- [UI/UX dan komponen](docs/UI_UX_GUIDELINES.md)
-- [Keamanan dan privasi](docs/SECURITY_PRIVACY.md)
-- [Progress dan handoff sesi berikutnya](docs/PROGRESS.md)
-- [Testing](docs/TESTING.md)
-- [Changelog](docs/CHANGELOG.md)
-- [Git workflow](docs/GIT_WORKFLOW.md)
+## Manajemen Project dan Version Control
 
-MVP selesai setelah Phase 8. Kartu donor, sertifikat, poin/lencana, estimasi interval tervalidasi dan kampanye darurat opt-in berada setelah MVP. Screenshot belum dilampirkan karena QA visual browser belum tersedia; jangan menganggap tampilan sudah diverifikasi di semua viewport.
+Pengembangan dikelola menggunakan Git dan GitHub. Gunakan branch fitur, commit yang deskriptif, serta pull request apabila bekerja dalam tim. Simpan dokumentasi perkembangan dan hasil pengujian bersama project. Jangan commit secret atau data kesehatan nyata.
 
-## Troubleshooting
+Contoh alur kerja Git:
 
-| Gejala | Tindakan |
+```bash
+git status
+git switch -c feature/donation-booking
+# Setelah implementasi, review perubahan dan jalankan pengujian.
+git add <FILE_YANG_DIUBAH>
+git commit -m "feat: implement donation booking"
+git push -u origin feature/donation-booking
+```
+
+## Penggunaan AI
+
+| Tools AI | Dipakai untuk | Link percakapan |
+| --- | --- | --- |
+| ChatGPT | Analisis kebutuhan, penyusunan implementation plan, rancangan database dan role, proposal project, serta penyusunan README.md | [Tambahkan link share percakapan] |
+| Google Antigravity (AI Agent) | [Isi pekerjaan yang benar-benar dilakukan, misalnya implementasi fitur dan debugging] | [Tambahkan link jika tersedia] |
+
+Setiap kode yang dihasilkan AI harus ditinjau, disesuaikan, dan diuji oleh pengembang. Jangan memasukkan data medis nyata atau rahasia project ke dalam percakapan AI.
+
+## Screenshot
+
+Tambahkan screenshot aplikasi aktual menggunakan data sintetis ke folder `docs/screenshots/`. Jangan menggunakan tangkapan layar yang memperlihatkan dokumen medis, kredensial, atau informasi pribadi nyata.
+
+| Halaman | Nama file yang disarankan |
 | --- | --- |
-| npm.ps1 diblokir PowerShell | Gunakan npm.cmd; tidak perlu mengubah execution policy global |
-| Vite manifest not found | Jalankan npm.cmd ci lalu npm.cmd run build, atau aktifkan npm.cmd run dev |
-| Connection refused | Pastikan MySQL aktif dan port .env sesuai (sesi ini 3307) |
-| Access denied database | Periksa credential/grant lokal; jangan mencetak password |
-| Tests require separate database | Atur .env.testing ke donor_app_test, gunakan akun test, php artisan config:clear |
-| Table does not exist saat test | php artisan migrate --env=testing pada database test yang telah diverifikasi |
-| Git dubious ownership pada sandbox | Gunakan git -c safe.directory=E:/LSP/donor-app untuk command pada workspace ini; hindari wildcard global |
-| Halaman lama setelah edit Blade | php artisan view:clear |
+| Landing Page | `landing-page.png` |
+| Login dan Registrasi | `authentication.png` |
+| Dashboard Pengguna | `dashboard-user.png` |
+| Pendaftaran Jadwal Donor | `donation-booking.png` |
+| Skrining dan Pemeriksaan | `health-screening.png` |
+| Permintaan Darah | `blood-request.png` |
+| Stok Darah | `blood-stock.png` |
+| Dashboard Petugas UTD/PMI | `dashboard-staff.png` |
+| Dashboard Super Admin | `dashboard-admin.png` |
 
-## Batas penggunaan dan lisensi
+<!-- Setelah screenshot aktual ditambahkan, hapus komentar HTML pada bagian yang sesuai. -->
+<!--
+### Landing Page
+![Landing Page](docs/screenshots/landing-page.png)
 
-Prototipe akademik, bukan layanan darurat atau bank darah klinis siap produksi. Kelayakan medis dan stok siap pakai harus divalidasi petugas berwenang. Seluruh data pengujian bersifat sintetis. Tidak ada pembayaran, auto-diagnosis atau penentuan kompatibilitas transfusi.
+### Login dan Registrasi
+![Autentikasi](docs/screenshots/authentication.png)
 
-Skeleton Laravel menyatakan MIT pada composer.json; dependency mempertahankan lisensinya masing-masing. Kebijakan lisensi distribusi aplikasi perlu dipastikan pemilik sebelum publikasi.
+### Dashboard Pengguna
+![Dashboard Pengguna](docs/screenshots/dashboard-user.png)
+
+### Pendaftaran Jadwal Donor
+![Pendaftaran Jadwal Donor](docs/screenshots/donation-booking.png)
+
+### Skrining dan Pemeriksaan
+![Skrining dan Pemeriksaan](docs/screenshots/health-screening.png)
+
+### Permintaan Darah
+![Permintaan Darah](docs/screenshots/blood-request.png)
+
+### Stok Darah
+![Stok Darah](docs/screenshots/blood-stock.png)
+
+### Dashboard Petugas UTD/PMI
+![Dashboard Petugas](docs/screenshots/dashboard-staff.png)
+
+### Dashboard Super Admin
+![Dashboard Super Admin](docs/screenshots/dashboard-admin.png)
+-->
