@@ -320,8 +320,8 @@ git push -u origin feature/donation-booking
 
 | Tools AI | Dipakai untuk | Link percakapan |
 | --- | --- | --- |
-| ChatGPT | Analisis kebutuhan, penyusunan implementation plan, rancangan database dan role, proposal project, serta penyusunan README.md | [Tambahkan link share percakapan] |
-| Google Antigravity (AI Agent) | [Isi pekerjaan yang benar-benar dilakukan, misalnya implementasi fitur dan debugging] | [Tambahkan link jika tersedia] |
+| ChatGPT | Analisis kebutuhan, penyusunan implementation plan, rancangan database dan role, proposal project, serta penyusunan README.md | https://chatgpt.com/share/6b0ee2f2-c914-83ec-8d3d-fa7a42982ea3 |
+| Google Antigravity (AI Agent) | devlops fitur dan debugging | docs/DOC_AI.md |
 
 Setiap kode yang dihasilkan AI harus ditinjau, disesuaikan, dan diuji oleh pengembang. Jangan memasukkan data medis nyata atau rahasia project ke dalam percakapan AI.
 
