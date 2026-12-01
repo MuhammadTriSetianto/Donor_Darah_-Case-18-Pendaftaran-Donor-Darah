@@ -48,7 +48,7 @@ class MasterDataController extends Controller
 
     private function form(MasterResource $kind, $record)
     {
-        return view('admin.master.form', [
+        return view($kind === MasterResource::Regions ? 'admin.regions.form' : 'admin.master.form', [
             'kind' => $kind, 'record' => $record,
             'regions' => Region::active()->where('id', '!=', $kind === MasterResource::Regions ? ($record->id ?? 0) : 0)->orderBy('name')->pluck('name', 'id'),
         ]);
