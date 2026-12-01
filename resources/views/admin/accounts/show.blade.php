@@ -7,6 +7,9 @@
         <h2 class="text-xl font-bold">{{ $account->name }}</h2>
         <p class="mt-2 text-slate-600">{{ $account->email }} · {{ $account->role->label() }}</p>
         <div class="mt-4"><x-account-status :status="$account->account_status" /></div>
+        @if ($account->role === \App\Enums\UserRole::User)
+            <div class="mt-4"><x-delete-action :action="route('admin.users.destroy', $account)" :id="'user-'.$account->id" :name="$account->name" /></div>
+        @endif
         <p class="mt-4 text-sm text-slate-600">Halaman ini hanya menampilkan informasi administratif, tanpa profil kesehatan.</p>
         @if ($account->role === \App\Enums\UserRole::MedicalStaff)<a href="{{ route('admin.staff.show', $account) }}" class="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline">Lihat penugasan petugas</a>@endif
     </x-card>

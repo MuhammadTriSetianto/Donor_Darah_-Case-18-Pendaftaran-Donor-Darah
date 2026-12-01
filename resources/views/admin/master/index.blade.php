@@ -22,6 +22,9 @@
                     <x-button type="button" variant="secondary" class="px-3 py-2 text-sm" data-modal-open="master-detail-{{ $record->id }}">Detail</x-button>
                 @endif
                 <a href="{{ route('admin.master.edit', [$kind->value, $record->id]) }}" class="inline-flex min-h-11 items-center font-semibold text-primary underline">Ubah</a>
+                @if (in_array($kind->value, ['regions', 'blood-centers'], true))
+                    <x-delete-action :action="route('admin.master.destroy', [$kind->value, $record->id])" :id="'master-'.$record->id" :name="$record->name" />
+                @endif
             </div></td>
         </tr>@endforeach
     </x-table>
