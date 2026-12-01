@@ -7,6 +7,7 @@
 @section('title', 'Penugasan UTD')
 @section('heading', 'Penugasan UTD saya')
 @section('content')
+<x-dashboard-media />
 @if ($assignments->isEmpty())
     <x-feedback.empty-state title="Belum ada penugasan aktif" description="Hubungi administrator untuk penugasan UTD dan izin yang sesuai kewenangan Anda." />
 @else
