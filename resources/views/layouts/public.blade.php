@@ -1,8 +1,13 @@
+{{--
+    File: resources/views/layouts/public.blade.php
+    View: layouts.public
+    Fungsi: Layout publik dengan navigasi dan footer.
+--}}
 @extends('layouts.base')
 
 @section('body')
     <div class="border-b border-red-100 bg-red-50 px-4 py-2.5 text-center text-sm text-red-900">
-        Prototipe akademik <span aria-hidden="true" class="mx-2">·</span> Akun tersedia; jadwal donor dan pengajuan darah belum dibuka.
+        Prototipe akademik <span aria-hidden="true" class="mx-2">·</span> Pendaftaran donor tersedia bagi pengguna yang disetujui.
     </div>
     <header class="border-b border-slate-200 bg-white">
         <div class="page-container flex min-h-22 flex-wrap items-center justify-between gap-4 py-4">
@@ -16,6 +21,7 @@
             <nav id="public-navigation" aria-label="Navigasi utama" class="mobile-navigation w-full md:w-auto">
                 <div class="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
                     <a class="nav-link" href="{{ route('home') }}#alur-donor">Alur donor</a>
+                    <a class="nav-link" href="{{ route('inventory.summary') }}">Stok darah</a>
                     <a class="nav-link" href="{{ route('home') }}#permintaan-darah">Permintaan darah</a>
                     <a class="nav-link" href="{{ route('home') }}#pertanyaan">Pertanyaan umum</a>
                     <a class="nav-link text-primary" href="{{ route('home') }}#tentang">Tentang layanan</a>

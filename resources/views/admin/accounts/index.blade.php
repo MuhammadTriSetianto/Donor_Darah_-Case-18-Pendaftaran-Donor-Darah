@@ -1,3 +1,9 @@
+{{--
+    File: resources/views/admin/accounts/index.blade.php
+    View: admin.accounts.index
+    Fungsi: Daftar dan filter verifikasi pengguna (/admin/users).
+--}}
+
 @extends('layouts.internal')
 @section('title', 'Verifikasi pengguna')
 @section('heading', 'Verifikasi pengguna')

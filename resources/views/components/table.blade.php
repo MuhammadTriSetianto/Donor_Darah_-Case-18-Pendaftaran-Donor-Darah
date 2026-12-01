@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/table.blade.php
+    View: components.table
+    Fungsi: Tabel reusable dengan caption, header, dan slot baris.
+--}}
 @props(['caption'])
 <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white" role="region" aria-label="{{ $caption }}" tabindex="0">
     <table class="w-full min-w-[36rem] text-left text-sm">

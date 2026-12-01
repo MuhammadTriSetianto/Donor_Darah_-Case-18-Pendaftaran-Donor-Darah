@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/admin/master/form.blade.php
+    View: admin.master.form
+    Fungsi: Form tambah dan ubah wilayah, UTD, rumah sakit, atau komponen darah; jenis data ditentukan oleh $kind.
+--}}
 @extends('layouts.internal')
 @section('title', ($record->exists ? 'Ubah ' : 'Tambah ').$kind->label())
 @section('heading', ($record->exists ? 'Ubah ' : 'Tambah ').$kind->label())

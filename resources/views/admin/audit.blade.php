@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/admin/audit.blade.php
+    View: admin.audit
+    Fungsi: Daftar audit aktivitas administratif.
+--}}
 @extends('layouts.internal')
 @section('title', 'Audit aktivitas')
 @section('heading', 'Audit aktivitas')

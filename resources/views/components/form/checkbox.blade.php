@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/form/checkbox.blade.php
+    View: components.form.checkbox
+    Fungsi: Checkbox dengan label, konfirmasi wajib, dan pesan validasi.
+--}}
 @props(['name', 'label', 'value' => '1', 'checked' => false, 'required' => false])
 @php $id = $attributes->get('id', $name); @endphp
 <div>

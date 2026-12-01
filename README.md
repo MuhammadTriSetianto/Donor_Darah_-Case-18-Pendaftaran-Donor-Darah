@@ -2,9 +2,19 @@
 
 Project Laravel untuk donor darah, permintaan darah, dan manajemen stok UTD. Dikembangkan bertahap berdasarkan [plan terbaru yang disetujui](PLAN_DONOR_DARAH.md).
 
-**Status: Phase 1 — Foundation sudah diimplementasikan.** Login, CRUD operasional dan modul medis belum tersedia. Halaman awal menyediakan panduan alur dengan navigasi yang berfungsi. QA visual browser masih tertunda karena browser access host tidak tersedia pada sesi implementasi.
+**Fase 4 tersedia.** Setelah booking disetujui, buka **Pendaftaran saya → Detail pendaftaran → Buka skrining dan persetujuan**. Donor dapat menyimpan draf, mengirim jawaban dan mencatat atau menarik persetujuan. Petugas dengan izin `screenings.review` membuka **Penugasan UTD → Detail penugasan → Tinjau skrining dan persetujuan**. Formulir dan dokumen versi aktif memerlukan peninjauan penyelenggara sebelum penggunaan nyata.
+
+Untuk membuat Super Admin baru, jalankan `php artisan app:create-admin` dari terminal project dan isi prompt interaktif. Dari dashboard admin, buka **Verifikasi pengguna** untuk meninjau akun atau **Petugas & penugasan** untuk mengatur izin per UTD. Administrator dapat mengelola wilayah, UTD, rumah sakit, dan komponen darah. Petugas dengan izin kelola jadwal membuka Penugasan UTD, memilih detail UTD, lalu Kelola jadwal dan antrean. Pengguna yang disetujui memilih Jadwal donor. Hasil verifikasi tersedia di Pendaftaran saya dan Notifikasi.
 
 ## Fitur saat ini
+
+**Fase 7 — permintaan darah.** Akun pengguna yang sudah disetujui membuka **Permintaan darah → Buat permintaan darah**, memilih UTD, rumah sakit dan kebutuhan sesuai surat, lalu menyimpan draf. Lampirkan PDF sintetis maksimal 5 MB, periksa tiket, dan kirim. Pemohon dapat mengikuti alasan keputusan, mengunggah perbaikan dan melihat notifikasi dari akun yang sama dengan modul donor.
+
+Petugas membuka **Penugasan UTD → Detail penugasan → Verifikasi permintaan darah** dengan izin `requests.verify`. Periksa dokumen terbaru dan kecocokan komponen, ABO, rhesus serta jumlah sebelum menyetujui urgensi. Untuk melakukan reservasi, mengonfirmasi kesiapan atau mencatat penyerahan, petugas juga memerlukan `inventory.manage` pada UTD tujuan. Siapkan saldo sintetis melalui modul stok untuk mencoba alur ini. Pembatalan atau kedaluwarsa setelah reservasi mengembalikan jumlah yang ditahan. Dokumen berada di disk lokal privat. Aplikasi hanya menyajikannya melalui unduhan berotorisasi.
+
+**Fase 6 — stok darah.** Dari **Petugas & penugasan**, Super Admin memberikan izin `inventory.manage` kepada petugas di UTD terkait. Buka **Penugasan UTD → Detail penugasan → Kelola stok darah** untuk mencatat mutasi dalam kantong, melihat saldo dan menerbitkan ringkasan. Penerimaan atau koreksi penambahan memerlukan izin tambahan `inventory.validate_ready` dan konfirmasi kesiapan oleh petugas. Untuk mencoba, gunakan komponen master, referensi, dan alasan sintetis. Pengunjung dapat membuka `/stok-darah` dan menyaring ringkasan yang diterbitkan berdasarkan fasilitas atau wilayah.
+
+**Fase 5 tersedia.** Di **Petugas & penugasan**, Super Admin dapat menetapkan izin pemeriksaan (`examinations.perform`) dan pencatatan pelaksanaan (`donations.record`) sesuai tugas petugas di UTD. Dari **Penugasan UTD → Detail penugasan → Pemeriksaan dan pelaksanaan donor**, petugas dapat membuka pendaftaran yang sudah disetujui. Tinjau skrining dan konfirmasi persetujuan melalui modul Fase 4. Pendonor melihat keputusan dan alasan melalui detail pendaftaran, serta donor selesai terverifikasi melalui menu **Riwayat donor**.
 
 - Halaman pengantar Bahasa Indonesia dengan navigasi mobile, panduan donor/permintaan dan FAQ.
 - Design system enam warna, komponen Blade, layout public/user/internal.
@@ -13,7 +23,7 @@ Project Laravel untuk donor darah, permintaan darah, dan manajemen stok UTD. Dik
 - Database MySQL aplikasi dan test terpisah; factory/seeder sintetis yang dapat diulang.
 - Test keamanan mass assignment, constraint database, seeder dan render komponen.
 
-Donor dan Requester adalah dua kapabilitas pada satu akun user. Staf dan Super Admin memakai layout internal yang sama, tetapi permission tetap berbeda dan akan diimplementasikan Phase 2. Tidak ada fitur pembayaran.
+Donor dan Requester adalah dua kapabilitas pada satu akun user. Staf dan Super Admin memakai layout internal yang sama, tetapi permission tetap berbeda dan diterapkan melalui middleware, policy dan penugasan UTD aktif. Tidak ada fitur pembayaran.
 
 ## Stack terverifikasi
 
@@ -98,11 +108,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-mysql.ps
 
 Helper hanya memulai data directory yang sudah diinisialisasi, tidak membuat ulang/menghapus database. Gunakan -MySqlBaseDirectory jika lokasi binary berbeda. Untuk mesin baru, gunakan prosedur instalasi MySQL standar di atas.
 
-## Data demonstrasi dan akun admin
+## Data lokal dan akun admin
 
-Seeder membuat 2 wilayah, 1 UTD, 1 rumah sakit dan 1 pengguna sintetis pending. Seluruh nama fasilitas ditandai simulasi; kontak memakai domain example.test.
+Jalankan `php artisan db:seed` setelah migrasi. Seeder menyediakan dua wilayah, satu UTD, satu rumah sakit, tiga komponen darah, serta akun pending `pengguna@example.test`.
 
-Pengguna demonstrasi: pengguna@example.test. Password diacak dan tidak disediakan untuk login; modul login belum ada. Seeder tidak membuat staf/admin dan tidak menaikkan privilege. Mekanisme aman pembuatan Super Admin akan dibuat pada Phase 2. Password tetap di UserFactory hanya untuk unit/feature test.
+Untuk mencoba Fase 4, masuk melalui `/login` sebagai `donor.demo@example.test` atau `petugas.demo@example.test`. Kata sandi masing-masing ditampilkan di terminal saat akun pertama kali dibuat. Pendonor memiliki satu booking disetujui dengan skrining terkirim dan persetujuan menunggu konfirmasi. Petugas memiliki izin jadwal dan tinjauan skrining di UTD Harapan. Jadwal dibuat seminggu setelah seeding awal.
+
+Gunakan `admin.demo@example.test` untuk mencoba dashboard Super Admin lokal. Untuk menjalankan hanya seeder admin lokal, gunakan `php artisan db:seed --class=SuperAdminDemoSeeder`.
 
 Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa koreksi nama atau password. Seeder menolak environment selain local/testing.
 
@@ -111,18 +123,16 @@ Seeding ulang tidak menggandakan record berdasarkan code/email dan tidak menimpa
 Buat .env.testing dari .env.testing.example hanya jika belum tersedia. Isi credential akun test, lalu buat APP_KEY khusus test:
 
 ~~~powershell
-php artisan key:generate --env=testing
-php artisan migrate --env=testing
+php artisan key:generate 
+php artisan migrate 
 npm.cmd run build
-php artisan test
-php vendor/bin/pint --test
 ~~~
 
 Jalankan key:generate --env=testing hanya jika key test belum dibuat. Jangan menjalankannya untuk merotasi key aplikasi existing.
 
 TestCase menolak database selain MySQL donor_app_test. Pengujian database memakai DatabaseTransactions; tidak menjalankan migrate:fresh atau reset. Migration test harus dijalankan terlebih dahulu. Build harus tersedia karena render test memakai integrasi Vite nyata.
 
-Hasil Phase 1: **18 tests, 66 assertions lulus**, build dan Pint lulus. [Hasil dan batas pengujian](docs/TESTING.md).
+Hasil Phase 2: **48 tes, 333 assertion lulus**, build dan Pint lulus. [Hasil dan batas pengujian](docs/TESTING.md).
 
 ## Dokumentasi dan kelanjutan
 
@@ -155,6 +165,6 @@ MVP selesai setelah Phase 8. Kartu donor, sertifikat, poin/lencana, estimasi int
 
 ## Batas penggunaan dan lisensi
 
-Prototipe akademik, bukan layanan darurat atau bank darah klinis siap produksi. Kelayakan medis dan stok siap pakai harus divalidasi petugas berwenang. Seluruh data demonstrasi sintetis. Tidak ada pembayaran, auto-diagnosis atau penentuan kompatibilitas transfusi.
+Prototipe akademik, bukan layanan darurat atau bank darah klinis siap produksi. Kelayakan medis dan stok siap pakai harus divalidasi petugas berwenang. Seluruh data pengujian bersifat sintetis. Tidak ada pembayaran, auto-diagnosis atau penentuan kompatibilitas transfusi.
 
 Skeleton Laravel menyatakan MIT pada composer.json; dependency mempertahankan lisensinya masing-masing. Kebijakan lisensi distribusi aplikasi perlu dipastikan pemilik sebelum publikasi.

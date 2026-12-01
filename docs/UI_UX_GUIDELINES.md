@@ -44,3 +44,8 @@ Navigasi mobile: tombol Menu, aria-expanded, penutupan dengan Escape, pengembali
 Periksa viewport 375px, 768px, 1440px; overflow, keterbacaan, touch target, menu, anchor, FAQ, keyboard, zoom 200%, reduced motion. Periksa kontras WCAG AA sebelum menyatakan kepatuhan. Tidak menggunakan screenshot sebagai bukti bila belum diambil.
 
 Pada sesi Phase 1 browser access host tidak tersedia, sehingga QA visual/responsivitas/interaksi browser belum terverifikasi. Render Blade, link anchors, error associations dan escaping sudah diuji otomatis. Modal, tabel domain, stepper, timeline dan pagination dibuat ketika modul yang membutuhkan tersedia.
+## Navigasi dashboard
+
+Pengguna, petugas UTD dan Super Admin memakai sidebar kiri yang sama. Pada desktop, tombol menu mengubahnya menjadi deretan ikon dengan nama aksesibel dan tooltip. Preferensi disimpan selama sesi tab. Pada ponsel panel dibuka dari kiri dan dapat ditutup dengan tombol menu, area luar, atau Escape. Pada halaman stok, pengunjung memakai navigasi publik dan pengguna yang disetujui tetap di dashboard.
+
+Jadwal dan pendaftaran memakai kartu dan pencarian langsung terhadap seluruh hasil yang boleh dilihat pengguna. Filter GET dan tombol Cari tetap tersedia ketika JavaScript dinonaktifkan. Ikon menu serta ikon kartu memakai Lottie lokal. Mode pengurangan gerak memakai ikon statis. Lonceng menampilkan jumlah notifikasi belum dibaca untuk akun aktif.

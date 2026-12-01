@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/form/textarea.blade.php
+    View: components.form.textarea
+    Fungsi: Input teks beberapa baris dengan label dan validasi.
+--}}
 @props(['name', 'label', 'value' => null, 'required' => false])
 @php $id = $attributes->get('id', $name); @endphp
 <div class="space-y-2">

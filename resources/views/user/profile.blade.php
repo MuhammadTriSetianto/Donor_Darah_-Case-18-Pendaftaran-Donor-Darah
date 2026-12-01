@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/user/profile.blade.php
+    View: user.profile
+    Fungsi: Form profil pengguna dan informasi kesehatan pribadi.
+--}}
 @extends('layouts.user')
 @section('title', 'Profil saya')
 @section('heading', 'Profil saya')

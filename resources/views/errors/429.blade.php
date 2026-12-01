@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/errors/429.blade.php
+    View: errors.429
+    Fungsi: Halaman batas percobaan terlampaui (HTTP 429).
+--}}
 @extends('layouts.public')
 @section('title', 'Terlalu banyak percobaan')
 @section('content')

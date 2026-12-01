@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/auth/register.blade.php
+    View: auth.register
+    Fungsi: Form pendaftaran akun pengguna.
+--}}
 @extends('layouts.auth')
 @section('title', 'Buat akun')
 @section('heading', 'Mulai dari satu akun.')

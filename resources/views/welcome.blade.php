@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/welcome.blade.php
+    View: welcome
+    Fungsi: Beranda publik dan informasi layanan donor darah.
+--}}
 @extends('layouts.public')
 
 @section('title', 'Bersama memberi harapan')
@@ -72,6 +77,7 @@
             <div>
                 <p class="eyebrow">PANDUAN PERMINTAAN DARAH</p>
                 <h2 id="request-heading" class="section-title mt-3">Kebutuhan jelas.<br>Proses terarah.</h2>
+                <x-button class="mt-4" :href="route('user.requests.create')">Ajukan permintaan darah</x-button>
                 <p class="mt-5 max-w-lg leading-8 text-slate-600">Pengajuan ditinjau petugas UTD tujuan berdasarkan dokumen resmi. Informasi stok bersifat indikatif; ketersediaan dan penyerahan tetap memerlukan konfirmasi petugas.</p>
                 <div class="mt-7"><x-feedback.alert tone="warning" title="Untuk kebutuhan mendesak">Segera hubungi rumah sakit atau fasilitas kesehatan yang menangani pasien. Jangan menunggu pengajuan melalui prototipe ini.</x-feedback.alert></div>
             </div>
@@ -94,7 +100,7 @@
         <div><p class="eyebrow">PERTANYAAN UMUM</p><h2 id="faq-heading" class="section-title mt-3">Kenali prosesnya<br>lebih dahulu.</h2><p class="mt-5 leading-7 text-slate-600">Beberapa hal yang perlu dipahami sebelum menggunakan layanan.</p></div>
         <div class="divide-y divide-slate-200 border-y border-slate-200">
             @foreach ([
-                ['Apakah saya sudah bisa mendaftar donor?', 'Anda sudah dapat membuat akun dan melengkapi profil setelah verifikasi administrator. Jadwal dan pendaftaran donor belum dibuka.'],
+                ['Apakah saya sudah bisa mendaftar donor?', 'Anda sudah dapat membuat akun dan melengkapi profil setelah verifikasi administrator. Pilih Jadwal donor dari dashboard setelah akun disetujui.'],
                 ['Apakah pendaftaran berarti saya pasti boleh donor?', 'Tidak. Persetujuan pendaftaran berbeda dari kelayakan medis. Keputusan kelayakan ditetapkan petugas kesehatan yang berwenang setelah pemeriksaan.'],
                 ['Apakah stok yang ditampilkan menjamin darah tersedia?', 'Tidak. Saat informasi stok tersedia, data tersebut hanya menjadi ringkasan indikatif. Petugas tetap memvalidasi stok siap digunakan dan mengonfirmasi alokasi.'],
                 ['Apakah donor dan pemohon membutuhkan dua akun?', 'Cukup satu akun pengguna. Modul donor dan permintaan darah akan menggunakan akun yang sama tanpa pergantian role.'],

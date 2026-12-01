@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/layouts/auth.blade.php
+    View: layouts.auth
+    Fungsi: Layout halaman autentikasi dengan panel formulir.
+--}}
 @extends('layouts.base')
 @section('body')
 <main id="main-content" tabindex="-1" class="page-container py-10 sm:py-16">

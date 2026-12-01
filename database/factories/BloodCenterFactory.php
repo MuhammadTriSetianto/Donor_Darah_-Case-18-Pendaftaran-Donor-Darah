@@ -15,7 +15,7 @@ class BloodCenterFactory extends Factory
             'region_id' => Region::factory(),
             'code' => 'TEST-UTD-'.fake()->unique()->numerify('########'),
             'name' => 'UTD Contoh '.fake()->numerify('####'),
-            'address' => 'Jalan Simulasi No. 1, Wilayah Contoh',
+            'address' => 'Jalan Harapan No. 1, Wilayah Contoh',
             'contact' => 'utd@example.test',
             'is_active' => true,
         ];

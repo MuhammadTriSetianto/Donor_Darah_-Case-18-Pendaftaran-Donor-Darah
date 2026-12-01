@@ -1,5 +1,35 @@
 # Pengujian Phase 1
 
+## Sidebar, kartu donor, dan pencarian langsung
+
+Pengujian fitur memeriksa sidebar pada stok untuk akun yang masuk, navigasi tamu, akses modul per UTD, tautan Super Admin, pencarian kartu, kepemilikan pendaftaran, filter notifikasi dan perubahan jumlah belum dibaca. Uji Chrome headless pada viewport 1280×800 dan 390×844 mencakup hamburger Lottie, mengecilkan sidebar, mempertahankan pilihan saat berpindah ke stok, membuka panel ponsel, menutup dengan Escape dan pencarian langsung pada jadwal. Pengujian browser menggunakan akun sintetis sementara pada database pengujian.
+
+## Fase 7
+
+Suite MySQL terpisah lulus 63 tes dan 745 assertion. Tes HTTP menggunakan surat PDF sintetis pada disk uji dan mencakup pemilik tiket, akses lintas UTD, penolakan Super Admin pada dokumen, file invalid, revisi, alasan keputusan, urgensi, status kedaluwarsa, pembatalan, penyerahan penuh serta notifikasi. Dua proses dengan koneksi MySQL terpisah mencoba mereservasi kantong terakhir untuk dua tiket terverifikasi. Hanya satu reservasi berhasil. Build Vite serta kompilasi Blade lulus. Pengujian visual dan navigasi keyboard di browser masih menunggu QA Fase 8.
+
+## Fase 6
+
+Suite MySQL `donor_app_test` lulus 58 tes dan 554 assertion. Dua proses secara bersamaan mencoba mengurangi satu kantong terakhir. Tepat satu berhasil dan saldo akhir nol dengan dua mutasi termasuk penerimaan awal. Tes HTTP mencakup validasi kesiapan, batas UTD dan peran, kiriman ganda, koreksi, publikasi, filter serta kerahasiaan referensi. Tes pelaksanaan donor memastikan hasil selesai maupun dihentikan tidak membentuk saldo stok. Build Vite dan kompilasi Blade lulus. Tata letak dan navigasi keyboard belum diverifikasi langsung di browser.
+
+## Fase 5
+
+Suite MySQL terpisah lulus 56 tes dan 509 assertion. Dua skenario HTTP Fase 5 memeriksa hasil selesai dan dihentikan, izin per UTD, keputusan ulang, konsistensi tekanan darah, formulir kedaluwarsa, konfirmasi consent, konfirmasi masa berlaku, penolakan mulai/penutupan ganda, privasi, dan riwayat milik donor. Build Vite serta kompilasi Blade lulus. QA visual browser belum dilakukan. Pint global melaporkan format pada dua seeder yang memiliki perubahan lokal terpisah.
+
+## Fase 4
+
+`php artisan test` pada MySQL `donor_app_test` menghasilkan 53 tes lulus dan 416 assertion. Tiga tes baru memeriksa alur skrining dan persetujuan, termasuk draf tersembunyi dari petugas, enkripsi jawaban, penolakan formulir kedaluwarsa, permintaan revisi, penarikan setelah konfirmasi, isolasi pendaftaran ulang, dan akses langsung lintas akun, peran, serta UTD. Build Vite, kompilasi Blade dan Pint lulus. Tampilan visual serta penggunaan keyboard di browser belum diuji pada fase ini.
+
+## Phase 3
+
+50 tes MySQL lulus (369 assertion). Dua proses PHP memakai koneksi berbeda untuk menyetujui dua pendaftaran pada jadwal berkapasitas satu. Satu mendapat nomor antrean dan satu ditolak karena penuh. Tes HTTP mencakup akses lintas UTD, kepemilikan, penolakan, pembatalan, pendaftaran ulang, dan notifikasi. QA visual browser fase ini belum dilakukan.
+
+## Hasil Phase 2
+
+Pengujian MySQL pada 30 November 2026 lulus seluruhnya (48 tes, 333 assertion). Cakupan mencakup registrasi, CSRF, rate limit, perubahan status, pencabutan sesi, profil terenkripsi, izin lintas UTD, dan CRUD serta pengarsipan empat master. Pemeriksaan visual browser masih tertunda.
+
+## Catatan foundation dan rancangan awal
+
 Tanggal sesi: 29 November 2026, Asia/Jakarta. PHP 8.2.12, Laravel 12.74.0, MySQL 8.0.30, Node 22.17.0.
 
 ## Hasil aktual

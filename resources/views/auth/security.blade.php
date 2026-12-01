@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/auth/security.blade.php
+    View: auth.security
+    Fungsi: Form perubahan kata sandi akun.
+--}}
 @extends(auth()->user()->role === \App\Enums\UserRole::User ? 'layouts.user' : 'layouts.internal')
 @section('title', 'Keamanan akun')
 @section('heading', 'Keamanan akun')

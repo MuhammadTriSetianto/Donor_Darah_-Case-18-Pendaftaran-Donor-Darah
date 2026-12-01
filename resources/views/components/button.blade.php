@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/button.blade.php
+    View: components.button
+    Fungsi: Tombol atau tautan reusable dengan varian tampilan.
+--}}
 @props(['variant' => 'primary', 'href' => null, 'type' => 'button'])
 @php
     $style = match ($variant) {

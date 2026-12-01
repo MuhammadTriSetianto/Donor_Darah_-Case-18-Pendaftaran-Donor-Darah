@@ -1,6 +1,12 @@
 # Kebutuhan dan traceability
 
-Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bahasa Inggris, seluruh demo/test sintetis.
+## Status Phase 2
+
+Autentikasi, persetujuan/pembekuan akun, profil, penugasan, izin per UTD dan CRUD master tersedia. Booking dan permintaan darah menunggu fase masing-masing.
+
+## Catatan foundation dan rancangan awal
+
+Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bahasa Inggris, seluruh data pengujian sintetis.
 
 | Kebutuhan | Lokasi implementasi/target | Status |
 | --- | --- | --- |
@@ -9,11 +15,11 @@ Pedoman: [plan disetujui](IMPLEMENTATION_PLAN.md). UI Bahasa Indonesia, kode Bah
 | Donor + Requester dalam satu akun user | UserRole; workflow fase 2–7 | Enum tersedia, modul belum |
 | Medical Staff dan Super Admin terpisah | UserRole; shared internal layout | Enum/layout tersedia, permission belum |
 | Autentikasi, verifikasi, profil, CRUD | Fase 2 | Belum |
-| Jadwal, booking, notifikasi status | Fase 3 | Belum |
-| Skrining dan informed consent | Fase 4 | Belum |
-| Pemeriksaan/pelaksanaan/riwayat donor | Fase 5 | Belum |
-| Stok siap pakai dan ledger | Fase 6 | Belum |
-| Permintaan, file privat, verifikasi, alokasi | Fase 7 | Belum |
+| Jadwal, booking, notifikasi status | Fase 3 | Tersedia |
+| Skrining dan informed consent | Fase 4 | Tersedia dengan formulir dan dokumen berversi |
+| Pemeriksaan/pelaksanaan/riwayat donor | Fase 5 | Tersedia |
+| Stok siap pakai dan ledger | Fase 6 | Penerimaan, koreksi, saldo, histori dan ringkasan terbit tersedia |
+| Permintaan, file privat, verifikasi, alokasi | Fase 7 | Tersedia termasuk revisi, riwayat, notifikasi, pelepasan dan penyerahan |
 | Pengumuman gambar/video, audit dan statistik | Fase 8 | Belum |
 | Kartu/sertifikat/poin/lencana | Fase 9 | Belum |
 | Notifikasi darurat opt-in dan moderasi | Fase 10 | Belum |

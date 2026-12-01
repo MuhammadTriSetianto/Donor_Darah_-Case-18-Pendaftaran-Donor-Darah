@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/admin/staff/create.blade.php
+    View: admin.staff.create
+    Fungsi: Form pembuatan akun Medical Staff.
+--}}
 @extends('layouts.internal')
 @section('title', 'Tambah petugas')
 @section('heading', 'Tambah petugas kesehatan')

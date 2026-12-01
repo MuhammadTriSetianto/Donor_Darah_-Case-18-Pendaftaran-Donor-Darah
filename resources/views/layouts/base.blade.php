@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/layouts/base.blade.php
+    View: layouts.base
+    Fungsi: Kerangka HTML utama, metadata, dan pemuatan aset aplikasi.
+--}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,6 +16,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-background text-text antialiased">
+    <div class="page-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     @yield('body')
 </body>

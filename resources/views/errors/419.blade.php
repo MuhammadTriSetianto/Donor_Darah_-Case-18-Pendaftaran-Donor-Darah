@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/errors/419.blade.php
+    View: errors.419
+    Fungsi: Halaman sesi formulir berakhir (HTTP 419).
+--}}
 @extends('layouts.public')
 @section('title', 'Sesi formulir telah berakhir')
 @section('content')

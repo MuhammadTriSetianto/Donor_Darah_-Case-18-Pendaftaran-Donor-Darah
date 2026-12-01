@@ -1,5 +1,37 @@
 # Rancangan database
 
+## Tiket dan alokasi
+
+- `blood_requests` menyimpan nomor unik, pemohon, UTD, rumah sakit, komponen, ABO, rhesus, jumlah, urgensi pengajuan dan hasil verifikasi, status, serta nomor revisi untuk mendeteksi formulir kedaluwarsa. Wilayah mengikuti rumah sakit yang dipilih. Catatan pemohon dienkripsi.
+- `blood_request_documents` menyimpan satu referensi berkas privat per unggahan dengan MIME, ukuran, aktor serta hasil dan waktu verifikasi. Unggahan baru mempertahankan versi sebelumnya. `blood_request_events` menyimpan status, aktor, waktu dan alasan terenkripsi untuk riwayat pemohon.
+- `stock_allocations` mengaitkan satu tiket dengan satu saldo melalui FK unik pada tiket. Setiap reservasi, pelepasan dan penyerahan terhubung melalui `stock_movements.stock_allocation_id`. Reservasi memindahkan jumlah penuh dari tersedia ke direservasi. Pelepasan membalik perpindahan itu. Penyerahan mengurangi saldo direservasi. Seluruh perubahan termasuk notifikasi status tersimpan dalam transaksi tiket.
+
+## Persediaan darah
+
+`blood_stocks` menyimpan satu saldo per kombinasi UTD, komponen, ABO, dan rhesus dengan indeks unik. Saldo tersedia dan direservasi menggunakan bilangan bulat unsigned dalam kantong. Waktu mutasi terakhir dan status publikasi disimpan terpisah sehingga publikasi tidak menggeser waktu pembaruan stok.
+
+`stock_movements` mereferensikan saldo serta petugas dan menyimpan jenis, perubahan kedua saldo, alasan, referensi, waktu serta kunci permintaan unik. Service mengunci UTD untuk melindungi pembentukan saldo baru, kemudian mengunci baris saldo dan mencatat mutasi dalam transaksi yang sama. Kunci formulir terikat UTD. Pengiriman ulang yang identik mengembalikan mutasi awal, sedangkan penggunaan ulang kunci untuk data lain ditolak.
+
+## Pemeriksaan dan pelaksanaan donor
+
+`medical_examinations` menyimpan satu baris per pemeriksaan, terkait ke peristiwa persetujuan booking, revisi skrining, dan petugas pemeriksa. Waktu pencatatan berasal dari server. Nilai pengukuran dengan satuan disimpan bersama dalam kolom terenkripsi. Alasan dan catatan juga dienkripsi. Pemeriksaan ulang menambah baris.
+
+`blood_donations` memiliki FK unik ke booking, referensi ke hasil pemeriksaan serta konfirmasi consent yang digunakan, identitas pencatat dan pemverifikasi, waktu mulai dan akhir, status, volume aktual, keluhan dan tindakan. Saat petugas menutup pelaksanaan, waktu akhir juga menjadi waktu verifikasi hasil. Status administratif booking dan hasil pelaksanaan disimpan terpisah.
+
+## Skrining dan persetujuan
+
+`donation_registrations → booking_events → health_screenings / informed_consents`. Kedua tabel menyimpan satu baris per perubahan dengan FK ke peristiwa booking disetujui dan pengguna pelaku, versi, status, waktu serta nomor revisi unik per peristiwa. Jawaban dan catatan revisi di `health_screenings` menggunakan enkripsi Laravel. Persetujuan menyimpan keputusan donor dan konfirmasi petugas sebagai peristiwa berurutan. Pasangan booking dan pengguna yang sama dapat mendaftar ulang dengan peristiwa persetujuan booking baru.
+
+## Jadwal dan pendaftaran
+
+Setiap donation_schedule mengacu ke satu UTD. donation_registrations unik per jadwal dan pengguna. Nomor antrean unik per jadwal diberikan setelah persetujuan. booking_events menyimpan aktor, alasan dan waktu setiap transisi. notifications menyimpan status dan referensi pendaftaran milik penerima. Mutasi mengunci baris jadwal terlebih dahulu.
+
+## Skema Phase 2
+
+Migration 000005 menambahkan users.session_version, donor_profiles (unik per user), staff_assignments (unik per user dan UTD), staff_assignment_permissions, staff_assignment_histories, blood_components, account_status_histories dan audit_logs. Field kesehatan profil di-cast encrypted. Alasan administratif disimpan pada histori dan perubahan status/izin dicatat dalam transaksi.
+
+## Catatan foundation dan rancangan awal
+
 ## Implementasi Phase 1
 
 MySQL 8.0.30 telah diuji; InnoDB, utf8mb4_unicode_ci. Database aplikasi donor_app dan test donor_app_test menggunakan akun terpisah. Nilai credential tidak dicatat di dokumentasi.

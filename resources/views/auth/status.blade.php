@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/auth/status.blade.php
+    View: auth.status
+    Fungsi: Informasi status verifikasi akun.
+--}}
 @extends('layouts.auth')
 @section('title', 'Status akun')
 @section('heading', 'Status akun Anda')

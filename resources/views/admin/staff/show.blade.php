@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/admin/staff/show.blade.php
+    View: admin.staff.show
+    Fungsi: Detail petugas, pengaturan izin dan penugasan UTD, serta riwayat.
+--}}
 @extends('layouts.internal')
 @section('title', 'Kelola petugas')
 @section('heading', $staff->name)

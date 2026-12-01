@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/components/form/select.blade.php
+    View: components.form.select
+    Fungsi: Pilihan dropdown dengan label dan pesan validasi.
+--}}
 @props(['name', 'label', 'options' => [], 'value' => null, 'required' => false, 'placeholder' => 'Pilih salah satu'])
 @php
     $id = $attributes->get('id', $name);

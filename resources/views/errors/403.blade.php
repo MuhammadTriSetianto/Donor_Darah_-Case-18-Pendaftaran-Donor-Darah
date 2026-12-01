@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/errors/403.blade.php
+    View: errors.403
+    Fungsi: Halaman akses tidak diizinkan (HTTP 403).
+--}}
 @extends('layouts.public')
 @section('title', 'Akses tidak diizinkan')
 @section('content')

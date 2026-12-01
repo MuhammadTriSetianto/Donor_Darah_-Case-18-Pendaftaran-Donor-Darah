@@ -1,6 +1,14 @@
 # Aturan bisnis dan workflow
 
-Status implementasi: hanya fondasi role/status, master, seeder dan halaman publik. Aturan workflow berikut adalah kontrak untuk fase selanjutnya.
+## Permintaan darah
+
+Satu tiket memuat satu komponen untuk satu UTD. Pemohon dapat menyimpan draf dan mengganti berkas sebelum mengirim. Pengiriman mengharuskan konfirmasi kewenangan dan dokumen. Petugas UTD menilai berkas secara manual, mencatat alasan dan memutuskan revisi, penolakan atau verifikasi. Revisi memerlukan unggahan baru. Verifikasi mengunci rincian dan mencatat urgensi yang ditetapkan petugas.
+
+Tiket terverifikasi dapat diproses jika seluruh kebutuhan dengan ABO, rhesus, komponen dan UTD persis sama tersedia. Petugas mengonfirmasi siap diambil sebelum menyerahkan. Satu reservasi penuh per tiket. Pemohon dapat membatalkan saat draf, perbaikan atau menunggu verifikasi. Petugas mencatat pembatalan atau kedaluwarsa dengan alasan, dan memerlukan izin stok untuk melepaskan reservasi aktif. Kedaluwarsa dicatat manual karena batas waktu institusional belum ditentukan.
+
+## Stok per UTD
+
+Petugas mencatat setiap penerimaan atau koreksi dengan jumlah kantong positif, alasan dan referensi internal. Koreksi pengurangan hanya memakai saldo tersedia. Semua penambahan memerlukan validasi kesiapan. Koreksi dicatat sebagai mutasi baru. Saldo awal direservasi adalah nol sampai alokasi tiket pada Fase 7. Petugas pengelola dapat menerbitkan atau menarik ringkasan masing-masing saldo. Ringkasan publik hanya mencakup fasilitas dan komponen aktif.
 
 ## Akun dan permission
 

@@ -1,3 +1,8 @@
+{{--
+    File: resources/views/auth/privacy.blade.php
+    View: auth.privacy
+    Fungsi: Pemberitahuan privasi layanan.
+--}}
 @extends('layouts.public')
 @section('title', 'Pemberitahuan privasi')
 @section('content')
