@@ -3,6 +3,7 @@
 use App\Enums\MasterResource;
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AuditController;
+use App\Http\Controllers\Admin\DashboardMediaController;
 use App\Http\Controllers\Admin\DeleteController;
 use App\Http\Controllers\Admin\MasterDataController;
 use App\Http\Controllers\Admin\StaffController;
@@ -11,6 +12,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'account.session', 'approved', 'role:super_admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+    Route::get('/media', [DashboardMediaController::class, 'index'])->name('media.index');
+    Route::post('/media', [DashboardMediaController::class, 'store'])->name('media.store');
+    Route::delete('/media/{media}', [DashboardMediaController::class, 'destroy'])->name('media.destroy');
     Route::get('/users', [AccountController::class, 'index'])->name('users.index');
     Route::redirect('/user', '/admin/users');
     Route::delete('/users/{user}', [DeleteController::class, 'user'])->name('users.destroy');

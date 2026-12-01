@@ -7,6 +7,7 @@
 @section('title', 'Beranda saya')
 @section('heading', 'Selamat datang, '.auth()->user()->name)
 @section('content')
+<x-dashboard-media />
 <div class="space-y-6">
     <x-feedback.alert tone="success" title="Akun telah disetujui">Lengkapi profil Anda untuk menyiapkan informasi yang dibutuhkan layanan.</x-feedback.alert>
     <x-card><h2 class="text-xl font-bold">Profil Anda</h2><p class="mt-3 mb-5 leading-7 text-slate-600">Pastikan nama, kontak, dan wilayah sesuai. Isian golongan darah merupakan laporan pribadi sampai diverifikasi petugas.</p><x-button :href="route('user.profile.edit')">Kelola profil</x-button></x-card>

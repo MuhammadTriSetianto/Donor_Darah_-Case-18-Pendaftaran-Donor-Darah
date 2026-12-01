@@ -1,5 +1,8 @@
 <?php
 
+Route::get('/dashboard-media/{media}/image', [DashboardMediaController::class, 'image'])->middleware(['auth', 'account.session', 'approved'])->name('dashboard-media.image');
+
+use App\Http\Controllers\Admin\DashboardMediaController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
