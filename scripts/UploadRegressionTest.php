@@ -6,6 +6,8 @@ use App\Models\BloodCenter;
 use App\Models\BloodComponent;
 use App\Models\BloodRequest;
 use App\Models\DashboardMedia;
+use App\Models\DonationRegistration;
+use App\Models\DonationSchedule;
 use App\Models\Hospital;
 use App\Models\Region;
 use App\Models\User;
@@ -54,6 +56,49 @@ class UploadRegressionTest extends TestCase
     private function image(): UploadedFile
     {
         return UploadedFile::fake()->createWithContent('image.png', base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII='));
+    }
+
+    public function test_donor_blood_group_filter_respects_encryption_scope_and_pagination(): void
+    {
+        $staff = $this->account(UserRole::MedicalStaff);
+        $region = Region::create(['code' => 'FILTER', 'name' => 'Wilayah Uji']);
+        $center = BloodCenter::create(['code' => 'FILTER', 'name' => 'UTD Filter', 'region_id' => $region->id, 'address' => 'Alamat Uji']);
+        $other = BloodCenter::create(['code' => 'OTHER', 'name' => 'UTD Lain', 'region_id' => $region->id, 'address' => 'Alamat Uji']);
+        $assignment = $staff->staffAssignments()->create(['blood_center_id' => $center->id, 'active_from' => now()->subDay()]);
+        foreach (['schedules.manage', 'examinations.perform'] as $permission) {
+            $assignment->permissions()->create(['permission' => $permission]);
+        }
+        $schedule = DonationSchedule::create(['blood_center_id' => $center->id, 'created_by' => $staff->id, 'title' => 'Jadwal Uji', 'event_type' => 'regular', 'location' => 'Lokasi Uji', 'capacity' => 50, 'start_at' => now()->addDay(), 'end_at' => now()->addDay()->addHour()]);
+        foreach (['A', 'B', 'AB', 'O', 'unknown', null] as $index => $group) {
+            $donor = $this->account(UserRole::User);
+            if ($group !== null) {
+                $donor->donorProfile()->create(['blood_group' => $group]);
+            }
+            DonationRegistration::create(['registration_number' => (string) Str::uuid(), 'donation_schedule_id' => $schedule->id, 'user_id' => $donor->id, 'status' => 'approved', 'queue_number' => $index + 1]);
+        }
+        $donor = $this->account(UserRole::User);
+        $profile = $donor->donorProfile()->create(['blood_group' => 'A']);
+        $profile->forceFill(['verified_blood_group' => 'B'])->save();
+        DonationRegistration::create(['registration_number' => (string) Str::uuid(), 'donation_schedule_id' => $schedule->id, 'user_id' => $donor->id, 'status' => 'approved', 'queue_number' => 7]);
+        $this->assertNotSame('A', $profile->getRawOriginal('blood_group'));
+        $this->login($staff);
+        foreach ([route('staff.donations', $center), route('staff.schedules.edit', [$center, $schedule])] as $url) {
+            foreach (['A' => 1, 'B' => 2, 'AB' => 1, 'O' => 1, 'unknown' => 2] as $group => $count) {
+                $this->get($url.'?blood_group='.$group)->assertOk()->assertViewHas('bookings', fn ($page) => $page->total() === $count);
+            }
+            $this->get($url)->assertOk()->assertViewHas('bookings', fn ($page) => $page->total() === 7);
+            $this->getJson($url.'?blood_group=INVALID')->assertUnprocessable();
+        }
+        $this->get(route('staff.donations', $other).'?blood_group=A')->assertForbidden();
+        for ($i = 0; $i < 25; $i++) {
+            $user = $this->account(UserRole::User);
+            $user->donorProfile()->create(['blood_group' => 'A']);
+            DonationRegistration::create(['registration_number' => (string) Str::uuid(), 'donation_schedule_id' => $schedule->id, 'user_id' => $user->id, 'status' => 'approved', 'queue_number' => 8 + $i]);
+        }
+        $this->get(route('staff.schedules.edit', [$center, $schedule]).'?blood_group=A&page=2')->assertOk()
+            ->assertViewHas('bookings', fn ($page) => $page->total() === 26 && $page->count() === 1 && str_contains($page->url(1), 'blood_group=A'));
+        $this->login($this->account(UserRole::User));
+        $this->get(route('staff.donations', $center).'?blood_group=A')->assertForbidden();
     }
 
     public function test_media_upload_validation_and_role_access(): void

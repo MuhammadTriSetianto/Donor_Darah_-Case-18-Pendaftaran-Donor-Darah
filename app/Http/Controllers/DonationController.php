@@ -11,6 +11,7 @@ use App\Models\InformedConsent;
 use App\Models\MedicalExamination;
 use App\Services\AuditService;
 use App\Services\DonationWorkflowService;
+use App\Services\DonorBloodGroupFilter;
 use App\Services\ScreeningService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -28,11 +29,14 @@ class DonationController extends Controller
         return response()->view('donation.history', compact('records'))->header('Cache-Control', 'private, no-store');
     }
 
-    public function index(Request $request, BloodCenter $bloodCenter)
+    public function index(Request $request, BloodCenter $bloodCenter, DonorBloodGroupFilter $filter)
     {
         $this->authorizeStaff($request, $bloodCenter);
         $bookings = DonationRegistration::whereHas('schedule', fn ($q) => $q->where('blood_center_id', $bloodCenter->id))
-            ->where('status', 'approved')->with(['schedule', 'user', 'donation'])->latest('verified_at')->paginate(20);
+            ->where('status', 'approved');
+        $filter->apply($bookings, $request);
+        $bookings = $bookings->with(['schedule', 'user', 'donation', 'user.donorProfile:id,user_id,blood_group,verified_blood_group'])
+            ->latest('verified_at')->orderByDesc('id')->paginate(20)->withQueryString();
 
         return response()->view('donation.queue', ['activeCenter' => $bloodCenter, 'bookings' => $bookings])->header('Cache-Control', 'private, no-store');
     }

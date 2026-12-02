@@ -8,6 +8,7 @@ use App\Models\DonationRegistration;
 use App\Models\DonationSchedule;
 use App\Services\AuditService;
 use App\Services\BookingService;
+use App\Services\DonorBloodGroupFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -26,11 +27,16 @@ class ScheduleController extends Controller
         abort_unless($schedule->blood_center_id === $center->id, 404);
     }
 
-    public function edit(BloodCenter $bloodCenter, DonationSchedule $schedule)
+    public function edit(Request $request, BloodCenter $bloodCenter, DonationSchedule $schedule, DonorBloodGroupFilter $filter)
     {
         $this->scope($bloodCenter, $schedule);
 
-        return view('staff.schedule', ['center' => $bloodCenter, 'schedule' => $schedule, 'bookings' => $schedule->registrations()->with('user')->orderByRaw('queue_number IS NULL')->orderBy('queue_number')->orderBy('id')->paginate(25)]);
+        $bookings = $schedule->registrations();
+        $filter->apply($bookings, $request);
+
+        return response()->view('staff.schedule', ['center' => $bloodCenter, 'schedule' => $schedule,
+            'bookings' => $bookings->with(['user', 'user.donorProfile:id,user_id,blood_group,verified_blood_group'])->orderByRaw('queue_number IS NULL')->orderBy('queue_number')->orderBy('id')->paginate(25)->withQueryString()])
+            ->header('Cache-Control', 'private, no-store');
     }
 
     public function save(Request $request, BloodCenter $bloodCenter, AuditService $audit, ?DonationSchedule $schedule = null)
