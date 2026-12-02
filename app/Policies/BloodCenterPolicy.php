@@ -10,7 +10,7 @@ use App\Models\User;
 class BloodCenterPolicy
 {
     public function view(User $user, BloodCenter $center): bool
-    {
+    { 
         return $user->account_status === AccountStatus::Approved
             && $user->role === UserRole::MedicalStaff
             && $user->staffAssignments()->active()->where('blood_center_id', $center->id)->exists();

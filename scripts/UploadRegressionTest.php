@@ -74,12 +74,12 @@ class UploadRegressionTest extends TestCase
             if ($group !== null) {
                 $donor->donorProfile()->create(['blood_group' => $group]);
             }
-            DonationRegistration::create(['registration_number' => (string) Str::uuid(), 'donation_schedule_id' => $schedule->id, 'user_id' => $donor->id, 'status' => 'approved', 'queue_number' => $index + 1]);
+            DonationRegistration::create(['donation_schedule_id' => $schedule->id, 'user_id' => $donor->id, 'status' => 'approved', 'queue_number' => $index + 1]);
         }
         $donor = $this->account(UserRole::User);
         $profile = $donor->donorProfile()->create(['blood_group' => 'A']);
         $profile->forceFill(['verified_blood_group' => 'B'])->save();
-        DonationRegistration::create(['registration_number' => (string) Str::uuid(), 'donation_schedule_id' => $schedule->id, 'user_id' => $donor->id, 'status' => 'approved', 'queue_number' => 7]);
+        DonationRegistration::create(['donation_schedule_id' => $schedule->id, 'user_id' => $donor->id, 'status' => 'approved', 'queue_number' => 7]);
         $this->assertNotSame('A', $profile->getRawOriginal('blood_group'));
         $this->login($staff);
         foreach ([route('staff.donations', $center), route('staff.schedules.edit', [$center, $schedule])] as $url) {
@@ -93,7 +93,7 @@ class UploadRegressionTest extends TestCase
         for ($i = 0; $i < 25; $i++) {
             $user = $this->account(UserRole::User);
             $user->donorProfile()->create(['blood_group' => 'A']);
-            DonationRegistration::create(['registration_number' => (string) Str::uuid(), 'donation_schedule_id' => $schedule->id, 'user_id' => $user->id, 'status' => 'approved', 'queue_number' => 8 + $i]);
+            DonationRegistration::create(['donation_schedule_id' => $schedule->id, 'user_id' => $user->id, 'status' => 'approved', 'queue_number' => 8 + $i]);
         }
         $this->get(route('staff.schedules.edit', [$center, $schedule]).'?blood_group=A&page=2')->assertOk()
             ->assertViewHas('bookings', fn ($page) => $page->total() === 26 && $page->count() === 1 && str_contains($page->url(1), 'blood_group=A'));
