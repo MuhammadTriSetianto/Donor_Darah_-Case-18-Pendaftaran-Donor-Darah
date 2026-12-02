@@ -70,6 +70,9 @@ class DonationController extends Controller
     {
         abort_unless($booking->schedule->blood_center_id === $bloodCenter->id, 404);
         $rules = [
+            'blood_group' => ['required', Rule::in(['A', 'B', 'AB', 'O'])],
+            'rhesus' => ['required', Rule::in(['positive', 'negative'])],
+            'blood_type_confirmed' => ['required', 'accepted'],
             'approval' => 'required|integer|min:1', 'exam_id' => 'required|integer|min:0',
             'measurements' => 'required|array:'.implode(',', array_keys(MedicalExamination::MEASURES)),
             'decision' => ['required', Rule::in(array_keys(MedicalExamination::DECISIONS))],
