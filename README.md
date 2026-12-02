@@ -254,7 +254,7 @@ Isi tabel berikut berdasarkan akun yang benar-benar tersedia pada seeder lokal. 
 | Role | Email | Password |
 | --- | --- | --- |
 | Super Admin (`super_admin`) | admin.harapan@example.test| admin1246 |
-| Petugas UTD / PMI (`medical_staff`) | petugas.harapan@example.test | staff12456] |
+| Petugas UTD / PMI (`medical_staff`) | petugas.harapan@example.test | staff12456 |
 | Pendonor / Pencari Darah (`user`) | donor.harapan@example.tes | donor12456 |
 
 Satu akun `user` dapat mengakses modul Pendonor dan Pencari Darah. Akun internal tidak dibuat melalui registrasi publik. Akun demo hanya digunakan pada lingkungan lokal; jangan menggunakan atau memublikasikan password produksi.
